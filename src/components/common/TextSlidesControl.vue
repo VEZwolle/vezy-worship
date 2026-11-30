@@ -29,7 +29,7 @@
         :ref="`slide_${sectionIndex}_${slideIndex}`"
         clickable
         :active="isSelected(sectionIndex, slideIndex)"
-        :active-class="!preview ? 'bg-secondary text-white' : 'text-secondary'"
+        :active-class="!preview ? 'bg-secondary text-white' : 'bg-secondary-50 text-white'"
         @click="select(sectionIndex, slideIndex)"
         @dblclick="goLive"
       >

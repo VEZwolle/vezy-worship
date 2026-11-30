@@ -1,4 +1,5 @@
 // app global css in SCSS form
+
 // https://fontsource.org/fonts/alan-sans/
 // font-family: 'Alan Sans', sans-serif;
 @font-face {
@@ -149,7 +150,39 @@
     url("../assets/fonts/cmg-sans/CMGSans-BoldCnCAPS.woff") format("woff");
 }
 
+// eigen kleuren, om ook in quasar te gebruiken
+// Lijst met extra kleuren (standaard $primary en $secondary e.d. regelt Quasar zelf al)
+$custom-colors: (
+  'primary-100': $primary-100,
+  'primary-50': $primary-50,
+  'primary-20': $primary-20,
+  'secondary-100': $secondary-100,
+  'secondary-50': $secondary-50,
+  'secondary-20': $secondary-20,
+  'secondary-b-100': $secondary-b-100,
+  'secondary-b-50': $secondary-b-50,
+  'secondary-b-20': $secondary-b-20,
+  'tertiair': $tertiair,
+  'tertiair-b': $tertiair-b
+);
+// Maak CSS-variabelen aan in :root (bijv. --q-primary-50)
+:root {
+  @each $name, $color in $custom-colors {
+    --q-#{$name}: #{$color};
+  }
+}
+// Genereer Quasar utility classes voor de 'color' en 'text-color' props
+@each $name, $color in $custom-colors {
+  .text-#{$name} {
+    color: var(--q-#{$name}) !important;
+  }
+  .bg-#{$name} {
+    background: var(--q-#{$name}) !important;
+  }
+}
+
 // Global styles
+
 sup {
   font-size: 0.8em;
   opacity: 0.6;
