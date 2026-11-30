@@ -24,9 +24,6 @@
   },
   "dependencies": {
     "@quasar/extras": "^2.1.0",
-    "quasar": "^2.35.2",
-    "vue": "^3.5.44",
-    "vue-router": "^5.4.0",
     "@zip.js/zip.js": "^2.24.0",
     "axios": "^1.21.0",
     "core-js": "^3.51.0",
@@ -37,19 +34,23 @@
     "osc-min": "^2.1.2",
     "pinia": "^4.1.0",
     "pinia-shared-state": "2.1.0",
+    "qrcode.vue": "^3.11.1",
+    "quasar": "^2.35.2",
+    "vue": "^3.5.44",
+    "vue-router": "^5.4.0",
     "vue-three-shortkey": "^4.0.1",
     "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@quasar/app-vite": "^3.10.3",
+    "autoprefixer": "^10.6.2",
     "eslint": "^10.14.0",
     "eslint-plugin-vue": "^10.12.0",
     "globals": "^17.14.0",
+    "postcss": "^8.5.32",
     "vite-plugin-checker": "^0.14.5",
-    "vue-eslint-parser": "^10.4.1",
-    "@quasar/app-vite": "^3.10.3",
-    "autoprefixer": "^10.6.2",
-    "postcss": "^8.5.32"
+    "vue-eslint-parser": "^10.4.1"
   },
   "keywords": [
     "quasar",

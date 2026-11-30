@@ -1,6 +1,7 @@
 import cloneDeep from 'lodash/cloneDeep'
 import { splitSong } from './song/SongSplit.js'
 import { splitTextCaption, titleLines } from './caption/CaptionSplit.js'
+import { textLinesBoxs } from './test/TextLines.js'
 
 export function addControlCloneDeep (presentation, noLivestream, splitSongLines, preview, startEnd) {
   if (!presentation) return cloneDeep(presentation)
@@ -60,11 +61,16 @@ export function addControlCloneDeep (presentation, noLivestream, splitSongLines,
       if (!resultPresentation.control) resultPresentation.control = { isFinished: true, remaining: '' }
       break
     case 'image':
-      if (!resultPresentation.control?.tab) {
-        resultPresentation.control = { tab: 'both' }
+    case 'test':
+      if (!resultPresentation.control) resultPresentation.control = {}
+      if (!resultPresentation.control.tab) {
+        resultPresentation.control.tab = 'both'
         if (noLivestream) {
           resultPresentation.control.tab = 'beamer'
         }
+      }
+      if (!resultPresentation.control.sections) {
+        resultPresentation.control.sections = textLinesBoxs(resultPresentation.settings.textBoxs)
       }
       break
     case 'video':
