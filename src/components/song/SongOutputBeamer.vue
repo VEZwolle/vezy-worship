@@ -2,11 +2,15 @@
   <div class="bg-output song-output-beamer" :style="styleBgBeamer">
     <Transition name="q-transition--fade">
       <div v-show="!clear" v-if="control" :style="offsetServiceType">
-        <svg :style="styleOpacityBeamer" :class="{ alpha }">
+        <svg :style="styleOpacityBeamerFont" :class="{ 
+          stroke : classStroke,
+          shadow : classShadow,
+          alpha
+        }" >
           <text y="6.6vw">
-            <tspan v-for="(line, i) in lines" :key="i" x="50%" dy="4.4vw" :style="styleServiceType">{{ line }}</tspan>
+            <tspan v-for="(line, i) in lines" :key="i" x="50%" dy="4.4vw">{{ line }}</tspan>
             <tspan x="50%" dy="3vw">&nbsp;</tspan>
-            <tspan v-for="(line, i) in translatedLines" :key="i" x="50%" dy="4.4vw" class="translation" :style="styleServiceType">{{ line }}</tspan>
+            <tspan v-for="(line, i) in translatedLines" :key="i" x="50%" dy="4.4vw" class="translation">{{ line }}</tspan>
           </text>
         </svg>
       </div>
@@ -32,22 +36,36 @@ export default defineComponent({
       const section = this.control.translationSections?.[this.control.selectedSectionIndex]
       return section?.slides.flat() || []
     },
-    styleServiceType () {
-      if (!this.$store.serviceType || this.$store.serviceType === 'standaard') return ''
-      const style = {}
-      switch (this.$store.serviceType) {
-        case 'glow':
-          style.fontFamily = 'CMG Sans'
+    styleOpacityBeamerFont () {
+      const style = this.styleOpacityBeamer
+      if (!this.$store.serviceType.font) return style
+      
+      switch (this.$store.serviceType.font) {
+        case 'standaard':
+        case 'Alan Sans':
+          style.fontFamily = '\'Alan Sans\', Ubuntu, sans-serif'
+          break
+        case 'Ubuntu':
+          style.fontFamily = 'Ubuntu, sans-serif'
+          break
+        case 'CMG Sans':
+          style.fontFamily = 'CMG Sans, sans-serif'
           break
         default:
       }
       return style
     },
+    classStroke () {
+      return this.$store.serviceType.stroke
+    },
+    classShadow () {
+      return this.$store.serviceType.shadow
+    },
     offsetServiceType () {
-      if (!this.$store.serviceType || this.$store.serviceType === 'standaard') return ''
+      if (!this.$store.serviceType.position || this.$store.serviceType.position === 'top') return ''
       const style = {}
-      switch (this.$store.serviceType) {
-        case 'glow':
+      switch (this.$store.serviceType.position) {
+        case 'mid':
           if (this.translatedLines.length) {
             style.marginTop = `calc(50vh - ${this.lines.length * 4.4 + 9.7}vw)` // 4.4vw*2/2 = 4.4vw & 6.6vw+3vw/2-4.4/2vw+3.8vw=8.2vw
           } else {
@@ -77,36 +95,60 @@ export default defineComponent({
     tspan {
       font-size: 3.8vw;
       letter-spacing: 0.01vw;
-
       fill: #fff;
-      stroke: #000;
-      stroke-width: 0.5vw;
-      stroke-linejoin: round;
-      paint-order: stroke;
-
       text-anchor: middle;
       dominant-baseline: middle;
-
-      filter: shadow(#000, 0.8);
     }
 
     tspan.translation {
       fill: #bbb;
       font-style: italic;
-      stroke-width: 0.4vw;
       font-size: 3.4vw;
-      filter: shadow(#000, 0.6);
     }
 
-    &.alpha {
+    // --- STROKE ---
+    &.stroke {
       tspan {
-        fill: #fff;
-        stroke: #fff;
-        filter: shadow(#fff, 0.8);
+        stroke: #000;
+        stroke-width: 0.5vw;
+        stroke-linejoin: round;
+        paint-order: stroke;
       }
 
       tspan.translation {
-        filter: shadow(#fff, 0.6);
+        stroke-width: 0.4vw;
+      }
+
+      &.alpha tspan {
+        stroke: #fff;
+      }
+    }
+
+    // --- SHADOW ---
+    &.shadow {
+      tspan {
+        filter: shadow(#000, 0.8);
+      }
+
+      tspan.translation {
+        filter: shadow(#000, 0.6);
+      }
+
+      &.alpha {
+        tspan {
+          filter: shadow(#fff, 0.8);
+        }
+
+        tspan.translation {
+          filter: shadow(#fff, 0.6);
+        }
+      }
+    }
+
+    // --- ALPHA (zonder stroke/shadow) ---
+    &.alpha {
+      tspan {
+        fill: #fff;
       }
     }
 

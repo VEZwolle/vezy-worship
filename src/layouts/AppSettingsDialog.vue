@@ -77,8 +77,15 @@
           <div class="text-h6">
             Dienst type
           </div>
-          <q-select v-model="$store.serviceType" :options="serviceTypes" emit-value map-options label="Dienst type" class="q-mb-sm" />
-
+          <div class="row q-gutter-x-sm">
+            <q-select v-model="$store.serviceType.font" :options="serviceTypes" outlined emit-value map-options label="Lettertype" class="col" />
+            <div class="col column">
+              <q-toggle v-model="$store.serviceType.stroke" label="Rand" dense />
+              <q-toggle v-model="$store.serviceType.shadow" label="Schaduw" dense class="q-mt-sm"/>
+            </div>
+            <q-select v-model="$store.serviceType.position" :options="servicePositionTypes" outlined emit-value map-options label="Hoogte liedtekst" class="col" />
+          </div>
+          
           <q-separator color="secondary" class="q-my-md" />
 
           <q-toggle
@@ -316,8 +323,14 @@ export default defineComponent({
         livestream: ''
       },
       serviceTypes: [
-        'standaard',
-        'glow'
+        { label: 'Alan Sans (standaard)', value: 'standaard' },
+        { label: 'Alan Sans', value: 'Alan Sans' },
+        { label: 'Ubuntu (Vezy 2.x | Standaard)', value: 'Ubuntu' },
+        { label: 'CMG Sans (Vezy 2.x | Glow)', value: 'CMG Sans' }
+      ],
+      servicePositionTypes: [
+        { label: 'Bovenin (standaard)', value: 'top' },
+        { label: 'Gecentreerd (glow)', value: 'mid' },
       ],
       autoupdate: true,
       songDatabase: '',
@@ -418,7 +431,10 @@ export default defineComponent({
       this.searchBaseIsLocal = !(localStorage.getItem('database.searchBase') === 'cloud' || false)
       this.vezyWorshipApiToken = localStorage.getItem('VezyWorshipApiToken') ? 'is ingesteld' : ''
       this.$store.splitSongLines = localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4
-      this.$store.serviceType = localStorage.getItem('serviceType') || 'standaard'
+      this.$store.serviceType.font = localStorage.getItem('serviceType.font') || 'standaard'
+      this.$store.serviceType.stroke = localStorage.getItem('serviceType.stroke') === 'false' ? false : true
+      this.$store.serviceType.shadow = localStorage.getItem('serviceType.shadow') === 'false' ? false : true
+      this.$store.serviceType.position = localStorage.getItem('serviceType.position') || 'top'
       this.darkMode = localStorage.getItem('darkMode') === 'true'
       this.osc.enabled = localStorage.getItem('oscEnabled') === 'true'
       this.osc.outAddress = localStorage.getItem('oscOutAddress') || 'localhost'
@@ -444,7 +460,10 @@ export default defineComponent({
       localStorage.setItem('database.searchBase', this.searchBaseIsLocal ? 'local' : 'cloud')
       if (this.vezyWorshipApiToken !== 'is ingesteld') localStorage.setItem('VezyWorshipApiToken', this.vezyWorshipApiToken || '')
       localStorage.setItem('splitSongLines', this.$store.splitSongLines || 4)
-      localStorage.setItem('serviceType', this.$store.serviceType || 'standaard')
+      localStorage.setItem('serviceType.font', this.$store.serviceType.font || 'standaard')
+      localStorage.setItem('serviceType.stroke', this.$store.serviceType.stroke)
+      localStorage.setItem('serviceType.shadow', this.$store.serviceType.shadow)
+      localStorage.setItem('serviceType.position', this.$store.serviceType.position || 'top')
       localStorage.setItem('darkMode', this.$q.dark.isActive)
 
       localStorage.setItem('oscEnabled', this.osc.enabled)

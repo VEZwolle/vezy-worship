@@ -29,7 +29,12 @@ export const useServiceStore = defineStore('service', {
     searchBaseIsLocal: !(localStorage.getItem('database.searchBase') === 'cloud' || false),
     algoliaIndexId: localStorage.getItem('database.algoliaIndexId') ? parseInt(localStorage.getItem('database.algoliaIndexId')) : 0,
     splitSongLines: localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4,
-    serviceType: localStorage.getItem('serviceType') || 'standaard',
+    serviceType: { 
+      font: localStorage.getItem('serviceType.font') || 'standaard',
+      stroke: localStorage.getItem('serviceType.stroke')  === 'false' ? false : true,
+      shadow: localStorage.getItem('serviceType.shadow')  === 'false' ? false : true,
+      position: localStorage.getItem('serviceType.position') || 'top'
+    },
     dbCollections: [''], // start with 1 empty string so showpopup works to load rest
     message: '',
     lastShortKey: '',
