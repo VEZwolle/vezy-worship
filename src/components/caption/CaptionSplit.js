@@ -61,7 +61,7 @@ function textLines (text, format, font, maxLineCount = 10000) {
   let maxWidth = 1000 // fictive width
   const letterSpacing = '0'
   let fontSize = 34 // px = 3.4vw /100*1000
-  const fontBold = ''
+  const fontWeight = ''
 
   switch (format) {
     case 'Thema':
@@ -76,7 +76,7 @@ function textLines (text, format, font, maxLineCount = 10000) {
       maxWidth *= 0.92
   }
 
-  return wrapTextLinesFormat(textToLines(text), maxWidth, font, `${fontSize}px`, `${0.7 * fontSize}px`, `${0.7 * fontSize}px`, fontBold, letterSpacing, maxLineCount)
+  return wrapTextLinesFormat(textToLines(text), maxWidth, font, `${fontSize}px`, `${0.7 * fontSize}px`, `${0.7 * fontSize}px`, fontWeight, letterSpacing, maxLineCount)
   // output beamer sections [{formats:[{beamerlines}], plainText:string]]
 }
 
@@ -85,7 +85,7 @@ export function titleLines (title, format) {
   let maxWidth = 1000 // fictive width
   const letterSpacing = '0.1px' // = 0.01vw /100*1000
   let fontSize = 46 // px = 4.6vw /100*1000
-  let fontBold = '700'
+  let fontWeight = '700'
 
   switch (format) {
     case 'Thema':
@@ -97,7 +97,7 @@ export function titleLines (title, format) {
       maxWidth *= 0.92
       break
     case 'Bijbeltekst':
-      fontBold = '300'
+      fontWeight = '300'
       maxWidth *= 0.92
       break
     case 'Alleen tekst':
@@ -106,7 +106,7 @@ export function titleLines (title, format) {
       maxWidth *= 0.92
   }
 
-  const titleLinesTemp = wrapTextLinesFormat(textToLines(title), maxWidth, beamerFont, `${fontSize}px`, `${0.7 * fontSize}px`, `${0.7 * fontSize}px`, fontBold, letterSpacing)
+  const titleLinesTemp = wrapTextLinesFormat(textToLines(title), maxWidth, beamerFont, `${fontSize}px`, `${0.7 * fontSize}px`, `${0.7 * fontSize}px`, fontWeight, letterSpacing)
   // titel zit altijd op 1 pagina, geen splitsing (fictief op 10000 regels bepaald)
   return titleLinesTemp[0] ? titleLinesTemp[0].formats : []
   // output beamer section: [{beamerlines}]
