@@ -270,8 +270,7 @@ import OscSetting from '../presentation/OscSetting.vue'
 import VezyEditorSong from '../common/VezyEditorSong.vue'
 import { splitSong } from '../song/SongSplit.js'
 import { getAlgoliaCollections } from './database/algolia.js'
-import get from 'lodash/get'
-import set from 'lodash/set'
+import { get, set } from 'lodash-es'
 
 export default defineComponent({
   name: 'SongSettings',

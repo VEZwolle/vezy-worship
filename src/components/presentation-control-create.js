@@ -1,4 +1,4 @@
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep } from 'lodash-es'
 import { splitSong } from './song/SongSplit.js'
 import { splitTextCaption, titleLines } from './caption/CaptionSplit.js'
 
