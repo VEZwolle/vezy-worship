@@ -123,7 +123,7 @@ function lineOffsetFirstNode (path, reference, selection, start) {
     range.setStart(selection.anchorNode, selection.anchorOffset) // if after setEnd --> setEnd is used --> range.collapsed = true
     range.setEnd(selection.focusNode, selection.focusOffset)
     const direction = range.collapsed ? !start : start // rotate start if backwards
-    range.detach()
+    // range.detach() --> oud, doet niets meer
     // count offset node
     if (direction) {
       if (selection.anchorNode && isChildOf(selection.anchorNode, parentEl)) {
