@@ -14,7 +14,10 @@ export default defineComponent({
   computed: {
     message () {
       return this.$store.message
-    }
+    },
+    fontFamily () {
+      return this.$store.styles?.fontFamily
+    },
   }
 })
 </script>
@@ -33,6 +36,7 @@ export default defineComponent({
   overflow: hidden;
 }
 .message-text {
+  font-family: v-bind(fontFamily);
   margin: auto;
   padding: 1.5vw;
   text-align: center;

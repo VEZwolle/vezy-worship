@@ -1,14 +1,10 @@
 <template>
   <div class="bg-output">
     <Transition name="q-transition--fade">
-      <svg v-show="!clear" v-if="control" :style="styleFont" class="song-output-livestream" :class="{ 
-        stroke : classStroke,
-        shadow : classShadow,
-        alpha
-      }" >
+      <svg v-show="!clear" v-if="control" class="song-output-livestream" :class="{ alpha }" >
         <text y="1.6vw">
-          <tspan v-for="(line, i) in lines" :key="i" x="50%" dy="4.4vw">{{ line }}</tspan>
-          <tspan v-for="(line, i) in translatedLines" :key="i" x="50%" dy="4.2vw" class="translation">{{ line }}</tspan>
+          <tspan v-for="(line, i) in lines" :key="i" x="50%" dy="4.4vw" :class="{ stroke : classStroke, shadow : classShadow }">{{ line }}</tspan>
+          <tspan v-for="(line, i) in translatedLines" :key="i" x="50%" dy="4.2vw" :class="{ stroke : classTranslationStroke, shadow : classTranslationShadow }" class="translation">{{ line }}</tspan>
         </text>
       </svg>
     </Transition>
@@ -33,31 +29,22 @@ export default defineComponent({
       const section = this.control.translationSections?.[this.control.selectedSectionIndex]
       return section?.slides?.[this.control.selectedSlideIndex] || []
     },
-    styleFont () {
-      const style = {}
-      if (!this.$store.serviceType.font) return style
-      
-      switch (this.$store.serviceType.font) {
-        case 'standaard':
-        case 'Alan Sans':
-          style.fontFamily = '\'Alan Sans\', Ubuntu, sans-serif'
-          break
-        case 'Ubuntu':
-          style.fontFamily = 'Ubuntu, sans-serif'
-          break
-        case 'CMG Sans':
-          style.fontFamily = 'CMG Sans, sans-serif'
-          break
-        default:
-      }
-      return style
+    // style
+    sStyles () {
+      return this.$store.styles?.l?.song
     },
     classStroke () {
-      return this.$store.serviceType.stroke
+      return this.sStyles?.strokeWidth !== '0vw' ? true : false
     },
     classShadow () {
-      return this.$store.serviceType.shadow
-    }
+      return this.sStyles?.shadow ? true : false
+    },
+    classTranslationStroke () {
+      return this.sStyles?.translation?.strokeWidth !== '0vw' ? true : false
+    },
+    classTranslationShadow () {
+      return this.sStyles?.translation?.shadow ? true : false
+    },
   }
 })
 </script>
@@ -68,6 +55,7 @@ export default defineComponent({
 }
 
 .song-output-livestream {
+  font-family: v-bind(fontFamily);
   position: fixed;
   width: 100%;
   height: 100%;
@@ -80,62 +68,59 @@ export default defineComponent({
   }
 
   tspan {
+    font-style: v-bind('sStyles.fontStyle');
+    font-weight: v-bind('sStyles.fontWeight');
     font-size: 3.8vw;
     letter-spacing: 0.01vw;
     fill: #fff;
     text-anchor: middle;
     dominant-baseline: middle;
-  }
+  
+    &.translation {
+      fill: #bbb;
+      font-style: v-bind('sStyles.translation.fontStyle');
+      font-weight: v-bind('sStyles.translation.fontWeight');
+      font-size: 3vw;
+    }
 
-  tspan.translation {
-    fill: #bbb;
-    font-style: italic;
-    font-size: 3vw;
-  }
-
-  // --- STROKE ---
-  &.stroke {
-    tspan {
+    // --- STROKE ---
+    &.stroke {
       stroke: #000;
-      stroke-width: 0.5vw;
+      stroke-width: v-bind('sStyles.strokeWidth');
       stroke-linejoin: round;
       paint-order: stroke;
+      
+      &.translation {
+        stroke-width: v-bind('sStyles.translation.strokeWidth');
+      }
     }
 
-    tspan.translation {
-      stroke-width: 0.4vw;
-    }
-
-    &.alpha tspan {
-      stroke: #fff;
-    }
-  }
-
-  // --- SHADOW ---
-  &.shadow {
-    tspan {
+    // --- SHADOW ---
+    &.shadow {
       filter: shadow(#000, 0.8);
-    }
-
-    tspan.translation {
-      filter: shadow(#000, 0.5);
-    }
-
-    &.alpha {
-      tspan {
-        filter: shadow(#fff, 0.8);
-      }
-
-      tspan.translation {
-        filter: shadow(#fff, 0.5);
+    
+      &.translation {
+        filter: shadow(#000, 0.5);
       }
     }
   }
 
-  // --- ALPHA (zonder stroke/shadow) ---
+  // --- ALPHA ---
   &.alpha {
     tspan {
       fill: #fff;
+
+      &.stroke {
+        stroke: #fff;
+      }
+
+      &.shadow {
+        filter: shadow(#fff, 0.8);
+
+        &.translation {
+          filter: shadow(#fff, 0.5);
+        }
+      }
     }
   }
   

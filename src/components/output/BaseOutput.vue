@@ -22,6 +22,9 @@ export default defineComponent({
     backgroundImageUrl () {
       return this.$store.getMediaUrl(this.settings.bgFileId)
     },
+    fontFamily () {
+      return this.$store.styles?.fontFamily
+    },
     styleBgBeamer () {
       const style = {}
 

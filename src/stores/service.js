@@ -1,5 +1,5 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep, defaultsDeep } from 'lodash-es'
 import { nanoid } from 'nanoid'
 import PACKAGE from '../../package.json'
 import presentationPresets from '@/components/presentation-presets.js'
@@ -7,8 +7,11 @@ import { versionUpdate } from './versionUpdate.js'
 import { sanitizerHtmlService } from '@/components/common/CleanText.js'
 import { addControlCloneDeep } from '@/components/presentation-control-create.js'
 import oscOutput from '@/components/osc-output-settings.js'
+import stylesDefault from '@/components/styles-output-settings.js'
 
 let clearLastShortKey
+
+const savedStylesDefault = localStorage.getItem('stylesDefault') || ''
 
 export const useServiceStore = defineStore('service', {
   state: () => ({
@@ -29,12 +32,14 @@ export const useServiceStore = defineStore('service', {
     searchBaseIsLocal: !(localStorage.getItem('database.searchBase') === 'cloud' || false),
     algoliaIndexId: localStorage.getItem('database.algoliaIndexId') ? parseInt(localStorage.getItem('database.algoliaIndexId')) : 0,
     splitSongLines: localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4,
-    serviceType: { 
-      font: localStorage.getItem('serviceType.font') || 'standaard',
-      stroke: localStorage.getItem('serviceType.stroke')  === 'false' ? false : true,
-      shadow: localStorage.getItem('serviceType.shadow')  === 'false' ? false : true,
-      position: localStorage.getItem('serviceType.position') || 'top'
-    },
+    serviceType: localStorage.getItem('serviceType') || 'standaard',
+    styles: savedStylesDefault ?  // from serviceType or custom servicetype --> in app-settings
+      defaultsDeep( // waar geen waarde is gebruk de standaard
+        {},
+        JSON.parse(savedStylesDefault), // opgeslagen waarden
+        cloneDeep(stylesDefault) // standaard waarden
+      )
+      : cloneDeep(stylesDefault), // default setting
     dbCollections: [''], // start with 1 empty string so showpopup works to load rest
     message: '',
     lastShortKey: '',

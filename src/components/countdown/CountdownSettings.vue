@@ -73,11 +73,11 @@ export default defineComponent({
       ],
       positions: [
         {
-          label: 'Rechts onder (standaard)',
+          label: 'Rechts onder',
           value: 'RO'
         },
         {
-          label: 'Links onder',
+          label: 'Links onder (standaard)',
           value: 'LO'
         },
         {

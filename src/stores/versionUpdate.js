@@ -102,7 +102,7 @@ export function versionUpdate (service) {
       service.presentations.forEach(presentation => {
         switch (presentation.type) {
           case 'countdown': {
-            presentation.settings.position = 'RO'
+            presentation.settings.position = 'LO'
             break
           }
           default:

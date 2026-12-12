@@ -95,20 +95,8 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
   *
   * Na alle lines[] gehad te hebben geef allLines[] retour
   */
-  let styleBold = 'bold' // default bold = size 700 (normal = 400)
-  switch (fontWeight) {
-    case '300':
-      styleBold = '600'
-      break
-    case '600':
-      styleBold = '800'
-      break
-    case '700':
-    case '800':
-      styleBold = '900'
-      break
-    default:
-  }
+  const styleBold = boldFontWeight(fontWeight) // default bold = size 700 (normal = 400)
+
   const allBeamerSections = []
   let allLines = []
 
@@ -408,4 +396,18 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
   }
   
   return allBeamerSections
+}
+
+export function boldFontWeight (fontWeight) {
+  switch (fontWeight) {
+    case '300':
+      return '600'
+    case '600':
+      return '800'
+    case '700':
+    case '800':
+      return '900'
+    default:
+      return 'bold' // default bold = size 700 (normal = 400)
+  }
 }

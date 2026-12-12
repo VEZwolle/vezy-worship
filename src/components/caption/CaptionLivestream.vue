@@ -18,6 +18,12 @@ export default defineComponent({
       default: '-default'
     },
     alpha: Boolean
+  },
+  computed: {
+    // style
+    fontFamily () {
+      return this.$store.styles?.fontFamily
+    }
   }
 })
 </script>
@@ -25,6 +31,7 @@ export default defineComponent({
 <style scoped lang="scss">
 .caption {
   position: relative;
+  font-family: v-bind(fontFamily);
 
   .title {
     position: absolute;
