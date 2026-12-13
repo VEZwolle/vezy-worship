@@ -408,7 +408,7 @@ export default defineComponent({
       text-decoration: underline;
     }
     .sup {
-      fill: gray;
+      fill: v-bind('sStyles.text.sup.fill');
       font-size: 0.7em;
       baseline-shift: 3;
 

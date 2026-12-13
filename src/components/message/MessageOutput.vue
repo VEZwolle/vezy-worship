@@ -15,8 +15,12 @@ export default defineComponent({
     message () {
       return this.$store.message
     },
+    // styles
     fontFamily () {
       return this.$store.styles?.fontFamily
+    },
+    sStyles () {
+      return this.$store.styles?.b?.message
     },
   }
 })
@@ -30,19 +34,21 @@ export default defineComponent({
   padding: 3vw;
   width: 100%;
   height: 5vw;
-  background: $primary;
+  background: v-bind('sStyles.background');
 }
 .message-box {
   overflow: hidden;
 }
 .message-text {
   font-family: v-bind(fontFamily);
+  font-style: v-bind('sStyles.fontStyle');
+  font-weight: v-bind('sStyles.fontWeight');
   margin: auto;
   padding: 1.5vw;
   text-align: center;
   font-size: 3.4vw;
   letter-spacing: 0.01vw;
-  color: #fff;
+  color: v-bind('sStyles.fill');
   width: 100%;
   max-width: 100%;
   line-height: 2.2vw;

@@ -109,6 +109,7 @@
             <q-tab name="song" label="Liederen" />
             <q-tab name="caption" label="Titel/Bijbeltekst" />
             <q-tab name="countdown" label="Aftelklok" />
+            <q-tab name="message" label="Mededeling" />
           </q-tabs>
           <q-separator />
 
@@ -139,8 +140,11 @@
             <q-tab-panel name="caption">
               <div class="text-h6">Titels/Bijbeltekst Beamer</div>
               <div class="row q-gutter-x-sm">
+                <div class="col colum">
+                  <AppSettingsFont label="Text" :font-settings="styles.b.caption.text" />
+                  <AppSettingsFont label="Nummer (sup)" :font-settings="styles.b.caption.text.sup" />
+                </div>
                 <AppSettingsFont label="Titel" :font-settings="styles.b.caption.title" class="col" />
-                <AppSettingsFont label="Text" :font-settings="styles.b.caption.text" class="col" />
               </div>
               <q-separator color="secondary" class="q-my-md" />
               <div class="row q-gutter-x-sm">
@@ -160,6 +164,13 @@
                 Aftelklok Livestream
               </div>
               <AppSettingsFont label="Aftelklok" :font-settings="styles.l.countdown" class="col" />
+            </q-tab-panel>
+
+            <q-tab-panel name="message">
+              <div class="text-h6">
+                Mededeling
+              </div>
+              <AppSettingsFont label="Mededeling" :font-settings="styles.b.message" class="col" />
             </q-tab-panel>
 
           </q-tab-panels>

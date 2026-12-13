@@ -10,7 +10,7 @@ export default {
       shadow: false,
       position: 'top',
       translation: {
-        fill: '#bbb',
+        fill: '#ACA896',
         stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 400,
@@ -25,7 +25,10 @@ export default {
         // fontStyle: 'normal', // wordt in textvak zelf aangepast
         fontWeight: 500,
         strokeWidth: '0vw',
-        shadow: false
+        shadow: false,
+        sup: {
+          fill: '#ACA896'
+        }
       },
       title: {
         fill: '#fff',
@@ -36,7 +39,7 @@ export default {
         shadow: false,
       },
       scriptureTitle: {
-        fill: '#ffffff99', //rgba(255, 255, 255, 0.6)',
+        fill: '#65644699', //rgba(255, 255, 255, 0.6)',
         stroke: '#00000099', // rgba(0, 0, 0, 0.6)'
         fontStyle: 'normal',
         fontWeight: 400,
@@ -51,7 +54,13 @@ export default {
         strokeWidth: '0vw',
         shadow: false,
       }
-    }
+    },
+    message: {
+      background: '#1a361d',
+      fill: '#fff',
+      fontStyle: 'normal',
+      fontWeight: 400
+    },
   },
   l: { // livestream
     song: {
@@ -62,7 +71,7 @@ export default {
       strokeWidth: '0.3vw',
       shadow: true,
       translation: {
-        fill: '#bbb',
+        fill: '#ACA896',
         stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 400,
@@ -72,13 +81,13 @@ export default {
     },
     caption: {
       text: {
-        background: '#fff',
-        fill: '#000',
+        background: '#DCDAD2',
+        fill: '#1a361d',
         fontWeight: 400
       },
       title: {
-        background: '#a64d8a',
-        fill: '#fff',
+        background: '#d7ae00',
+        fill: '#1a361d',
         fontStyle: 'normal',
         fontWeight: 400
       },
@@ -121,7 +130,10 @@ export const vezy2default = {
         // fontStyle: 'normal', // wordt in textvak zelf gewijzigd
         fontWeight: 400,
         strokeWidth: '0.5vw',
-        shadow: true
+        shadow: true,
+        sup: {
+          fill: '#808080'
+        }
       },
       title: {
         fill: '#fff',
@@ -147,7 +159,13 @@ export const vezy2default = {
         strokeWidth: '0.3vw',
         shadow: true,
       }
-    }
+    },
+    message: {
+      background: '#a64d8a',
+      fill: '#fff',
+      fontStyle: 'normal',
+      fontWeight: 400
+    },
   },
   l: { // livestream
     song: {
@@ -170,7 +188,7 @@ export const vezy2default = {
       text: {
         background: '#fff',
         fill: '#000',
-        fontWeight: 400
+        fontWeight: 400,
       },
       title: {
         background: '#a64d8a',
