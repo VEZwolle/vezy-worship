@@ -139,13 +139,19 @@
             <q-tab-panel name="caption">
               <div class="text-h6">Titels/Bijbeltekst Beamer</div>
               <div class="row q-gutter-x-sm">
-                <AppSettingsFont label="Text" :font-settings="styles.b.caption.text" class="col" />
                 <AppSettingsFont label="Titel" :font-settings="styles.b.caption.title" class="col" />
+                <AppSettingsFont label="Text" :font-settings="styles.b.caption.text" class="col" />
               </div>
               <q-separator color="secondary" class="q-my-md" />
               <div class="row q-gutter-x-sm">
-                <AppSettingsFont label="Label Thema" :font-settings="styles.b.caption.themeLabel" class="col" />
                 <AppSettingsFont label="Titel Bijbeltekst" :font-settings="styles.b.caption.scriptureTitle" class="col" />
+                <AppSettingsFont label="Label Thema" :font-settings="styles.b.caption.themeLabel" class="col" />
+              </div>
+              <q-separator color="secondary" class="q-my-md" />
+              <div class="text-h6">Titels/Bijbeltekst Livestream</div>
+              <div class="row q-gutter-x-sm">
+                <AppSettingsFont label="Titel" :font-settings="styles.l.caption.title" class="col" />
+                <AppSettingsFont label="Text" :font-settings="styles.l.caption.text" class="col" />
               </div>
             </q-tab-panel>
             

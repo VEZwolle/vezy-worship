@@ -73,7 +73,7 @@ export default defineComponent({
 
     font-size: 3.4vw;
     letter-spacing: 0.01vw;
-    fill: #fff;
+    fill: v-bind('sStyles.fill');
     font-style: v-bind('sStyles.fontStyle');
     font-weight: v-bind('sStyles.fontWeight');
 
@@ -81,7 +81,7 @@ export default defineComponent({
     dominant-baseline: hanging;
 
     &.stroke {
-        stroke: #000;
+        stroke: v-bind('sStyles.stroke');
         stroke-width: v-bind('sStyles.strokeWidth');
         stroke-linejoin: round;
         paint-order: stroke;

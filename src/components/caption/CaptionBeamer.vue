@@ -179,29 +179,29 @@ export default defineComponent({
     },
     classStroke () {
       return {
-        text: this.sStyles?.text.strokeWidth !== '0vw' ? true : false,
+        text: this.sStyles?.text?.strokeWidth !== '0vw' ? true : false,
         title: this.format === 'Bijbeltekst'
-          ? this.sStyles?.scriptureTitle.strokeWidth !== '0vw' ? true : false
-          : this.sStyles?.title.strokeWidth !== '0vw' ? true : false,
-        label: this.sStyles?.themeLabel.strokeWidth !== '0vw' ? true : false,
+          ? this.sStyles?.scriptureTitle?.strokeWidth !== '0vw' ? true : false
+          : this.sStyles?.title?.strokeWidth !== '0vw' ? true : false,
+        label: this.sStyles?.themeLabel?.strokeWidth !== '0vw' ? true : false,
       }
     },
     classShadow () {
       return {
-        text: this.sStyles?.text.shadow ? true : false,
+        text: this.sStyles?.text?.shadow ? true : false,
         title: this.format === 'Bijbeltekst'
-          ? this.sStyles?.scriptureTitle.shadow ? true : false
+          ? this.sStyles?.scriptureTitle?.shadow ? true : false
           : this.sStyles?.title.shadow ? true : false,
-        label: this.sStyles?.themeLabel.shadow ? true : false,
+        label: this.sStyles?.themeLabel?.shadow ? true : false,
       }
     },
     stylesBoldFontWeight () {
       return {
-        text: boldFontWeight(this.sStyles?.text.fontWeight),
+        text: boldFontWeight(this.sStyles?.text?.fontWeight),
         title: this.format === 'Bijbeltekst'
-          ? boldFontWeight(this.sStyles?.scriptureTitle.fontWeight)
-          : boldFontWeight(this.sStyles?.title.fontWeight),
-        label: boldFontWeight(this.sStyles?.themeLabel.fontWeight)
+          ? boldFontWeight(this.sStyles?.scriptureTitle?.fontWeight)
+          : boldFontWeight(this.sStyles?.title?.fontWeight),
+        label: boldFontWeight(this.sStyles?.themeLabel?.fontWeight)
       }
     }
   }
@@ -233,12 +233,12 @@ export default defineComponent({
         letter-spacing: 0.01vw;
         font-style: v-bind('sStyles.themeLabel.fontStyle');
         font-weight: v-bind('sStyles.themeLabel.fontWeight');
-        fill: #fff;
+        fill: v-bind('sStyles.themeLabel.fill');
         text-anchor: left;
         dominant-baseline: Auto;
       }
       &.stroke text {
-        stroke: #000;
+        stroke: v-bind('sStyles.themeLabel.stroke');
         stroke-width: v-bind('sStyles.themeLabel.strokeWidth');
         stroke-linejoin: round;
         paint-order: stroke;
@@ -271,12 +271,12 @@ export default defineComponent({
         letter-spacing: 0.01vw;
         font-style: v-bind('sStyles.title.fontStyle');
         font-weight: v-bind('sStyles.title.fontWeight');
-        fill: #fff;
+        fill: v-bind('sStyles.title.fill');
         text-anchor: left;
         dominant-baseline: Auto;
       }
       &.stroke text {
-        stroke: #000;
+        stroke: v-bind('sStyles.title.stroke');
         stroke-width: v-bind('sStyles.title.strokeWidth');
         stroke-linejoin: round;
         paint-order: stroke;
@@ -306,10 +306,10 @@ export default defineComponent({
       text-anchor: end;
       font-style: v-bind('sStyles.scriptureTitle.fontStyle');
       font-weight: v-bind('sStyles.scriptureTitle.fontWeight');
-      fill: rgba(255, 255, 255, 0.6);
+      fill: v-bind('sStyles.scriptureTitle.fill'); //rgba(255, 255, 255, 0.6);
 
       .stroke & {
-        stroke: rgba(0, 0, 0, 0.6);
+        stroke: v-bind('sStyles.scriptureTitle.stroke'); // rgba(0, 0, 0, 0.6);
         stroke-width: v-bind('sStyles.scriptureTitle.strokeWidth');
       }
       
@@ -366,14 +366,13 @@ export default defineComponent({
       text {
         font-size: 3.4vw;
         letter-spacing: 0.00vw;
-        fill: #fff;
-        font-style: v-bind('sStyles.text.fontStyle');
+        fill: v-bind('sStyles.text.fill');
         font-weight: v-bind('sStyles.text.fontWeight');
         text-anchor: left;
         dominant-baseline: Auto;
       }
       &.stroke text {
-      stroke: #000;
+      stroke: v-bind('sStyles.text.stroke');
       stroke-width: v-bind('sStyles.text.strokeWidth');
       stroke-linejoin: round;
       paint-order: stroke;

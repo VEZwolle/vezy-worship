@@ -86,12 +86,12 @@ export default defineComponent({
       font-weight: v-bind('sStyles.fontWeight');
       font-size: 3.8vw;
       letter-spacing: 0.01vw;
-      fill: #fff;
+      fill: v-bind('sStyles.fill');
       text-anchor: middle;
       dominant-baseline: middle;
 
       &.translation {
-        fill: #bbb;
+        fill: v-bind('sStyles.translation.fill');
         font-style: v-bind('sStyles.translation.fontStyle');
         font-weight: v-bind('sStyles.translation.fontWeight');
         font-size: 3.4vw;
@@ -99,12 +99,13 @@ export default defineComponent({
 
       // --- STROKE ---
       &.stroke {
-        stroke: #000;
+        stroke: v-bind('sStyles.stroke');
         stroke-width: v-bind('sStyles.strokeWidth');
         stroke-linejoin: round;
         paint-order: stroke;
 
         &.translation {
+          stroke: v-bind('sStyles.translation.stroke');
           stroke-width: v-bind('sStyles.translation.strokeWidth');
         }
       }

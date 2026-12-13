@@ -2,12 +2,16 @@ export default {
   fontFamily: '\'Alan Sans\', Ubuntu, sans-serif', //'\'Alan Sans\', Ubuntu, sans-serif' //'Ubuntu, sans-serif' // 'CMG Sans, sans-serif'
   b: { // beamer
     song: {
+      fill: '#fff',
+      stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 500,
       strokeWidth: '0vw',
       shadow: false,
       position: 'top',
       translation: {
+        fill: '#bbb',
+        stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 400,
         strokeWidth: '0vw',
@@ -16,24 +20,32 @@ export default {
     },
     caption: {
       text: {
-        fontStyle: 'normal',
+        fill: '#fff',
+        stroke: '#000',
+        // fontStyle: 'normal', // wordt in textvak zelf aangepast
         fontWeight: 500,
         strokeWidth: '0vw',
         shadow: false
       },
       title: {
+        fill: '#fff',
+        stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 700,
         strokeWidth: '0vw',
         shadow: false,
       },
       scriptureTitle: {
+        fill: '#ffffff99', //rgba(255, 255, 255, 0.6)',
+        stroke: '#00000099', // rgba(0, 0, 0, 0.6)'
         fontStyle: 'normal',
         fontWeight: 400,
         strokeWidth: '0vw',
         shadow: false,
       },
       themeLabel: {
+        fill: '#fff',
+        stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 300,
         strokeWidth: '0vw',
@@ -43,18 +55,37 @@ export default {
   },
   l: { // livestream
     song: {
+      fill: '#fff',
+      stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 500,
       strokeWidth: '0.3vw',
       shadow: true,
       translation: {
+        fill: '#bbb',
+        stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 400,
         strokeWidth: '0.25vw',
         shadow: true
       }
     },
+    caption: {
+      text: {
+        background: '#fff',
+        fill: '#000',
+        fontWeight: 400
+      },
+      title: {
+        background: '#a64d8a',
+        fill: '#fff',
+        fontStyle: 'normal',
+        fontWeight: 400
+      },
+    },
     countdown: {
+      fill: '#fff',
+      stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 500,
       strokeWidth: '0.4vw',
@@ -68,11 +99,15 @@ export const vezy2default = {
   b: { // beamer
     song: {
       position: 'top',
+      fill: '#fff',
+      stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 400,
       strokeWidth: '0.5vw',
       shadow: true,
       translation: {
+        fill: '#bbb',
+        stroke: '#000',
         fontStyle: 'italic',
         fontWeight: 400,
         strokeWidth: '0.4vw',
@@ -81,24 +116,32 @@ export const vezy2default = {
     },
     caption: {
       text: {
-        fontStyle: 'normal',
+        fill: '#fff',
+        stroke: '#000',
+        // fontStyle: 'normal', // wordt in textvak zelf gewijzigd
         fontWeight: 400,
         strokeWidth: '0.5vw',
         shadow: true
       },
       title: {
+        fill: '#fff',
+        stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 700,
         strokeWidth: '0.5vw',
         shadow: true,
       },
       scriptureTitle: {
+        fill: '#ffffff99', //rgba(255, 255, 255, 0.6)',
+        stroke: '#00000099', // rgba(0, 0, 0, 0.6)'
         fontStyle: 'normal',
         fontWeight: 300,
         strokeWidth: '0.5vw',
         shadow: true,
       },
       themeLabel: {
+        fill: '#fff',
+        stroke: '#000',
         fontStyle: 'italic',
         fontWeight: 400,
         strokeWidth: '0.3vw',
@@ -108,18 +151,37 @@ export const vezy2default = {
   },
   l: { // livestream
     song: {
+      fill: '#fff',
+      stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 400,
       strokeWidth: '0.5vw',
       shadow: true,
       translation: {
+        fill: '#bbb',
+        stroke: '#000',
         fontStyle: 'italic',
         fontWeight: 400,
         strokeWidth: '0.4vw',
         shadow: true
       }
     },
+    caption: {
+      text: {
+        background: '#fff',
+        fill: '#000',
+        fontWeight: 400
+      },
+      title: {
+        background: '#a64d8a',
+        fill: '#fff',
+        fontStyle: 'normal',
+        fontWeight: 400
+      },
+    },
     countdown: {
+      fill: '#fff',
+      stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 400,
       strokeWidth: '0.5vw',
@@ -129,66 +191,30 @@ export const vezy2default = {
 }
 
 export const vezy2glow = {
+  ...vezy2default, // zelfde als vezy2default, alleen aanpassingen aan onderdelen. let op bij vervangen sub array
   fontFamily: 'CMG Sans, sans-serif',
   b: { // beamer
+    ...vezy2default.b,
     song: {
+      ...vezy2default.b.song,
       position: 'mid',
-      fontStyle: 'normal',
-      fontWeight: 400,
-      strokeWidth: '0.5vw',
-      shadow: true,
-      translation: {
-        fontStyle: 'italic',
-        fontWeight: 400,
-        strokeWidth: '0.4vw',
-        shadow: true
-      }
     },
-    caption: {
-      text: {
-        fontStyle: 'normal',
-        fontWeight: 400,
-        strokeWidth: '0.5vw',
-        shadow: true
-      },
-      title: {
-        fontStyle: 'normal',
-        fontWeight: 700,
-        strokeWidth: '0.5vw',
-        shadow: true,
-      },
-      scriptureTitle: {
-        fontStyle: 'normal',
-        fontWeight: 300,
-        strokeWidth: '0.5vw',
-        shadow: true,
-      },
-      themeLabel: {
-        fontStyle: 'italic',
-        fontWeight: 400,
-        strokeWidth: '0.3vw',
-        shadow: true,
-      }
-    }
-  },
-  l: { // livestream
-    song: {
-      fontStyle: 'normal',
-      fontWeight: 400,
-      strokeWidth: '0.5vw',
-      shadow: true,
-      translation: {
-        fontStyle: 'italic',
-        fontWeight: 400,
-        strokeWidth: '0.4vw',
-        shadow: true
-      }
-    },
-    countdown: {
-      fontStyle: 'normal',
-      fontWeight: 400,
-      strokeWidth: '0.5vw',
-      shadow: true,
-    }
   }
 }
+
+
+export const colorList = [
+  { label: 'zwart', value: '#000' },
+  { label: 'wit', value: '#fff' },
+  { label: 'groen-100', value: '#1a361d' },
+  { label: 'groen-50', value: '#7D8572' },
+  { label: 'groen-20', value: '#C7C9C1' },
+  { label: 'olijf-100', value: '#656446' },
+  { label: 'olijf-50', value: '#ACA896' },
+  { label: 'olijf-20', value: '#DCDAD2' },
+  { label: 'zand-100', value: '#d6ccbf' },
+  { label: 'zand-50', value: '#EBE5DF' },
+  { label: 'zand-20', value: '#F7F5F3' },
+  { label: 'geel', value: '#d7ae00' },
+  { label: 'paars', value: '#9f8bb3' },
+]

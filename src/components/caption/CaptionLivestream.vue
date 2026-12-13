@@ -23,6 +23,9 @@ export default defineComponent({
     // style
     fontFamily () {
       return this.$store.styles?.fontFamily
+    },
+    sStyles () {
+      return this.$store.styles?.l?.caption
     }
   }
 })
@@ -35,8 +38,10 @@ export default defineComponent({
 
   .title {
     position: absolute;
-    background: $primary;
-    color: #fff;
+    background: v-bind('sStyles.title.background');
+    color: v-bind('sStyles.title.fill');
+    font-style: v-bind('sStyles.title.fontStyle');
+    font-weight: v-bind('sStyles.title.fontWeight');
     padding: 0.3vw 5vw 0.3vw 1vw;
     width: max-content;
     min-width: 15vw;
@@ -45,7 +50,9 @@ export default defineComponent({
     font-size: 1.8vw;
   }
   .text {
-    background: #fff;
+    background: v-bind('sStyles.text.background');
+    color: v-bind('sStyles.text.fill');
+    font-weight: v-bind('sStyles.text.fontWeight');
     min-width: 30vw;
     max-width: 100%;
     font-size: 2.2vw;
