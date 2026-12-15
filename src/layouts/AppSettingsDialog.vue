@@ -479,7 +479,7 @@ export default defineComponent({
       return algoliaIndexNames
     },
     imageWidth () {
-      return `${9 * this.$store.outputRatio}vh`
+      return `${9 * this.$appSettings.outputRatio}vh`
     },
     imageBgStyle () {
       const style = {}
@@ -583,9 +583,9 @@ export default defineComponent({
         splitSongLines : this.splitSongLines,
       })
       this.$appSettings.$patch({
-        osc : this.osc,
+        osc : cloneDeep(this.osc),
         serviceType : this.serviceType,
-        styles : this.styles
+        styles : cloneDeep(this.styles)
       })
 
       this.loading = false
@@ -712,7 +712,7 @@ export default defineComponent({
       })
       this.$appSettings.$patch({
         serviceType : this.serviceType,
-        styles : this.styles
+        styles : cloneDeep(this.styles)
       })
 
       this.loading = false

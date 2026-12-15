@@ -7,7 +7,7 @@ const savedStylesDefault = localStorage.getItem('stylesDefault') || ''
 
 export const useSettingsStore = defineStore('settings', {
   state: () => ({
-    serviceType: localStorage.getItem('serviceType') || 'standaard',
+    outputRatio: 16 / 9,
     styles: savedStylesDefault ?  // from serviceType or custom servicetype --> in app-settings
       defaultsDeep( // waar geen waarde is gebruk de standaard
         {},
@@ -15,6 +15,9 @@ export const useSettingsStore = defineStore('settings', {
         cloneDeep(stylesDefault) // standaard waarden
       )
       : cloneDeep(stylesDefault), // default setting
+
+    // onder geen sync (zie share onderin dit bestand)
+    serviceType: localStorage.getItem('serviceType') || 'standaard',
     osc: {
       enabled: localStorage.getItem('oscEnabled') === 'true' || false,
       outAddress: localStorage.getItem('oscOutAddress') || 'localhost',
@@ -23,7 +26,13 @@ export const useSettingsStore = defineStore('settings', {
     }
   }),
   getters: {},
-  actions: {}
+  actions: {},
+    share: { // piniaSharedState --> deze waarde niet syncen met output schermen.
+    omit: [
+      'serviceType',
+      'osc' // outputOSC staat in live control
+    ]
+  }
 })
 
 if (import.meta.hot) {

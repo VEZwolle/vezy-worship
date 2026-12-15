@@ -12,24 +12,25 @@ let clearLastShortKey
 export const useServiceStore = defineStore('service', {
   state: () => ({
     service: null,
-    serviceSaved: null,
     media: {},
     replaceBackgroundUrl: null,
     replaceDefaultsImages: null,
-    outputRatio: 16 / 9,
     previewPresentation: null,
     livePresentation: null,
     isClear: true,
     isOnlyLivestreamClear: false,
     noLivestream: false,
+    splitSongLines: localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4,
+    message: '',
+
+    // onder geen sync (zie share onderin dit bestand)
+    serviceSaved: null,
     arrowKeyContinueRemoteSetlist: 0, // 0 = false, 1 = true, 2 = true + remote keys
     arrowKeyLocation: false, // true = preview, false = live
     startEnd: false, // start in live aan einde item
     searchBaseIsLocal: !(localStorage.getItem('database.searchBase') === 'cloud' || false),
     algoliaIndexId: localStorage.getItem('database.algoliaIndexId') ? parseInt(localStorage.getItem('database.algoliaIndexId')) : 0,
-    splitSongLines: localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4,
     dbCollections: [''], // start with 1 empty string so showpopup works to load rest
-    message: '',
     lastShortKey: '',
     setlistScroll: false,
   }),
@@ -39,6 +40,9 @@ export const useServiceStore = defineStore('service', {
     },
     livePresentationId(state) {
       return state.livePresentation?.id
+    },
+    isSaved(state) {
+      return (!state.service ? true : JSON.stringify(state.service) === state.serviceSaved)
     }
   },
   actions: {
@@ -59,7 +63,7 @@ export const useServiceStore = defineStore('service', {
         state.previewPresentation = null
         state.livePresentation = null
       })
-      this.serviceSaved = JSON.stringify(this.service)
+      this.setServiceSaved
     },
     addService (data) {
       // first update en check
@@ -353,6 +357,19 @@ export const useServiceStore = defineStore('service', {
       }
       return mediaIds
     }
+  },
+  share: { // piniaSharedState --> deze waarde niet syncen met output schermen.
+    omit: [
+      'serviceSaved',
+      'arrowKeyContinueRemoteSetlist',
+      'arrowKeyLocation',
+      'startEnd',
+      'searchBaseIsLocal',
+      'algoliaIndexId',
+      'dbCollections',
+      'lastShortKey',
+      'setlistScroll'
+    ]
   }
 })
 

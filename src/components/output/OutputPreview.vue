@@ -1,5 +1,5 @@
 <template>
-  <q-responsive :ratio="$store.outputRatio" class="output-preview" :style="style">
+  <q-responsive :ratio="$appSettings.outputRatio" class="output-preview" :style="style">
     <iframe v-show="show" ref="iframe" />
     <img v-if="visualView" :src="visualViewPng" class="overlay">
   </q-responsive>
