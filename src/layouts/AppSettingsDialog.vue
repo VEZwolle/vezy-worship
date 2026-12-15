@@ -104,6 +104,8 @@
               @click="updateStoreStyle()"
               label="Update Live" />
           </div>
+          <q-btn label="Exporteer" @click="styleExportOutput" />
+          <q-btn label="Importeer" @click="styleImportOutput" />
 
           <q-tabs v-model="tabSettings2" class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator :breakpoint="0">
             <q-tab name="song" label="Liederen" />
@@ -123,8 +125,8 @@
                   </div>
                   <q-select v-model="styles.b.song.position" :options="serviceTypesPosition" outlined emit-value map-options label="Hoogte liedtekst" class="col" />
                 </div>
-                <AppSettingsFont label="Liederen text" :font-settings="styles.b.song" class="col" />
-                <AppSettingsFont label="Vertaling tekst" :font-settings="styles.b.song.translation" class="col" />
+                <AppSettingsFont :key="`b.song${stylesKey}`" label="Liederen text" :font-settings="styles.b.song" class="col" />
+                <AppSettingsFont :key="`b.song.trans${stylesKey}`" label="Vertaling tekst" :font-settings="styles.b.song.translation" class="col" />
               </div>
               <q-separator color="secondary" class="q-my-md" />
               
@@ -132,8 +134,8 @@
                 <div class="col column q-gutter-x-sm">
                   <div class="text-h6">Liederen Livestream</div>
                 </div>
-                <AppSettingsFont label="Liederen text" :font-settings="styles.l.song" class="col" />
-                <AppSettingsFont label="Vertaling tekst" :font-settings="styles.l.song.translation" class="col" />
+                <AppSettingsFont :key="`l.song${stylesKey}`" label="Liederen text" :font-settings="styles.l.song" class="col" />
+                <AppSettingsFont :key="`;l.song.trans${stylesKey}`" label="Vertaling tekst" :font-settings="styles.l.song.translation" class="col" />
               </div>
             </q-tab-panel>
 
@@ -141,21 +143,21 @@
               <div class="text-h6">Titels/Bijbeltekst Beamer</div>
               <div class="row q-gutter-x-sm">
                 <div class="col colum">
-                  <AppSettingsFont label="Text" :font-settings="styles.b.caption.text" />
-                  <AppSettingsFont label="Nummer (sup)" :font-settings="styles.b.caption.text.sup" />
+                  <AppSettingsFont :key="`b.caption.text${stylesKey}`" label="Text" :font-settings="styles.b.caption.text" />
+                  <AppSettingsFont :key="`b.caption.text.sup${stylesKey}`" label="Nummer (sup)" :font-settings="styles.b.caption.text.sup" />
                 </div>
                 <AppSettingsFont label="Titel" :font-settings="styles.b.caption.title" class="col" />
               </div>
               <q-separator color="secondary" class="q-my-md" />
               <div class="row q-gutter-x-sm">
-                <AppSettingsFont label="Titel Bijbeltekst" :font-settings="styles.b.caption.scriptureTitle" class="col" />
-                <AppSettingsFont label="Label Thema" :font-settings="styles.b.caption.themeLabel" class="col" />
+                <AppSettingsFont :key="`b.caption.scripturetitle${stylesKey}`" label="Titel Bijbeltekst" :font-settings="styles.b.caption.scriptureTitle" class="col" />
+                <AppSettingsFont :key="`b.caption.themelabel${stylesKey}`" label="Label Thema" :font-settings="styles.b.caption.themeLabel" class="col" />
               </div>
               <q-separator color="secondary" class="q-my-md" />
               <div class="text-h6">Titels/Bijbeltekst Livestream</div>
               <div class="row q-gutter-x-sm">
-                <AppSettingsFont label="Titel" :font-settings="styles.l.caption.title" class="col" />
-                <AppSettingsFont label="Text" :font-settings="styles.l.caption.text" class="col" />
+                <AppSettingsFont :key="`l.caption.title${stylesKey}`" label="Titel" :font-settings="styles.l.caption.title" class="col" />
+                <AppSettingsFont :key="`l.caption.text${stylesKey}`" label="Text" :font-settings="styles.l.caption.text" class="col" />
               </div>
             </q-tab-panel>
             
@@ -163,14 +165,14 @@
               <div class="text-h6">
                 Aftelklok Livestream
               </div>
-              <AppSettingsFont label="Aftelklok" :font-settings="styles.l.countdown" class="col" />
+              <AppSettingsFont :key="`l.countdown${stylesKey}`" label="Aftelklok" :font-settings="styles.l.countdown" class="col" />
             </q-tab-panel>
 
             <q-tab-panel name="message">
               <div class="text-h6">
                 Mededeling
               </div>
-              <AppSettingsFont label="Mededeling" :font-settings="styles.b.message" class="col" />
+              <AppSettingsFont :key="`message${stylesKey}`" label="Mededeling" :font-settings="styles.b.message" class="col" />
             </q-tab-panel>
 
           </q-tab-panels>
@@ -462,6 +464,7 @@ export default defineComponent({
       splitSongLines: 4,
       serviceType: 'default',
       styles: {},
+      stylesKey: 0,
       loading: false
     }
   },
@@ -664,6 +667,20 @@ export default defineComponent({
       }
       // load into ui
       this.osc.output = cloneDeep(oscOutputImport)
+    },
+    styleExportOutput () {
+      this.$fs.exportStyleConfig(this.styles)
+    },
+    async styleImportOutput () {
+      let stylesImport = await this.$fs.importStyleConfig()
+      if (!stylesImport) return
+      // check if all settings are there
+      this.styles = defaultsDeep( // waar geen waarde is gebruk de standaard
+          {},
+          cloneDeep(stylesImport), // opgeslagen waarden
+          cloneDeep(serviceTypeOutput) // standaard waarden
+        )
+      this.stylesKey++
     },
     loadServiceTypeStyles () {
       if (this.serviceType !== 'custom') this.tab = 'settings'
