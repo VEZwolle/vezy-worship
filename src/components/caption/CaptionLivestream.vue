@@ -45,6 +45,7 @@ export default defineComponent({
     padding: 0.3vw 5vw 0.3vw 1vw;
     width: max-content;
     min-width: 15vw;
+    min-height: 3.2vw;
     border-radius: 0.5vw;
     top: -1.8vw;
     left: 2vw;
