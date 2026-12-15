@@ -1,17 +1,13 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
-import { cloneDeep, defaultsDeep } from 'lodash-es'
+import { cloneDeep } from 'lodash-es'
 import { nanoid } from 'nanoid'
 import PACKAGE from '../../package.json'
 import presentationPresets from '@/components/presentation-presets.js'
 import { versionUpdate } from './versionUpdate.js'
 import { sanitizerHtmlService } from '@/components/common/CleanText.js'
 import { addControlCloneDeep } from '@/components/presentation-control-create.js'
-import oscOutput from '@/components/osc-output-settings.js'
-import stylesDefault from '@/components/styles-output-settings.js'
 
 let clearLastShortKey
-
-const savedStylesDefault = localStorage.getItem('stylesDefault') || ''
 
 export const useServiceStore = defineStore('service', {
   state: () => ({
@@ -32,24 +28,10 @@ export const useServiceStore = defineStore('service', {
     searchBaseIsLocal: !(localStorage.getItem('database.searchBase') === 'cloud' || false),
     algoliaIndexId: localStorage.getItem('database.algoliaIndexId') ? parseInt(localStorage.getItem('database.algoliaIndexId')) : 0,
     splitSongLines: localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4,
-    serviceType: localStorage.getItem('serviceType') || 'standaard',
-    styles: savedStylesDefault ?  // from serviceType or custom servicetype --> in app-settings
-      defaultsDeep( // waar geen waarde is gebruk de standaard
-        {},
-        JSON.parse(savedStylesDefault), // opgeslagen waarden
-        cloneDeep(stylesDefault) // standaard waarden
-      )
-      : cloneDeep(stylesDefault), // default setting
     dbCollections: [''], // start with 1 empty string so showpopup works to load rest
     message: '',
     lastShortKey: '',
     setlistScroll: false,
-    osc: {
-      enabled: localStorage.getItem('oscEnabled') === 'true' || false,
-      outAddress: localStorage.getItem('oscOutAddress') || 'localhost',
-      outPort: localStorage.getItem('oscOutPort') || 7000,
-      output: JSON.parse(localStorage.getItem('oscOutput')) || cloneDeep(oscOutput)
-    }
   }),
   getters: {
     previewPresentationId(state) {

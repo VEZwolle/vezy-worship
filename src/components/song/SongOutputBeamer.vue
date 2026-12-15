@@ -34,7 +34,7 @@ export default defineComponent({
     },
     // style
     sStyles () {
-      return this.$store.styles?.b?.song
+      return this.$appSettings.styles?.b?.song
     },
     classStroke () {
       return this.sStyles?.strokeWidth !== '0vw' ? true : false

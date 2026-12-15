@@ -529,15 +529,19 @@ export default defineComponent({
       this.vezyWorshipApiToken = localStorage.getItem('VezyWorshipApiToken') ? 'is ingesteld' : ''   
       this.splitSongLines = localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4
       this.serviceType = localStorage.getItem('serviceType') || 'default'
-      const savedServiceTypeOutput = localStorage.getItem('serviceTypeOutput') || ''
-      if (savedServiceTypeOutput) {
-        this.styles = defaultsDeep( // waar geen waarde is gebruk de standaard
-          {},
-          JSON.parse(savedServiceTypeOutput), // opgeslagen waarden
-          cloneDeep(serviceTypeOutput) // standaard waarden
-        )
+      if (this.serviceType === 'custom') {
+        const savedServiceTypeOutput = localStorage.getItem('serviceTypeOutput') || ''
+        if (savedServiceTypeOutput) {
+          this.styles = defaultsDeep( // waar geen waarde is gebruk de standaard
+            {},
+            JSON.parse(savedServiceTypeOutput), // opgeslagen waarden
+            cloneDeep(serviceTypeOutput) // standaard waarden
+          )
+        } else {
+          this.styles = cloneDeep(serviceTypeOutput) // default setting
+        }
       } else {
-        this.styles = cloneDeep(serviceTypeOutput) // default setting
+        this.loadServiceTypeStyles
       }
       this.darkMode = localStorage.getItem('darkMode') === 'true'
       this.osc.enabled = localStorage.getItem('oscEnabled') === 'true'
@@ -576,8 +580,10 @@ export default defineComponent({
       localStorage.setItem('oscOutPort', this.osc.outPort)
       localStorage.setItem('oscOutput', JSON.stringify(this.osc.output))
       this.$store.$patch({
-        osc : this.osc,
         splitSongLines : this.splitSongLines,
+      })
+      this.$appSettings.$patch({
+        osc : this.osc,
         serviceType : this.serviceType,
         styles : this.styles
       })
@@ -703,6 +709,8 @@ export default defineComponent({
 
       this.$store.$patch({
         splitSongLines : this.splitSongLines,
+      })
+      this.$appSettings.$patch({
         serviceType : this.serviceType,
         styles : this.styles
       })

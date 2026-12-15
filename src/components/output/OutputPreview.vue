@@ -83,8 +83,9 @@ export default defineComponent({
 
     const app = createApp(this.component, this.$attrs)
 
-    // Sync store
+    // Sync stores
     app.config.globalProperties.$store = this.$store
+    app.config.globalProperties.$appSettings = this.$appSettings
 
     app.mount(iframe.body)
 

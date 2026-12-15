@@ -42,7 +42,7 @@ export default defineComponent({
     },
     // style
     sStyles () {
-      return this.$store.styles?.l?.countdown
+      return this.$appSettings.styles?.l?.countdown
     },
     classStroke () {
       return this.sStyles?.strokeWidth !== '0vw' ? true : false

@@ -22,10 +22,10 @@ export default defineComponent({
   computed: {
     // style
     fontFamily () {
-      return this.$store.styles?.fontFamily
+      return this.$appSettings.styles?.fontFamily
     },
     sStyles () {
-      return this.$store.styles?.l?.caption
+      return this.$appSettings.styles?.l?.caption
     }
   }
 })

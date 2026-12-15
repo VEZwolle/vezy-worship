@@ -23,7 +23,7 @@ export default defineComponent({
       return this.$store.getMediaUrl(this.settings.bgFileId)
     },
     fontFamily () {
-      return this.$store.styles?.fontFamily
+      return this.$appSettings.styles?.fontFamily
     },
     styleBgBeamer () {
       const style = {}
