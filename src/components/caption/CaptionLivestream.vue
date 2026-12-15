@@ -45,6 +45,7 @@ export default defineComponent({
     padding: 0.3vw 5vw 0.3vw 1vw;
     width: max-content;
     min-width: 15vw;
+    border-radius: 0.5vw;
     top: -1.8vw;
     left: 2vw;
     font-size: 1.8vw;
@@ -55,6 +56,7 @@ export default defineComponent({
     font-weight: v-bind('sStyles.text.fontWeight');
     min-width: 30vw;
     max-width: 100%;
+    border-radius: 0.5vw;
     font-size: 2.2vw;
     line-height: 2.7vw;
     padding: 2.2vw 1.5vw 1.5vw 2vw;
