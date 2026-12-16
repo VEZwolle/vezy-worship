@@ -27,7 +27,7 @@ export default defineComponent({
       return this.$store.getMediaUrl(this.settingsimage.fileId)
     },
     factor () {
-      return this.$store.outputRatio / this.settingsimage.ratio
+      return this.$appSettings.outputRatio / this.settingsimage.ratio
     },
     containerStyle () {
       const { zoom, x, y } = this.settingsimage

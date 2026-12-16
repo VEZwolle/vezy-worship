@@ -236,9 +236,6 @@ export default defineComponent({
     }
   },
   computed: {
-    saved () {
-      return (JSON.stringify(this.$store.service) === this.$store.serviceSaved) || !this.$store.service
-    },
     suggestedName () {
       let date = this.$store.service.date
       return date ? `vezy_${date.replace(/\//g,'-')}.vez` : 'setlist.vez'
@@ -250,7 +247,7 @@ export default defineComponent({
   created () {
     if (this.$q.platform.is.electron) {
       window.electron.onAppClose(() => {
-        if (this.saved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
+        if (this.$store.isSaved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
           this.$electron.closeApp()
         }
       })
@@ -288,15 +285,17 @@ export default defineComponent({
     } else {
       // not working on electron -> blijft open.... en geen vraag.
       window.onbeforeunload = (event) => {
-        if (this.saved) {
+        if (!this.$store.isSaved) {
           event.preventDefault()
-        } else {
-          event.returnValue = 'false'
+          //event.returnValue = ''
         }
       }
     }
   },
   mounted () {
+  },
+  beforeUnmount () {
+    window.onbeforeunload = null
   },
   methods: {
     async getPresentationsPresetsSettings () {
@@ -308,11 +307,11 @@ export default defineComponent({
     },
     create () {
       this.getPresentationsPresetsSettings() // check once load default images set by settings -> werkt pas na user input by webapp; >=30 electron; <= v29 always
-      if (this.saved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) this.$refs.serviceSettingsDialog.show()
+      if (this.$store.isSaved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) this.$refs.serviceSettingsDialog.show()
     },
     open (add) {
       this.getPresentationsPresetsSettings() // check once load default images set by settings -> werkt pas na user input by webapp; >=30 electron; <= v29 always
-      if (this.saved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
+      if (this.$store.isSaved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
         this.isLoading = true
         this.$fs.open(add)
           .finally(() => {

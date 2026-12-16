@@ -4,7 +4,7 @@
       <q-tab name="text" label="Liedtekst" />
       <q-tab v-if="!editEmit" name="settings" label="Instellingen" />
       <q-tab v-if="!editEmit" name="background" label="Achtergrond" />
-      <q-tab v-if="!editEmit && $store.osc.enabled" name="osc" label="OSC" />
+      <q-tab v-if="!editEmit && $appSettings.osc.enabled" name="osc" label="OSC" />
     </q-tabs>
 
     <q-separator />

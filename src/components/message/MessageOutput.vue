@@ -17,12 +17,12 @@ export default defineComponent({
     },
     // styles
     fontFamily () {
-      return this.$store.styles?.fontFamily
+      return this.$appSettings.safeStyles.fontFamily
     },
     sStyles () {
-      return this.$store.styles?.b?.message
+      return this.$appSettings.safeStyles.b.message
     },
-  }
+  },
 })
 </script>
 

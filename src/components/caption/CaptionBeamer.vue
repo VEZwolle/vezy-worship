@@ -172,10 +172,10 @@ export default defineComponent({
     },
     // style
     fontFamily () {
-      return this.$store.styles?.fontFamily
+      return this.$appSettings.safeStyles.fontFamily
     },
     sStyles () {
-      return this.$store.styles?.b?.caption
+      return this.$appSettings.safeStyles.b.caption
     },
     classStroke () {
       return {
