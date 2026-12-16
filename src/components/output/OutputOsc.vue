@@ -40,7 +40,7 @@ export default defineComponent({
       return this.presentation?.control
     },
     oscOut () {
-      return this.$appSettings.osc.output
+      return this.$appSettings.safeOscOutput //osc.output
     },
     settingsOsc () {
       return this.settings?.osc ? this.settings.osc : {}

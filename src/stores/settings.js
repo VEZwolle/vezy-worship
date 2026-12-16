@@ -1,35 +1,38 @@
+import { extend } from 'quasar'
 import { defineStore, acceptHMRUpdate } from 'pinia'
-import { cloneDeep, defaultsDeep } from 'lodash-es'
 import oscOutput from '@/components/osc-output-settings.js'
-import stylesDefault from '@/components/styles-output-settings.js'
-
-const savedStylesDefault = localStorage.getItem('stylesDefault') || ''
+import stylesDefault, { getStylesServiceType } from '@/components/styles-output-settings.js'
 
 export const useSettingsStore = defineStore('settings', {
   state: () => ({
     outputRatio: 16 / 9,
-    styles: savedStylesDefault ?  // from serviceType or custom servicetype --> in app-settings
-      defaultsDeep( // waar geen waarde is gebruk de standaard
-        {},
-        JSON.parse(savedStylesDefault), // opgeslagen waarden
-        cloneDeep(stylesDefault) // standaard waarden
-      )
-      : cloneDeep(stylesDefault), // default setting
-
-    // onder geen sync (zie share onderin dit bestand)
     serviceType: localStorage.getItem('serviceType') || 'standaard',
+    styles: extend(true, {}, stylesDefault, parseJson(localStorage.getItem('stylesDefault'), {})),
+    // onder geen sync (zie share onderin dit bestand)
     osc: {
       enabled: localStorage.getItem('oscEnabled') === 'true' || false,
       outAddress: localStorage.getItem('oscOutAddress') || 'localhost',
       outPort: localStorage.getItem('oscOutPort') || 7000,
-      output: JSON.parse(localStorage.getItem('oscOutput')) || cloneDeep(oscOutput)
+      output: extend(true, {}, oscOutput, parseJson(localStorage.getItem('oscOutput'), {}))
     }
   }),
-  getters: {},
-  actions: {},
+  getters: {
+    safeStyles: (state) => {
+      return state.serviceType === 'custom'
+        ? extend(true, {}, stylesDefault, state.styles)
+        : extend(true, {}, getStylesServiceType(state.serviceType) || stylesDefault)
+    },
+    safeOscOutput: (state) => {
+      return extend(true, {}, oscOutput, state.osc.output)
+    },
+  },
+  actions: {
+    parseJson(raw, fallback) {
+      return parseJson(raw, fallback)
+    }
+  },
     share: { // piniaSharedState --> deze waarde niet syncen met output schermen.
     omit: [
-      'serviceType',
       'osc' // outputOSC staat in live control
     ]
   }
@@ -37,4 +40,12 @@ export const useSettingsStore = defineStore('settings', {
 
 if (import.meta.hot) {
   import.meta.hot.accept(acceptHMRUpdate(useSettingsStore, import.meta.hot))
+}
+
+function parseJson(raw, fallback) {
+  try {
+    return raw ? JSON.parse(raw) : fallback }
+  catch {
+    return fallback
+  }
 }

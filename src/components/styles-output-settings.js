@@ -1,4 +1,22 @@
-export default {
+import { extend } from 'quasar'
+
+export const serviceTypesList = [
+        { label: 'Standaard (Alan Sans)', value: 'standaard' },
+        { label: 'Standaard Vezy 2.x (Ubuntu)', value: 'vezy2default' },
+        { label: 'Glow vezy 2.x (CMG Sans)', value: 'vezy2glow' },
+        { label: 'Eigen instellingen', value: 'custom' },
+      ]
+export const serviceTypesFont = [
+        { label: 'Alan Sans', value: '\'Alan Sans\', Ubuntu, sans-serif' },
+        { label: 'Ubuntu', value: 'Ubuntu, sans-serif' },
+        { label: 'CMG Sans (kapitalen)', value: 'CMG Sans, sans-serif' }
+      ]
+export const serviceTypesPosition = [
+        { label: 'Bovenin (standaard)', value: 'top' },
+        { label: 'Gecentreerd (glow)', value: 'mid' },
+      ]
+
+const vezyFullDefault = {
   fontFamily: '\'Alan Sans\', Ubuntu, sans-serif', //'\'Alan Sans\', Ubuntu, sans-serif' //'Ubuntu, sans-serif' // 'CMG Sans, sans-serif'
   b: { // beamer
     song: {
@@ -103,7 +121,7 @@ export default {
   }
 }
 
-export const vezy2default = {
+const vezy2default = {
   fontFamily: 'Ubuntu, sans-serif',
   b: { // beamer
     song: {
@@ -207,19 +225,32 @@ export const vezy2default = {
     }
   }
 }
+const vezy2glow =
+  extend (true, {}, vezy2default, 
+    { // zelfde als vezy2default, alleen aanpassingen aan onderdelen. let op bij vervangen sub array
+      fontFamily: 'CMG Sans, sans-serif',
+      b: { // beamer
+        song: {
+          position: 'mid',
+        }
+      }
+    }
+  )
+  
+export default vezyFullDefault
 
-export const vezy2glow = {
-  ...vezy2default, // zelfde als vezy2default, alleen aanpassingen aan onderdelen. let op bij vervangen sub array
-  fontFamily: 'CMG Sans, sans-serif',
-  b: { // beamer
-    ...vezy2default.b,
-    song: {
-      ...vezy2default.b.song,
-      position: 'mid',
-    },
+export function getStylesServiceType (serviceType) {
+  switch (serviceType) {
+    case 'vezy2glow':
+      return vezy2glow
+    case 'vezy2default':
+      return vezy2default
+    case 'standaard':
+    case 'custom':
+    default:
+      return vezyFullDefault
   }
 }
-
 
 export const colorList = [
   { label: 'zwart', value: '#000' },

@@ -78,8 +78,8 @@
           <div class="text-h6">
             Dienst type
           </div>
-          <q-select v-model="serviceType" :options="serviceTypes" outlined emit-value map-options label="Opmaak type" class="col" 
-            @update:model-value="loadServiceTypeStyles()"
+          <q-select v-model="serviceType" :options="serviceTypesList" outlined emit-value map-options label="Opmaak type" class="col" 
+            @update:model-value="ChangeServiceTypeStyles()"
           />
           
           <q-separator color="secondary" class="q-my-md" />
@@ -94,10 +94,10 @@
         <q-tab-panel name="settings2">
           <div class="text-h6">Opmaak instellingen</div>
           <div class="row q-gutter-x-sm">
-            <q-select v-model="serviceType" :options="serviceTypes" outlined emit-value map-options label="Opmaak type" class="col" 
-              @update:model-value="loadServiceTypeStyles()"
+            <q-select v-model="serviceType" :options="serviceTypesList" outlined emit-value map-options label="Opmaak type" class="col" 
+              @update:model-value="ChangeServiceTypeStyles()"
             />
-            <q-select v-model="styles.fontFamily" :options="serviceTypesFont" outlined emit-value map-options label="Lettertype" class="col" />
+            <q-select v-model="styles.fontFamily" :options="serviceTypesFont" :key="`font${stylesKey}`" outlined emit-value map-options label="Lettertype" class="col" />
             <q-btn   
               :loading="loading"
               color="secondary"
@@ -105,7 +105,15 @@
               label="Update Live" />
           </div>
           <q-btn label="Exporteer" @click="styleExportOutput" />
-          <q-btn label="Importeer" @click="styleImportOutput" />
+          <q-btn-dropdown split label="Importeer" @click="styleImportOutput">
+            <q-list>
+              <q-item v-for="(importServiceType, i) in serviceTypesList" :key="i" v-close-popup clickable @click="loadServiceTypeStyles(importServiceType.value)">
+                <q-item-section>
+                  <q-item-label>{{ importServiceType.label }}</q-item-label>
+                </q-item-section>
+              </q-item>
+            </q-list>
+          </q-btn-dropdown>
 
           <q-tabs v-model="tabSettings2" class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator :breakpoint="0">
             <q-tab name="song" label="Liederen" />
@@ -388,11 +396,11 @@
 
 <script>
 import { defineComponent } from 'vue'
-import { cloneDeep, defaultsDeep } from 'lodash-es'
+import { extend } from 'quasar'
 import { GetAlgoliaDatabase, getAlgoliaCollections, algoliaIndexNames } from '@/components/song/database/algolia.js'
 import { imageFiles, openPresentationPresetsSettings, removePresentationPresetsSettings, setPresentationPresetsSettings } from '@/components/presets-settings.js'
 import oscOutput from '@/components/osc-output-settings.js'
-import serviceTypeOutput, { vezy2default, vezy2glow } from '@/components/styles-output-settings.js'
+import stylesDefault, { serviceTypesList, serviceTypesFont, serviceTypesPosition, getStylesServiceType } from '@/components/styles-output-settings.js'
 import AppSettingsFont from './AppSettingsFont.vue'
 
 export default defineComponent({
@@ -408,21 +416,6 @@ export default defineComponent({
         beamer: '',
         livestream: ''
       },
-      serviceTypes: [
-        { label: 'Standaard (Alan Sans)', value: 'default' },
-        { label: 'Standaard Vezy 2.x (Ubuntu)', value: 'vezy2default' },
-        { label: 'Glow vezy 2.x (CMG Sans)', value: 'vezy2glow' },
-        { label: 'Eigen instellingen', value: 'custom' },
-      ],
-      serviceTypesFont: [
-        { label: 'Alan Sans', value: '\'Alan Sans\', Ubuntu, sans-serif' },
-        { label: 'Ubuntu', value: 'Ubuntu, sans-serif' },
-        { label: 'CMG Sans (kapitalen)', value: 'CMG Sans, sans-serif' }
-      ],
-      serviceTypesPosition: [
-        { label: 'Bovenin (standaard)', value: 'top' },
-        { label: 'Gecentreerd (glow)', value: 'mid' },
-      ],
       autoupdate: true,
       songDatabase: '',
       dbCollection: '',
@@ -462,13 +455,22 @@ export default defineComponent({
         output: {}
       },
       splitSongLines: 4,
-      serviceType: 'default',
+      serviceType: 'standaard',
       styles: {},
       stylesKey: 0,
       loading: false
     }
   },
   computed: {
+    serviceTypesList () {
+      return serviceTypesList
+    },
+    serviceTypesFont () {
+      return serviceTypesFont
+    },
+    serviceTypesPosition () {
+      return serviceTypesPosition
+    },
     availableDisplayOptions () {
       return this.availableDisplays.map((display, i) => ({
         value: i,
@@ -499,6 +501,8 @@ export default defineComponent({
       this.$refs.dialog.show()
     },
     hide () {
+      if (this.tab === 'settings2') this.tab = 'settings'
+
       if (this.$q.platform.is.electron) {
         if (this.showDisplayNr) {
           // remove display nummer
@@ -528,26 +532,13 @@ export default defineComponent({
       this.searchBaseIsLocal = !(localStorage.getItem('database.searchBase') === 'cloud' || false)
       this.vezyWorshipApiToken = localStorage.getItem('VezyWorshipApiToken') ? 'is ingesteld' : ''   
       this.splitSongLines = localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4
-      this.serviceType = localStorage.getItem('serviceType') || 'default'
-      if (this.serviceType === 'custom') {
-        const savedServiceTypeOutput = localStorage.getItem('serviceTypeOutput') || ''
-        if (savedServiceTypeOutput) {
-          this.styles = defaultsDeep( // waar geen waarde is gebruk de standaard
-            {},
-            JSON.parse(savedServiceTypeOutput), // opgeslagen waarden
-            cloneDeep(serviceTypeOutput) // standaard waarden
-          )
-        } else {
-          this.styles = cloneDeep(serviceTypeOutput) // default setting
-        }
-      } else {
-        this.loadServiceTypeStyles
-      }
+      this.serviceType = localStorage.getItem('serviceType') || 'standaard'
+      this.styles = extend(true, {}, stylesDefault, this.$appSettings.parseJson(localStorage.getItem('stylesCustom'), {})),
       this.darkMode = localStorage.getItem('darkMode') === 'true'
       this.osc.enabled = localStorage.getItem('oscEnabled') === 'true'
       this.osc.outAddress = localStorage.getItem('oscOutAddress') || 'localhost'
       this.osc.outPort = parseInt(localStorage.getItem('oscOutPort')) || 7000
-      this.osc.output = JSON.parse(localStorage.getItem('oscOutput')) || cloneDeep(oscOutput)
+      this.osc.output = extend(true, {}, oscOutput, this.$appSettings.parseJson(localStorage.getItem('oscOutput'), {}))
     },
     async save () {
       this.loading = true
@@ -570,8 +561,8 @@ export default defineComponent({
       localStorage.setItem('database.searchBase', this.searchBaseIsLocal ? 'local' : 'cloud')
       if (this.vezyWorshipApiToken !== 'is ingesteld') localStorage.setItem('VezyWorshipApiToken', this.vezyWorshipApiToken || '')
       localStorage.setItem('splitSongLines', this.splitSongLines || 4)
-      localStorage.setItem('serviceType', this.serviceType || 'default')
-      localStorage.setItem('serviceTypeOutput', JSON.stringify(this.styles))
+      localStorage.setItem('serviceType', this.serviceType || 'standaard')
+      localStorage.setItem('stylesCustom', JSON.stringify(this.styles))
 
       localStorage.setItem('darkMode', this.$q.dark.isActive)
 
@@ -583,9 +574,9 @@ export default defineComponent({
         splitSongLines : this.splitSongLines,
       })
       this.$appSettings.$patch({
-        osc : cloneDeep(this.osc),
+        osc : extend(true, {}, this.$appSettings.osc, this.osc),
         serviceType : this.serviceType,
-        styles : cloneDeep(this.styles)
+        styles : extend(true, {}, this.$appSettings.styles, this.styles)
       })
 
       this.loading = false
@@ -657,7 +648,7 @@ export default defineComponent({
       }
     },
     oscReset () {
-      this.osc.output = cloneDeep(oscOutput)
+      this.osc.output = extend(true, {}, oscOutput)
     },
     oscExportOutput () {
       this.$fs.exportOscConfig(this.osc.output)
@@ -672,7 +663,7 @@ export default defineComponent({
         }
       }
       // load into ui
-      this.osc.output = cloneDeep(oscOutputImport)
+      this.osc.output = extend(true, {}, oscOutput, oscOutputImport)
     },
     styleExportOutput () {
       this.$fs.exportStyleConfig(this.styles)
@@ -681,28 +672,24 @@ export default defineComponent({
       let stylesImport = await this.$fs.importStyleConfig()
       if (!stylesImport) return
       // check if all settings are there
-      this.styles = defaultsDeep( // waar geen waarde is gebruk de standaard
-          {},
-          cloneDeep(stylesImport), // opgeslagen waarden
-          cloneDeep(serviceTypeOutput) // standaard waarden
-        )
+      this.styles = extend(true, {}, stylesDefault, stylesImport)
       this.stylesKey++
     },
-    loadServiceTypeStyles () {
-      if (this.serviceType !== 'custom') this.tab = 'settings'
-      switch (this.serviceType) {
-        case 'default':
-          this.styles = cloneDeep(serviceTypeOutput)
-          break
-        case 'vezy2default':
-          this.styles = cloneDeep(vezy2default)
-          break
-        case 'vezy2glow':
-          this.styles = cloneDeep(vezy2glow)
-          break
-        default:
-          // custom no change
+    ChangeServiceTypeStyles () {
+      if (this.serviceType !== 'custom') {
+        this.tab = 'settings'
+      } else {
+        this.tab = 'settings2'
       }
+      this.stylesKey++
+    },
+    loadServiceTypeStyles (serviceType) {
+      if (serviceType !== 'custom') {
+        this.styles = extend(true, {}, stylesDefault, getStylesServiceType(serviceType))
+      } else {
+        this.styles = extend(true, {}, stylesDefault, this.$appSettings.parseJson(localStorage.getItem('stylesCustom'), {}))
+      }
+      this.stylesKey++
     },
     updateStoreStyle () {
       this.loading = true
@@ -712,7 +699,7 @@ export default defineComponent({
       })
       this.$appSettings.$patch({
         serviceType : this.serviceType,
-        styles : cloneDeep(this.styles)
+        styles : extend(true, {}, stylesDefault, this.styles)
       })
 
       this.loading = false
