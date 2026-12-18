@@ -1,5 +1,5 @@
 <template>
-  <q-input 
+  <q-input
     :model-value="modelValue"
     @update:model-value="$emit('update:modelValue', $event)"
     dense
@@ -25,7 +25,7 @@
         popup-content-style="height: 30vh;"
         options-dense
       >
-        <template v-slot:option="scope">
+        <template #option="scope">
           <q-item
             v-bind="scope.itemProps"
             :style="{ backgroundColor: scope.opt.value }"
@@ -42,7 +42,7 @@
       <!-- 1. Vrije kleurkiezer -->
       <q-icon name="colorize" class="cursor-pointer">
         <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-          <q-color 
+          <q-color
             :model-value="modelValue"
             @update:model-value="$emit('update:modelValue', $event)"
           />

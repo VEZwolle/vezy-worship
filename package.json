@@ -8,7 +8,8 @@
   "private": true,
   "repository": "github:VEZwolle/vezy-worship",
   "scripts": {
-    "lint": "eslint -c ./eslint.config.js './src*/**/*.{js,cjs,mjs,vue}'",
+    "lint:fix": "prettier --write \"**/*.{js,vue,css,scss,html,md,json}\" --ignore-path .gitignore && eslint --fix -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
+    "lint:check": "prettier \"**/*.{js,vue,css,scss,html,md,json}\" --ignore-path .gitignore && eslint -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
     "test": "echo \"No test specified\" && exit 0",
     "serve": "quasar dev",
     "build": "quasar build",
@@ -46,6 +47,8 @@
     "autoprefixer": "^10.7.1",
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
     "globals": "^17.15.0",
     "postcss": "^8.5.35",
     "vite-plugin-checker": "^1.1.0",
