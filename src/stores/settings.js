@@ -7,7 +7,7 @@ export const useSettingsStore = defineStore('settings', {
   state: () => ({
     outputRatio: 16 / 9,
     serviceType: localStorage.getItem('serviceType') || 'standaard',
-    styles: extend(true, {}, stylesDefault, parseJson(localStorage.getItem('stylesDefault'), {})),
+    styles: extend(true, {}, stylesDefault, parseJson(localStorage.getItem('stylesCustom'), {})),
     // onder geen sync (zie share onderin dit bestand)
     osc: {
       enabled: localStorage.getItem('oscEnabled') === 'true' || false,
@@ -18,6 +18,8 @@ export const useSettingsStore = defineStore('settings', {
   }),
   getters: {
     safeStyles: (state) => {
+      console.log('safeStyles serviceType', state.serviceType)
+      console.log('safeStyles .message.backgroud', state.styles.b.message.background)
       return state.serviceType === 'custom'
         ? extend(true, {}, stylesDefault, state.styles)
         : extend(true, {}, getStylesServiceType(state.serviceType) || stylesDefault)
