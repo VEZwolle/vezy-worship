@@ -27,31 +27,30 @@ export default defineComponent({
 </script>
 
 <style scoped lang="scss">
-.message-box, .message-text {
+.message-box {
   position: absolute;
   top: 0px;
   left: 0px;
-  padding: 3vw;
   width: 100%;
-  height: 5vw;
   background: v-bind('sStyles.background');
-}
-.message-box {
+  padding: 1vw;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;     /* Verticaal in het midden */
+  justify-content: center; /* Horizontaal in het midden */
   overflow: hidden;
 }
 .message-text {
   font-family: v-bind(fontFamily);
   font-style: v-bind('sStyles.fontStyle');
   font-weight: v-bind('sStyles.fontWeight');
-  margin: auto;
-  padding: 1.5vw;
   text-align: center;
   font-size: 3.4vw;
   letter-spacing: 0.01vw;
   color: v-bind('sStyles.fill');
   width: 100%;
   max-width: 100%;
-  line-height: 2.2vw;
+  line-height: 1;
 }
 
 /* https://vuejs.org/guide/built-ins/transition.html#css-based-transitions */
