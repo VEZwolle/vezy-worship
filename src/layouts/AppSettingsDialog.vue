@@ -170,16 +170,10 @@
             </q-tab-panel>
             
             <q-tab-panel name="countdown">
-              <div class="text-h6">
-                Aftelklok Livestream
-              </div>
-              <AppSettingsFont :key="`l.countdown${stylesKey}`" label="Aftelklok" :font-settings="styles.l.countdown" class="col" />
+              <AppSettingsFont :key="`l.countdown${stylesKey}`" label="Aftelklok Livestream" :font-settings="styles.l.countdown" class="col" />
             </q-tab-panel>
 
             <q-tab-panel name="message">
-              <div class="text-h6">
-                Mededeling
-              </div>
               <AppSettingsFont :key="`message${stylesKey}`" label="Mededeling" :font-settings="styles.b.message" class="col" />
             </q-tab-panel>
 
