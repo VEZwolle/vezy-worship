@@ -54,8 +54,8 @@
           <div class="text-h6">
             Achtergrond
           </div>
-          <InputColor v-model="backgroundColor.beamer" label="Beamer achtergrond kleur (Leeg voor foto; of iets voor gebruik alpha channel)" class="q-mb-sm" />
-          <InputColor v-model="backgroundColor.livestream" label="Livestream achtergrond kleur (leeg voor zwart)" class="q-mb-sm" />
+          <InputColor v-model="backgroundColor.beamer" clearable  label="Beamer achtergrond kleur (Leeg voor foto; of iets voor gebruik alpha channel)" class="q-mb-sm" />
+          <InputColor v-model="backgroundColor.livestream" clearable label="Livestream achtergrond kleur (leeg voor zwart)" class="q-mb-sm" />
 
           <q-separator color="secondary" class="q-my-md" />
 

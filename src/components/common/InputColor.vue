@@ -5,6 +5,7 @@
     dense
     :rules="['anyColor']"
     :label="label"
+    :clearable="clearable"
     class="q-mb-sm"
     :input-style="textColorStyle"
     :label-color="isModelValueDarkColor ? 'white' : 'black'"
@@ -67,6 +68,10 @@ export default defineComponent({
     label: {
       type: String,
       default: 'Kies kleur'
+    },
+    clearable: {
+      type: Boolean,
+      default: false
     }
   },
   emits: ['update:modelValue'],
