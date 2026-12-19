@@ -54,24 +54,8 @@
           <div class="text-h6">
             Achtergrond
           </div>
-          <q-input v-model="backgroundColor.beamer" clearable :rules="['anyColor']" label="Beamer achtergrond kleur (Leeg voor foto; of iets voor gebruik alpha channel)" class="q-mb-sm">
-            <template #append>
-              <q-icon name="colorize" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-color v-model="backgroundColor.beamer" />
-                </q-popup-proxy>
-              </q-icon>
-            </template>
-          </q-input>
-          <q-input v-model="backgroundColor.livestream" clearable :rules="['anyColor']" label="Livestream achtergrond kleur (leeg voor zwart)" class="q-mb-sm">
-            <template #append>
-              <q-icon name="colorize" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-color v-model="backgroundColor.livestream" />
-                </q-popup-proxy>
-              </q-icon>
-            </template>
-          </q-input>
+          <InputColor v-model="backgroundColor.beamer" label="Beamer achtergrond kleur (Leeg voor foto; of iets voor gebruik alpha channel)" class="q-mb-sm" />
+          <InputColor v-model="backgroundColor.livestream" label="Livestream achtergrond kleur (leeg voor zwart)" class="q-mb-sm" />
 
           <q-separator color="secondary" class="q-my-md" />
 
@@ -143,7 +127,7 @@
                   <div class="text-h6">Liederen Livestream</div>
                 </div>
                 <AppSettingsFont :key="`l.song${stylesKey}`" label="Liederen text" :font-settings="styles.l.song" class="col" />
-                <AppSettingsFont :key="`;l.song.trans${stylesKey}`" label="Vertaling tekst" :font-settings="styles.l.song.translation" class="col" />
+                <AppSettingsFont :key="`l.song.trans${stylesKey}`" label="Vertaling tekst" :font-settings="styles.l.song.translation" class="col" />
               </div>
             </q-tab-panel>
 
@@ -396,10 +380,11 @@ import { imageFiles, openPresentationPresetsSettings, removePresentationPresetsS
 import oscOutput from '@/components/settings/osc-output-settings.js'
 import stylesDefault, { serviceTypesList, serviceTypesFont, serviceTypesPosition, getStylesServiceType } from '@/components/settings/styles-output-settings.js'
 import AppSettingsFont from './AppSettingsFont.vue'
+import InputColor from '@/components/common/InputColor.vue'
 
 export default defineComponent({
   name: 'AppSettingsDialog',
-  components: { AppSettingsFont },
+  components: { AppSettingsFont, InputColor },
   data () {
     return {
       showDisplayNr: false,

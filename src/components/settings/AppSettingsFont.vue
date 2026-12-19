@@ -36,7 +36,7 @@
 
 <script>
 import { defineComponent } from 'vue'
-import InputColor from '@/components/common/InputColor.vue';
+import InputColor from '@/components/common/InputColor.vue'
 import { colorList } from '@/components/settings/styles-output-settings.js'
 import { colors } from 'quasar'
 

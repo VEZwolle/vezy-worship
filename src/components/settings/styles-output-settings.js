@@ -1,20 +1,20 @@
 import { extend } from 'quasar'
 
 export const serviceTypesList = [
-        { label: 'Standaard (Alan Sans)', value: 'standaard' },
-        { label: 'Standaard Vezy 2.x (Ubuntu)', value: 'vezy2default' },
-        { label: 'Glow vezy 2.x (CMG Sans)', value: 'vezy2glow' },
-        { label: 'Eigen instellingen', value: 'custom' },
-      ]
+  { label: 'Standaard (Alan Sans)', value: 'standaard' },
+  { label: 'Standaard Vezy 2.x (Ubuntu)', value: 'vezy2default' },
+  { label: 'Glow vezy 2.x (CMG Sans)', value: 'vezy2glow' },
+  { label: 'Eigen instellingen', value: 'custom' }
+]
 export const serviceTypesFont = [
-        { label: 'Alan Sans', value: '\'Alan Sans\', Ubuntu, sans-serif' },
-        { label: 'Ubuntu', value: 'Ubuntu, sans-serif' },
-        { label: 'CMG Sans (kapitalen)', value: 'CMG Sans, sans-serif' }
-      ]
+  { label: 'Alan Sans', value: '\'Alan Sans\', Ubuntu, sans-serif' },
+  { label: 'Ubuntu', value: 'Ubuntu, sans-serif' },
+  { label: 'CMG Sans (kapitalen)', value: 'CMG Sans, sans-serif' }
+]
 export const serviceTypesPosition = [
-        { label: 'Bovenin (standaard)', value: 'top' },
-        { label: 'Gecentreerd (glow)', value: 'mid' },
-      ]
+  { label: 'Bovenin (standaard)', value: 'top' },
+  { label: 'Gecentreerd (glow)', value: 'mid' }
+]
 
 const vezyFullDefault = {
   fontFamily: '\'Alan Sans\', Ubuntu, sans-serif', //'\'Alan Sans\', Ubuntu, sans-serif' //'Ubuntu, sans-serif' // 'CMG Sans, sans-serif'
@@ -54,7 +54,7 @@ const vezyFullDefault = {
         fontStyle: 'normal',
         fontWeight: 700,
         strokeWidth: '0vw',
-        shadow: false,
+        shadow: false
       },
       scriptureTitle: {
         fill: '#65644699', //rgba(255, 255, 255, 0.6)',
@@ -62,7 +62,7 @@ const vezyFullDefault = {
         fontStyle: 'normal',
         fontWeight: 400,
         strokeWidth: '0vw',
-        shadow: false,
+        shadow: false
       },
       themeLabel: {
         fill: '#fff',
@@ -70,7 +70,7 @@ const vezyFullDefault = {
         fontStyle: 'normal',
         fontWeight: 300,
         strokeWidth: '0vw',
-        shadow: false,
+        shadow: false
       }
     },
     message: {
@@ -78,7 +78,7 @@ const vezyFullDefault = {
       fill: '#fff',
       fontStyle: 'normal',
       fontWeight: 400
-    },
+    }
   },
   l: { // livestream
     song: {
@@ -108,7 +108,7 @@ const vezyFullDefault = {
         fill: '#1a361d',
         fontStyle: 'normal',
         fontWeight: 400
-      },
+      }
     },
     countdown: {
       fill: '#fff',
@@ -116,7 +116,7 @@ const vezyFullDefault = {
       fontStyle: 'normal',
       fontWeight: 500,
       strokeWidth: '0.4vw',
-      shadow: true,
+      shadow: true
     }
   }
 }
@@ -159,7 +159,7 @@ const vezy2default = {
         fontStyle: 'normal',
         fontWeight: 700,
         strokeWidth: '0.5vw',
-        shadow: true,
+        shadow: true
       },
       scriptureTitle: {
         fill: '#ffffff99', //rgba(255, 255, 255, 0.6)',
@@ -167,7 +167,7 @@ const vezy2default = {
         fontStyle: 'normal',
         fontWeight: 300,
         strokeWidth: '0.5vw',
-        shadow: true,
+        shadow: true
       },
       themeLabel: {
         fill: '#fff',
@@ -175,7 +175,7 @@ const vezy2default = {
         fontStyle: 'italic',
         fontWeight: 400,
         strokeWidth: '0.3vw',
-        shadow: true,
+        shadow: true
       }
     },
     message: {
@@ -183,7 +183,7 @@ const vezy2default = {
       fill: '#fff',
       fontStyle: 'normal',
       fontWeight: 400
-    },
+    }
   },
   l: { // livestream
     song: {
@@ -206,14 +206,14 @@ const vezy2default = {
       text: {
         background: '#fff',
         fill: '#000',
-        fontWeight: 400,
+        fontWeight: 400
       },
       title: {
         background: '#a64d8a',
         fill: '#fff',
         fontStyle: 'normal',
         fontWeight: 400
-      },
+      }
     },
     countdown: {
       fill: '#fff',
@@ -221,22 +221,22 @@ const vezy2default = {
       fontStyle: 'normal',
       fontWeight: 400,
       strokeWidth: '0.5vw',
-      shadow: true,
+      shadow: true
     }
   }
 }
 const vezy2glow =
-  extend (true, {}, vezy2default, 
+  extend (true, {}, vezy2default,
     { // zelfde als vezy2default, alleen aanpassingen aan onderdelen. let op bij vervangen sub array
       fontFamily: 'CMG Sans, sans-serif',
       b: { // beamer
         song: {
-          position: 'mid',
+          position: 'mid'
         }
       }
     }
   )
-  
+
 export default vezyFullDefault
 
 export function getStylesServiceType (serviceType) {
@@ -253,6 +253,7 @@ export function getStylesServiceType (serviceType) {
 }
 
 export const colorList = [
+  { label: 'chromakey', value: '#00ff00' },
   { label: 'zwart', value: '#000' },
   { label: 'wit', value: '#fff' },
   { label: 'groen-100', value: '#1a361d' },
@@ -265,5 +266,5 @@ export const colorList = [
   { label: 'zand-50', value: '#EBE5DF' },
   { label: 'zand-20', value: '#F7F5F3' },
   { label: 'geel', value: '#d7ae00' },
-  { label: 'paars', value: '#9f8bb3' },
+  { label: 'paars', value: '#9f8bb3' }
 ]
