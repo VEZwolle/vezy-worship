@@ -1,7 +1,7 @@
 import { extend } from 'quasar'
 import { defineStore, acceptHMRUpdate } from 'pinia'
-import oscOutput from '@/components/osc-output-settings.js'
-import stylesDefault, { getStylesServiceType } from '@/components/styles-output-settings.js'
+import oscOutput from '@/components/settings/osc-output-settings.js'
+import stylesDefault, { getStylesServiceType } from '@/components/settings/styles-output-settings.js'
 
 export const useSettingsStore = defineStore('settings', {
   state: () => ({
@@ -18,8 +18,6 @@ export const useSettingsStore = defineStore('settings', {
   }),
   getters: {
     safeStyles: (state) => {
-      console.log('safeStyles serviceType', state.serviceType)
-      console.log('safeStyles .message.backgroud', state.styles.b.message.background)
       return state.serviceType === 'custom'
         ? extend(true, {}, stylesDefault, state.styles)
         : extend(true, {}, getStylesServiceType(state.serviceType) || stylesDefault)

@@ -203,13 +203,13 @@
 <script>
 import { defineComponent, defineAsyncComponent } from 'vue'
 import ServiceSettingsDialog from '@/components/service/ServiceSettingsDialog.vue'
-import AppSettingsDialog from './AppSettingsDialog.vue'
+import AppSettingsDialog from '@/components/settings/AppSettingsDialog.vue'
 import SetlistDatabaseCompareDialog from '@/components/song/database/SetlistDatabaseCompareDialog.vue'
 import icon from '@/assets/icon.svg'
 import PACKAGE from '../../package.json'
 import MessageControl from '@/components/message/MessageControl.vue'
 import { ApiKeyEdit } from '@/components/song/database/algolia.js'
-import { getPresentationsPresetsSettings } from '@/components/presets-settings.js'
+import { getPresentationsPresetsSettings } from '@/components/settings/presets-settings.js'
 
 export default defineComponent({
   name: 'ToolbarTop',
@@ -219,7 +219,7 @@ export default defineComponent({
     MessageControl,
     SetlistDatabaseCompareDialog,
     // CheckNrTabsOpen
-    CheckNrTabsOpen: defineAsyncComponent(() => import('./CheckNrTabsOpen.vue'))
+    CheckNrTabsOpen: defineAsyncComponent(() => import('@/components/settings/CheckNrTabsOpen.vue'))
   },
   setup () {
     return { icon, version: PACKAGE.version }

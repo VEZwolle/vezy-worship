@@ -11,7 +11,7 @@
 <script>
 import { defineComponent } from 'vue'
 import * as osc from "osc-min"
-import oscOutput from '../osc-output-settings.js'
+import oscOutput from '@/components/settings/osc-output-settings.js'
 
 export default defineComponent({
   name: 'OscSend',
@@ -121,7 +121,7 @@ export default defineComponent({
     }
   },
   created () {
-    // (check) start upd socket 
+    // (check) start upd socket
     this.udpOn()
     // check $store.output is completely
     this.$appSettings.$patch((state) => {
@@ -173,7 +173,7 @@ export default defineComponent({
           switch (this.presentationTypeId) {
             case 'song':
             case 'countdown':
-            case 'image':  
+            case 'image':
             case 'caption':
             case 'scripture':
               break
@@ -236,7 +236,7 @@ export default defineComponent({
                 default:
                   elements.push({ address: this.oscOut.clear, args: 1 })
                   elementsC.push({ address: this.oscOut.clear, args: 0 })
-              }  
+              }
             }
             break
           case 'video':

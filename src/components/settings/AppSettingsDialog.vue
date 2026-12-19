@@ -78,10 +78,10 @@
           <div class="text-h6">
             Dienst type
           </div>
-          <q-select v-model="serviceType" :options="serviceTypesList" outlined emit-value map-options label="Opmaak type" class="col" 
+          <q-select v-model="serviceType" :options="serviceTypesList" outlined emit-value map-options label="Opmaak type" class="col"
             @update:model-value="ChangeServiceTypeStyles()"
           />
-          
+
           <q-separator color="secondary" class="q-my-md" />
 
           <q-toggle
@@ -94,11 +94,11 @@
         <q-tab-panel name="settings2">
           <div class="text-h6">Opmaak instellingen</div>
           <div class="row q-gutter-x-sm">
-            <q-select v-model="serviceType" :options="serviceTypesList" outlined emit-value map-options label="Opmaak type" class="col" 
+            <q-select v-model="serviceType" :options="serviceTypesList" outlined emit-value map-options label="Opmaak type" class="col"
               @update:model-value="ChangeServiceTypeStyles()"
             />
             <q-select v-model="styles.fontFamily" :options="serviceTypesFont" :key="`font${stylesKey}`" outlined emit-value map-options label="Lettertype" class="col" />
-            <q-btn   
+            <q-btn
               :loading="loading"
               color="secondary"
               @click="updateStoreStyle()"
@@ -137,7 +137,7 @@
                 <AppSettingsFont :key="`b.song.trans${stylesKey}`" label="Vertaling tekst" :font-settings="styles.b.song.translation" class="col" />
               </div>
               <q-separator color="secondary" class="q-my-md" />
-              
+
               <div class="row q-gutter-x-sm">
                 <div class="col column q-gutter-x-sm">
                   <div class="text-h6">Liederen Livestream</div>
@@ -168,7 +168,7 @@
                 <AppSettingsFont :key="`l.caption.text${stylesKey}`" label="Text" :font-settings="styles.l.caption.text" class="col" />
               </div>
             </q-tab-panel>
-            
+
             <q-tab-panel name="countdown">
               <AppSettingsFont :key="`l.countdown${stylesKey}`" label="Aftelklok Livestream" :font-settings="styles.l.countdown" class="col" />
             </q-tab-panel>
@@ -392,9 +392,9 @@
 import { defineComponent } from 'vue'
 import { extend } from 'quasar'
 import { GetAlgoliaDatabase, getAlgoliaCollections, algoliaIndexNames } from '@/components/song/database/algolia.js'
-import { imageFiles, openPresentationPresetsSettings, removePresentationPresetsSettings, setPresentationPresetsSettings } from '@/components/presets-settings.js'
-import oscOutput from '@/components/osc-output-settings.js'
-import stylesDefault, { serviceTypesList, serviceTypesFont, serviceTypesPosition, getStylesServiceType } from '@/components/styles-output-settings.js'
+import { imageFiles, openPresentationPresetsSettings, removePresentationPresetsSettings, setPresentationPresetsSettings } from '@/components/settings/presets-settings.js'
+import oscOutput from '@/components/settings/osc-output-settings.js'
+import stylesDefault, { serviceTypesList, serviceTypesFont, serviceTypesPosition, getStylesServiceType } from '@/components/settings/styles-output-settings.js'
 import AppSettingsFont from './AppSettingsFont.vue'
 
 export default defineComponent({
@@ -524,7 +524,7 @@ export default defineComponent({
       this.algoliaIndexId = localStorage.getItem('database.algoliaIndexId') ? parseInt(localStorage.getItem('database.algoliaIndexId')) : 0
       this.algoliaTab = this.algoliaIndexId
       this.searchBaseIsLocal = !(localStorage.getItem('database.searchBase') === 'cloud' || false)
-      this.vezyWorshipApiToken = localStorage.getItem('VezyWorshipApiToken') ? 'is ingesteld' : ''   
+      this.vezyWorshipApiToken = localStorage.getItem('VezyWorshipApiToken') ? 'is ingesteld' : ''
       this.splitSongLines = localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4
       this.serviceType = localStorage.getItem('serviceType') || 'standaard'
       this.styles = extend(true, {}, stylesDefault, this.$appSettings.parseJson(localStorage.getItem('stylesCustom'), {})),

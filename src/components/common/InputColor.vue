@@ -54,7 +54,7 @@
 
 <script>
 import { defineComponent } from 'vue'
-import { colorList } from '@/components/styles-output-settings.js'
+import { colorList } from '@/components/settings/styles-output-settings.js'
 import { colors } from 'quasar'
 
 export default defineComponent({

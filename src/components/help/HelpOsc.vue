@@ -99,7 +99,7 @@
         Standaard bestemmingen: Vul hier per item in welke commando (bestemming) gebruikt moet worden.<br>
         - clear:  clear<br>
         - Go-Live:  song, caption[opmaaktype], countdown, image[defaulttype]<br>
-        - Tekst, Title, Vertaling: [..]text, [..]title, [..]translation 
+        - Tekst, Title, Vertaling: [..]text, [..]title, [..]translation
       </li>
     </ul>
     <p>
@@ -133,13 +133,13 @@
         <q-item-section>{{ name }}</q-item-section>
       </q-item>
     </q-list>
-    
+
   </div>
 </template>
 
 <script>
 import { defineComponent } from 'vue'
-import oscOutputs from '../osc-output-settings.js'
+import oscOutputs from '@/components/settings/osc-output-settings.js'
 
 export default defineComponent({
   name: 'HelpSong',

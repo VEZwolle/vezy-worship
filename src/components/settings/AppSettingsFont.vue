@@ -4,7 +4,7 @@
     <q-item v-if="existFontWeight">
       <q-item-section>
         {{`font dikte: ${settings.fontWeight}`}}
-        <q-slider 
+        <q-slider
           v-model="settings.fontWeight"
           :min="300"
           :max="900"
@@ -16,7 +16,7 @@
     <q-item v-if="existStrokeWidth">
       <q-item-section>
         {{`randdikte (50% van): ${strokeWidth.toFixed(2)}vw`}}
-        <q-slider 
+        <q-slider
           v-model="strokeWidth"
           :min="0"
           :max="3"
@@ -36,8 +36,8 @@
 
 <script>
 import { defineComponent } from 'vue'
-import InputColor from '@/components/common/inputColor.vue';
-import { colorList } from '@/components/styles-output-settings.js'
+import InputColor from '@/components/common/InputColor.vue';
+import { colorList } from '@/components/settings/styles-output-settings.js'
 import { colors } from 'quasar'
 
 export default defineComponent({
