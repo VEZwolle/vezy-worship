@@ -4,9 +4,9 @@
       <div v-show="!clear" v-if="control" :style="offsetPosition">
         <svg :style="styleOpacityBeamer" :class="{ alpha }" >
           <text y="6.6vw">
-            <tspan v-for="(line, i) in lines" :key="i" x="50%" dy="4.4vw" :class="{ stroke : classStroke, shadow : classShadow }">{{ line }}</tspan>
+            <tspan v-for="(line, i) in lines" :key="i" x="50%" :dy="sStyles.lineHeight" :class="{ stroke : classStroke, shadow : classShadow }">{{ line }}</tspan>
             <tspan x="50%" dy="3vw">&nbsp;</tspan>
-            <tspan v-for="(line, i) in translatedLines" :key="i" x="50%" dy="4.4vw" :class="{ stroke : classTranslationStroke, shadow : classTranslationShadow }" class="translation">{{ line }}</tspan>
+            <tspan v-for="(line, i) in translatedLines" :key="i" x="50%" :dy="sStyles.translation.lineHeight" :class="{ stroke : classTranslationStroke, shadow : classTranslationShadow }" class="translation">{{ line }}</tspan>
           </text>
         </svg>
       </div>
@@ -37,16 +37,20 @@ export default defineComponent({
       return this.$appSettings.safeStyles.b.song
     },
     classStroke () {
-      return this.sStyles?.strokeWidth !== '0vw' ? true : false
+      return this.sStyles.strokeWidth !== '0vw' ? true : false
     },
     classShadow () {
-      return this.sStyles?.shadow ? true : false
+      return this.sStyles.shadow ? true : false
     },
     classTranslationStroke () {
-      return this.sStyles?.translation?.strokeWidth !== '0vw' ? true : false
+      return this.sStyles.translation.strokeWidth !== '0vw' ? true : false
     },
     classTranslationShadow () {
-      return this.sStyles?.translation?.shadow ? true : false
+      return this.sStyles.translation.shadow ? true : false
+    },
+    lineHeightOffset () {
+      if (this.translatedLines.length) return this.$appSettings.bSongLineHeight.gemiddeld
+      return this.$appSettings.bSongLineHeight.text
     },
     // position
     offsetPosition () {
@@ -55,9 +59,9 @@ export default defineComponent({
       switch (this.sStyles.position) {
         case 'mid':
           if (this.translatedLines.length) {
-            style.marginTop = `calc(50vh - ${this.lines.length * 4.4 + 9.7}vw)` // 4.4vw*2/2 = 4.4vw & 6.6vw+3vw/2-4.4/2vw+3.8vw=8.2vw
+            style.marginTop = `calc(50vh - ${this.lines.length * this.lineHeightOffset + 9.7}vw)` // 4.4vw*2/2 = 4.4vw & 6.6vw+3vw/2-4.4/2vw+3.8vw=8.2vw
           } else {
-            style.marginTop = `calc(50vh - ${this.lines.length * 2.2 + 8.2}vw)` // 4.4vw/2 = 2.2vw & 6.6vw-4.4/2vw+3.8vw=8.2vw
+            style.marginTop = `calc(50vh - ${this.lines.length * 0.5 * this.lineHeightOffset + 8.2}vw)` // 4.4vw/2 = 2.2vw & 6.6vw-4.4/2vw+3.8vw=8.2vw
           }
           break
         default:
@@ -84,7 +88,7 @@ export default defineComponent({
     tspan {
       font-style: v-bind('sStyles.fontStyle');
       font-weight: v-bind('sStyles.fontWeight');
-      font-size: 3.8vw;
+      font-size: v-bind('sStyles.fontSize');
       letter-spacing: 0.01vw;
       fill: v-bind('sStyles.fill');
       text-anchor: middle;
@@ -94,7 +98,7 @@ export default defineComponent({
         fill: v-bind('sStyles.translation.fill');
         font-style: v-bind('sStyles.translation.fontStyle');
         font-weight: v-bind('sStyles.translation.fontWeight');
-        font-size: 3.4vw;
+        font-size: v-bind('sStyles.translation.fontSize');
       }
 
       // --- STROKE ---
