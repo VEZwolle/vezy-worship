@@ -1,5 +1,5 @@
 <template>
-  <q-responsive :ratio="$store.outputRatio" class="output-preview" :style="style">
+  <q-responsive :ratio="$appSettings.outputRatio" class="output-preview" :style="style">
     <iframe v-show="show" ref="iframe" />
     <img v-if="visualView" :src="visualViewPng" class="overlay">
   </q-responsive>
@@ -83,8 +83,9 @@ export default defineComponent({
 
     const app = createApp(this.component, this.$attrs)
 
-    // Sync store
+    // Sync stores
     app.config.globalProperties.$store = this.$store
+    app.config.globalProperties.$appSettings = this.$appSettings
 
     app.mount(iframe.body)
 

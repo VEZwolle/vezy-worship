@@ -18,7 +18,7 @@ The following component(s) are licensed under the MIT License reproduced below:
 - firebase-functions, Copyright (c) 2017 Firebase
 - firebase-functions-test, Copyright (c) 2018 Firebase
 - globals, Copyright (c) Sindre Sorhus
-- lodash, Copyright (c) OpenJS Foundation and other contributors
+- lodash-es, Copyright (c) OpenJS Foundation and other contributors
 - nanoid, Copyright (c) 2017 Andrey Sitnik
 - pinia, Copyright (c) 2019-present Eduardo San Martin Morote
 - pinia-shared-state, Copyright (c) 2022 Robert Soriano

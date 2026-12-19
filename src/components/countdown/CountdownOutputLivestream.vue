@@ -2,7 +2,7 @@
   <div class="bg-output">
     <Transition name="q-transition--fade">
       <svg v-if="control" v-show="!clear && !control.isFinished" class="countdown-output" :class="{ alpha }" :style="positionstyle">
-        <text y="2.5vw" x="5vw" :style="positionstyle">{{ control.remaining }}</text>
+        <text y="2.5vw" x="5vw" :class="{ stroke : classStroke, shadow : classShadow }" :style="positionstyle">{{ control.remaining }}</text>
       </svg>
     </Transition>
   </div>
@@ -39,39 +39,69 @@ export default defineComponent({
       }
 
       return style
+    },
+    // style
+    sStyles () {
+      return this.$appSettings.safeStyles.l.countdown
+    },
+    classStroke () {
+      return this.sStyles?.strokeWidth !== '0vw' ? true : false
+    },
+    classShadow () {
+      return this.sStyles?.shadow ? true : false
     }
   }
 })
 </script>
 
 <style scoped lang="scss">
+@function shadow($color, $opacity) {
+  @return drop-shadow(0.3vw 0.3vw 0.3vw rgba($color, $opacity));
+}
+
 .countdown-output {
+  font-family: v-bind(fontFamily);
   position: fixed;
   width: 100%;
   height: 100%;
-  transform: scale(-1, -1); // Flip coordinate system (to align items from bottom)
+  transform: scale(1, -1); // Flip coordinate system (to align items from bottom)
 
   text {
-    transform: scale(-1, -1); // Re-flip to avoid displaying text upside down
+    transform: scale(1, -1); // Re-flip to avoid displaying text upside down
     transform-origin: center;
     transform-box: fill-box;
 
     font-size: 3.4vw;
     letter-spacing: 0.01vw;
-
-    fill: #fff;
-    stroke: #000;
-    stroke-width: 0.5vw;
-    stroke-linejoin: round;
-    paint-order: stroke;
+    fill: v-bind('sStyles.fill');
+    font-style: v-bind('sStyles.fontStyle');
+    font-weight: v-bind('sStyles.fontWeight');
 
     text-anchor: start;
     dominant-baseline: hanging;
+
+    &.stroke {
+        stroke: v-bind('sStyles.stroke');
+        stroke-width: v-bind('sStyles.strokeWidth');
+        stroke-linejoin: round;
+        paint-order: stroke;
+    }
+
+    &.shadow {
+        filter: shadow(#000, 0.8);
+    }
   }
 
   &.alpha {
     text {
-      stroke: #fff;
+      fill: #fff;
+
+      &.stroke {
+        stroke: #fff;
+        }
+      &.shadow {
+          filter: shadow(#fff, 0.8);
+      }
     }
   }
 }

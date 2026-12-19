@@ -8,6 +8,7 @@
 
       <q-tabs v-model="tab" class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator :breakpoint="0">
         <q-tab name="settings" label="Opmaak" />
+        <q-tab v-if="serviceType === 'custom'" name="settings2" label="Opmaak 2" />
         <q-tab name="api" label="api-key's" />
         <q-tab name="database" label="Zoeken/database" />
         <q-tab v-if="$q.platform.is.electron" name="displays" label="Output monitoren" />
@@ -34,7 +35,7 @@
             Lied opdelen
           </div>
           <q-input
-            v-model.number="$store.splitSongLines"
+            v-model.number="splitSongLines"
             type="number"
             outlined
             stack-label
@@ -53,31 +54,17 @@
           <div class="text-h6">
             Achtergrond
           </div>
-          <q-input v-model="backgroundColor.beamer" clearable :rules="['anyColor']" label="Beamer achtergrond kleur (Leeg voor foto; of iets voor gebruik alpha channel)" class="q-mb-sm">
-            <template #append>
-              <q-icon name="colorize" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-color v-model="backgroundColor.beamer" />
-                </q-popup-proxy>
-              </q-icon>
-            </template>
-          </q-input>
-          <q-input v-model="backgroundColor.livestream" clearable :rules="['anyColor']" label="Livestream achtergrond kleur (leeg voor zwart)" class="q-mb-sm">
-            <template #append>
-              <q-icon name="colorize" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-color v-model="backgroundColor.livestream" />
-                </q-popup-proxy>
-              </q-icon>
-            </template>
-          </q-input>
+          <InputColor v-model="backgroundColor.beamer" clearable  label="Beamer achtergrond kleur (Leeg voor foto; of iets voor gebruik alpha channel)" class="q-mb-sm" />
+          <InputColor v-model="backgroundColor.livestream" clearable label="Livestream achtergrond kleur (leeg voor zwart)" class="q-mb-sm" />
 
           <q-separator color="secondary" class="q-my-md" />
 
           <div class="text-h6">
             Dienst type
           </div>
-          <q-select v-model="$store.serviceType" :options="serviceTypes" emit-value map-options label="Dienst type" class="q-mb-sm" />
+          <q-select v-model="serviceType" :options="serviceTypesList" outlined emit-value map-options label="Opmaak type" class="col"
+            @update:model-value="ChangeServiceTypeStyles()"
+          />
 
           <q-separator color="secondary" class="q-my-md" />
 
@@ -86,6 +73,95 @@
             label="Donkere modes"
             @click.stop="toggleDarkMode"
           />
+        </q-tab-panel>
+
+        <q-tab-panel name="settings2">
+          <div class="text-h6">Opmaak instellingen</div>
+          <div class="row q-gutter-x-sm">
+            <q-select v-model="serviceType" :options="serviceTypesList" outlined emit-value map-options label="Opmaak type" class="col"
+              @update:model-value="ChangeServiceTypeStyles()"
+            />
+            <q-select v-model="styles.fontFamily" :options="serviceTypesFont" :key="`font${stylesKey}`" outlined emit-value map-options label="Lettertype" class="col" />
+            <q-btn
+              :loading="loading"
+              color="secondary"
+              @click="updateStoreStyle()"
+              label="Update Live" />
+          </div>
+          <q-btn label="Exporteer" @click="styleExportOutput" />
+          <q-btn-dropdown split label="Importeer" @click="styleImportOutput">
+            <q-list>
+              <q-item v-for="(importServiceType, i) in serviceTypesList" :key="i" v-close-popup clickable @click="loadServiceTypeStyles(importServiceType.value)">
+                <q-item-section>
+                  <q-item-label>{{ importServiceType.label }}</q-item-label>
+                </q-item-section>
+              </q-item>
+            </q-list>
+          </q-btn-dropdown>
+
+          <q-tabs v-model="tabSettings2" class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator :breakpoint="0">
+            <q-tab name="song" label="Liederen" />
+            <q-tab name="caption" label="Titel/Bijbeltekst" />
+            <q-tab name="countdown" label="Aftelklok" />
+            <q-tab name="message" label="Mededeling" />
+          </q-tabs>
+          <q-separator />
+
+          <q-tab-panels v-model="tabSettings2" animated>
+            <q-tab-panel name="song">
+              <div class="text-h6">Liederen Beamer</div>
+              <div class="row q-gutter-x-sm">
+                <div class="col column q-gutter-x-sm">
+                  <div class="text-h7">
+                    Positie
+                  </div>
+                  <q-select v-model="styles.b.song.position" :options="serviceTypesPosition" outlined emit-value map-options label="Hoogte liedtekst" class="col" />
+                </div>
+                <AppSettingsFont :key="`b.song${stylesKey}`" label="Liederen text" :font-settings="styles.b.song" class="col" />
+                <AppSettingsFont :key="`b.song.trans${stylesKey}`" label="Vertaling tekst" :font-settings="styles.b.song.translation" class="col" />
+              </div>
+              <q-separator color="secondary" class="q-my-md" />
+
+              <div class="row q-gutter-x-sm">
+                <div class="col column q-gutter-x-sm">
+                  <div class="text-h6">Liederen Livestream</div>
+                </div>
+                <AppSettingsFont :key="`l.song${stylesKey}`" label="Liederen text" :font-settings="styles.l.song" class="col" />
+                <AppSettingsFont :key="`l.song.trans${stylesKey}`" label="Vertaling tekst" :font-settings="styles.l.song.translation" class="col" />
+              </div>
+            </q-tab-panel>
+
+            <q-tab-panel name="caption">
+              <div class="text-h6">Titels/Bijbeltekst Beamer</div>
+              <div class="row q-gutter-x-sm">
+                <div class="col colum">
+                  <AppSettingsFont :key="`b.caption.text${stylesKey}`" label="Text" :font-settings="styles.b.caption.text" />
+                  <AppSettingsFont :key="`b.caption.text.sup${stylesKey}`" label="Nummer (sup)" :font-settings="styles.b.caption.text.sup" />
+                </div>
+                <AppSettingsFont label="Titel" :font-settings="styles.b.caption.title" class="col" />
+              </div>
+              <q-separator color="secondary" class="q-my-md" />
+              <div class="row q-gutter-x-sm">
+                <AppSettingsFont :key="`b.caption.scripturetitle${stylesKey}`" label="Titel Bijbeltekst" :font-settings="styles.b.caption.scriptureTitle" class="col" />
+                <AppSettingsFont :key="`b.caption.themelabel${stylesKey}`" label="Label Thema" :font-settings="styles.b.caption.themeLabel" class="col" />
+              </div>
+              <q-separator color="secondary" class="q-my-md" />
+              <div class="text-h6">Titels/Bijbeltekst Livestream</div>
+              <div class="row q-gutter-x-sm">
+                <AppSettingsFont :key="`l.caption.title${stylesKey}`" label="Titel" :font-settings="styles.l.caption.title" class="col" />
+                <AppSettingsFont :key="`l.caption.text${stylesKey}`" label="Text" :font-settings="styles.l.caption.text" class="col" />
+              </div>
+            </q-tab-panel>
+
+            <q-tab-panel name="countdown">
+              <AppSettingsFont :key="`l.countdown${stylesKey}`" label="Aftelklok Livestream" :font-settings="styles.l.countdown" class="col" />
+            </q-tab-panel>
+
+            <q-tab-panel name="message">
+              <AppSettingsFont :key="`message${stylesKey}`" label="Mededeling" :font-settings="styles.b.message" class="col" />
+            </q-tab-panel>
+
+          </q-tab-panels>
         </q-tab-panel>
 
         <q-tab-panel name="api">
@@ -289,7 +365,7 @@
       </q-tab-panels>
 
       <q-card-actions align="right">
-        <q-btn color="secondary" label="Opslaan" icon="save" @click="save" />
+        <q-btn :loading="loading" color="secondary" label="Opslaan" icon="save" @click="save" />
       </q-card-actions>
     </q-card>
   </q-dialog>
@@ -298,13 +374,17 @@
 
 <script>
 import { defineComponent } from 'vue'
-import cloneDeep from 'lodash/cloneDeep'
+import { extend } from 'quasar'
 import { GetAlgoliaDatabase, getAlgoliaCollections, algoliaIndexNames } from '@/components/song/database/algolia.js'
-import { imageFiles, openPresentationPresetsSettings, removePresentationPresetsSettings, setPresentationPresetsSettings } from '@/components/presets-settings.js'
-import oscOutput from '@/components/osc-output-settings.js'
+import { imageFiles, openPresentationPresetsSettings, removePresentationPresetsSettings, setPresentationPresetsSettings } from '@/components/settings/presets-settings.js'
+import oscOutput from '@/components/settings/osc-output-settings.js'
+import stylesDefault, { serviceTypesList, serviceTypesFont, serviceTypesPosition, getStylesServiceType } from '@/components/settings/styles-output-settings.js'
+import AppSettingsFont from './AppSettingsFont.vue'
+import InputColor from '@/components/common/InputColor.vue'
 
 export default defineComponent({
   name: 'AppSettingsDialog',
+  components: { AppSettingsFont, InputColor },
   data () {
     return {
       showDisplayNr: false,
@@ -315,10 +395,6 @@ export default defineComponent({
         beamer: '',
         livestream: ''
       },
-      serviceTypes: [
-        'standaard',
-        'glow'
-      ],
       autoupdate: true,
       songDatabase: '',
       dbCollection: '',
@@ -329,6 +405,7 @@ export default defineComponent({
       vezyWorshipApiToken: '',
       isLoading: false,
       tab: 'settings',
+      tabSettings2: 'song',
       apiFunctions: [
         {
           name: 'Inladen versen uit de bijbel vertalingen',
@@ -355,10 +432,24 @@ export default defineComponent({
         outAddress: 'localhost',
         outPort: 7000,
         output: {}
-      }
+      },
+      splitSongLines: 4,
+      serviceType: 'standaard',
+      styles: {},
+      stylesKey: 0,
+      loading: false
     }
   },
   computed: {
+    serviceTypesList () {
+      return serviceTypesList
+    },
+    serviceTypesFont () {
+      return serviceTypesFont
+    },
+    serviceTypesPosition () {
+      return serviceTypesPosition
+    },
     availableDisplayOptions () {
       return this.availableDisplays.map((display, i) => ({
         value: i,
@@ -369,7 +460,7 @@ export default defineComponent({
       return algoliaIndexNames
     },
     imageWidth () {
-      return `${9 * this.$store.outputRatio}vh`
+      return `${9 * this.$appSettings.outputRatio}vh`
     },
     imageBgStyle () {
       const style = {}
@@ -389,6 +480,8 @@ export default defineComponent({
       this.$refs.dialog.show()
     },
     hide () {
+      if (this.tab === 'settings2') this.tab = 'settings'
+
       if (this.$q.platform.is.electron) {
         if (this.showDisplayNr) {
           // remove display nummer
@@ -417,15 +510,18 @@ export default defineComponent({
       this.algoliaTab = this.algoliaIndexId
       this.searchBaseIsLocal = !(localStorage.getItem('database.searchBase') === 'cloud' || false)
       this.vezyWorshipApiToken = localStorage.getItem('VezyWorshipApiToken') ? 'is ingesteld' : ''
-      this.$store.splitSongLines = localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4
-      this.$store.serviceType = localStorage.getItem('serviceType') || 'standaard'
+      this.splitSongLines = localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4
+      this.serviceType = localStorage.getItem('serviceType') || 'standaard'
+      this.styles = extend(true, {}, stylesDefault, this.$appSettings.parseJson(localStorage.getItem('stylesCustom'), {})),
       this.darkMode = localStorage.getItem('darkMode') === 'true'
       this.osc.enabled = localStorage.getItem('oscEnabled') === 'true'
       this.osc.outAddress = localStorage.getItem('oscOutAddress') || 'localhost'
       this.osc.outPort = parseInt(localStorage.getItem('oscOutPort')) || 7000
-      this.osc.output = JSON.parse(localStorage.getItem('oscOutput')) || cloneDeep(oscOutput)
+      this.osc.output = extend(true, {}, oscOutput, this.$appSettings.parseJson(localStorage.getItem('oscOutput'), {}))
     },
     async save () {
+      this.loading = true
+
       if (this.$q.platform.is.electron) {
         await this.$electron.setConfig('displays', { ...this.displays })
         await this.$electron.setConfig('autoupdate', this.autoupdate)
@@ -443,15 +539,26 @@ export default defineComponent({
       localStorage.setItem('database.algoliaIndexId', this.algoliaIndexId || 0)
       localStorage.setItem('database.searchBase', this.searchBaseIsLocal ? 'local' : 'cloud')
       if (this.vezyWorshipApiToken !== 'is ingesteld') localStorage.setItem('VezyWorshipApiToken', this.vezyWorshipApiToken || '')
-      localStorage.setItem('splitSongLines', this.$store.splitSongLines || 4)
-      localStorage.setItem('serviceType', this.$store.serviceType || 'standaard')
+      localStorage.setItem('splitSongLines', this.splitSongLines || 4)
+      localStorage.setItem('serviceType', this.serviceType || 'standaard')
+      localStorage.setItem('stylesCustom', JSON.stringify(this.styles))
+
       localStorage.setItem('darkMode', this.$q.dark.isActive)
 
       localStorage.setItem('oscEnabled', this.osc.enabled)
       localStorage.setItem('oscOutAddress', this.osc.outAddress)
       localStorage.setItem('oscOutPort', this.osc.outPort)
       localStorage.setItem('oscOutput', JSON.stringify(this.osc.output))
-      this.$store.$patch({ osc: this.osc })
+      this.$store.$patch({
+        splitSongLines : this.splitSongLines,
+      })
+      this.$appSettings.$patch({
+        osc : extend(true, {}, this.$appSettings.osc, this.osc),
+        serviceType : this.serviceType,
+        styles : extend(true, {}, this.$appSettings.styles, this.styles)
+      })
+
+      this.loading = false
 
       this.$q.dialog({
         title: '✅ Wijzigingen opgeslagen',
@@ -520,7 +627,7 @@ export default defineComponent({
       }
     },
     oscReset () {
-      this.osc.output = cloneDeep(oscOutput)
+      this.osc.output = extend(true, {}, oscOutput)
     },
     oscExportOutput () {
       this.$fs.exportOscConfig(this.osc.output)
@@ -535,15 +642,53 @@ export default defineComponent({
         }
       }
       // load into ui
-      this.osc.output = cloneDeep(oscOutputImport)
+      this.osc.output = extend(true, {}, oscOutput, oscOutputImport)
     },
+    styleExportOutput () {
+      this.$fs.exportStyleConfig(this.styles)
+    },
+    async styleImportOutput () {
+      let stylesImport = await this.$fs.importStyleConfig()
+      if (!stylesImport) return
+      // check if all settings are there
+      this.styles = extend(true, {}, stylesDefault, stylesImport)
+      this.stylesKey++
+    },
+    ChangeServiceTypeStyles () {
+      if (this.serviceType !== 'custom') {
+        this.tab = 'settings'
+      } else {
+        this.tab = 'settings2'
+      }
+      this.stylesKey++
+    },
+    loadServiceTypeStyles (serviceType) {
+      if (serviceType !== 'custom') {
+        this.styles = extend(true, {}, stylesDefault, getStylesServiceType(serviceType))
+      } else {
+        this.styles = extend(true, {}, stylesDefault, this.$appSettings.parseJson(localStorage.getItem('stylesCustom'), {}))
+      }
+      this.stylesKey++
+    },
+    updateStoreStyle () {
+      this.loading = true
 
+      this.$store.$patch({
+        splitSongLines : this.splitSongLines,
+      })
+      this.$appSettings.$patch({
+        serviceType : this.serviceType,
+        styles : extend(true, {}, stylesDefault, this.styles)
+      })
+
+      this.loading = false
+    }
   }
 })
 </script>
 
 <style scoped>
 .q-card {
-  min-width: 700px;
+  min-width: 800px;
 }
 </style>

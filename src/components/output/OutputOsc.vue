@@ -1,9 +1,9 @@
 <template>
   <div>
-    OSC: {{ $store.osc.enabled ? 'aan' : 'uit' }}
+    OSC: {{ $appSettings.osc.enabled ? 'aan' : 'uit' }}
     <q-tooltip>
       Output teksten via het OSC-protocol naar:<br>
-      {{ $store.osc.outAddress }} : {{ $store.osc.outPort }}
+      {{ $appSettings.osc.outAddress }} : {{ $appSettings.osc.outPort }}
     </q-tooltip>
   </div>
 </template>
@@ -11,7 +11,7 @@
 <script>
 import { defineComponent } from 'vue'
 import * as osc from "osc-min"
-import oscOutput from '../osc-output-settings.js'
+import oscOutput from '@/components/settings/osc-output-settings.js'
 
 export default defineComponent({
   name: 'OscSend',
@@ -40,7 +40,7 @@ export default defineComponent({
       return this.presentation?.control
     },
     oscOut () {
-      return this.$store.osc.output
+      return this.$appSettings.safeOscOutput //osc.output
     },
     settingsOsc () {
       return this.settings?.osc ? this.settings.osc : {}
@@ -121,12 +121,12 @@ export default defineComponent({
     }
   },
   created () {
-    // (check) start upd socket 
+    // (check) start upd socket
     this.udpOn()
     // check $store.output is completely
-    this.$store.$patch((state) => {
+    this.$appSettings.$patch((state) => {
       for (var key in oscOutput) {
-        if (!Object.prototype.hasOwnProperty.call(this.$store.osc.output, key)) {
+        if (!Object.prototype.hasOwnProperty.call(this.$appSettings.osc.output, key)) {
           state.osc.output[key] = oscOutput[key]
         }
       }
@@ -137,7 +137,7 @@ export default defineComponent({
   },
   methods: {
     oscMessage () {
-      if (!this.$store.osc.enabled || !this.$q.platform.is.electron) return
+      if (!this.$appSettings.osc.enabled || !this.$q.platform.is.electron) return
       let elements = []
       let elementsC = []
 
@@ -155,7 +155,7 @@ export default defineComponent({
       this.oscSendMsg(elements.filter(element => element.address !== '' && element.address !== undefined), elementsC.filter(element => element.address !== '' && element.address !== undefined))
     },
     oscSendMsgTotal () {
-      if (!this.$store.osc.enabled || !this.$q.platform.is.electron) return
+      if (!this.$appSettings.osc.enabled || !this.$q.platform.is.electron) return
 
       let elements = []
       let elementsC = []
@@ -173,7 +173,7 @@ export default defineComponent({
           switch (this.presentationTypeId) {
             case 'song':
             case 'countdown':
-            case 'image':  
+            case 'image':
             case 'caption':
             case 'scripture':
               break
@@ -236,7 +236,7 @@ export default defineComponent({
                 default:
                   elements.push({ address: this.oscOut.clear, args: 1 })
                   elementsC.push({ address: this.oscOut.clear, args: 0 })
-              }  
+              }
             }
             break
           case 'video':
@@ -251,7 +251,7 @@ export default defineComponent({
     },
 
     oscSendMsgData (elements = [], elementsC = []) {
-      if (!this.$store.osc.enabled || !this.$q.platform.is.electron || !this.presentation) return
+      if (!this.$appSettings.osc.enabled || !this.$q.platform.is.electron || !this.presentation) return
 
       let addressText
       let addressTitle
@@ -321,21 +321,21 @@ export default defineComponent({
       if (this.$q.platform.is.electron) await this.$electron.udp()
     },
     async oscSendMsg (elements, elementsC) {
-      if (!this.$store.osc.enabled || !this.$q.platform.is.electron) return
+      if (!this.$appSettings.osc.enabled || !this.$q.platform.is.electron) return
       // send commands
       if (elements.length < 1) return
       const buffer = osc.toBuffer({
         timetag: new Date(new Date().getTime() + 0),
         elements
       })
-      await this.$electron.oscSend(this.$store.osc.outAddress, this.$store.osc.outPort, buffer)
+      await this.$electron.oscSend(this.$appSettings.osc.outAddress, this.$appSettings.osc.outPort, buffer)
       // remove select clear.
       if (elementsC.length < 1) return
       const bufferC = osc.toBuffer({
         timetag: new Date(new Date().getTime() + 0),
         elements: elementsC
       })
-      await this.$electron.oscSend(this.$store.osc.outAddress, this.$store.osc.outPort, bufferC)
+      await this.$electron.oscSend(this.$appSettings.osc.outAddress, this.$appSettings.osc.outPort, bufferC)
     }
   }
 })

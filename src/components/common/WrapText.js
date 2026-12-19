@@ -51,7 +51,7 @@ export function wrapTextLines (lines, maxWidth, font, letterSpacing) {
   return allLines
 }
 
-export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSizeSup, fontSizeSmall, fontBold, letterSpacing, maxLineCount = 10000) {
+export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSizeSup, fontSizeSmall, fontWeight, letterSpacing, maxLineCount = 10000) {
   // lineRFS.push({text: string, class: string, font, letterSpacing, firstCharSpace: boolean, lastCharSpace: boolean })
   // allLines.push({ text: string, class: sting, newLine: boolean, line: integer })
 
@@ -95,6 +95,8 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
   *
   * Na alle lines[] gehad te hebben geef allLines[] retour
   */
+  const styleBold = boldFontWeight(fontWeight) // default bold = size 700 (normal = 400)
+
   const allBeamerSections = []
   let allLines = []
 
@@ -177,7 +179,7 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
         resultClass += small ? ' small' : ''
         // getTextWidth font & space
         let font = italic ? 'italic ' : ''
-        font += bold ? 'bold ' : fontBold ? `${fontBold} ` : ''
+        font += bold ? `${styleBold} ` : fontWeight ? `${fontWeight} ` : '' // bold of wanneer niet, basis font dikte ingesteld of niets
         font += sup ? `${fontSizeSup} ` : small ? `${fontSizeSmall} ` : `${fontSize} `
         font += fonttype
         // line pieces Result Format Segments
@@ -334,7 +336,7 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
             for (let indexF = 0; indexF < allLines.length; indexF++) {
               // getTextWidth font & space
               let font = allLines[indexF].class?.includes('italic') ? 'italic ' : ''
-              font += allLines[indexF].class?.includes('bold') ? 'bold ' : fontBold ? `${fontBold} ` : ''
+              font += allLines[indexF].class?.includes('bold') ? 'bold ' : fontWeight ? `${fontWeight} ` : ''
               font += allLines[indexF].class?.includes('sup') ? `${fontSizeSup} ` : allLines[indexF].class?.includes('small') ? `${fontSizeSmall} ` : `${fontSize} `
               font += fonttype
               if (indexF === 0) { // start spatie op nieuwe extra pagina verwijderen.
@@ -394,4 +396,18 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
   }
   
   return allBeamerSections
+}
+
+export function boldFontWeight (fontWeight) {
+  switch (fontWeight) {
+    case '300':
+      return '600'
+    case '600':
+      return '800'
+    case '700':
+    case '800':
+      return '900'
+    default:
+      return 'bold' // default bold = size 700 (normal = 400)
+  }
 }

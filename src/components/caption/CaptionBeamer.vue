@@ -1,7 +1,7 @@
 <template>
   <div class="caption">
     <div v-if="format === 'Thema'" class="theme">
-      <svg :class="{ alpha }">
+      <svg :class="{ stroke : classStroke.label, shadow : classShadow.label, alpha }">
         <text x="0" y="0">
           <tspan x="4vw" dy="2.6vw">Thema:</tspan>
         </text>
@@ -9,7 +9,7 @@
     </div>
 
     <div v-if="format !== 'Bijbeltekst'" class="title" :style="titleStyle">
-      <svg :class="{ alpha }">
+      <svg :class="{ stroke : classStroke.title, shadow : classShadow.title, alpha }">
         <text x="0" y="0" :class="formatTextClass">
           <tspan
             v-for="(titleLine, i) in titleLines"
@@ -25,7 +25,7 @@
     </div>
 
     <div class="text" :style="textStyle">
-      <svg :class="{ alpha }">
+      <svg :class="{ stroke : classStroke.text, shadow : classShadow.text, alpha }">
         <text x="0" y="0" :class="formatTextClass">
           <tspan
             v-for="(line, i) in textLines"
@@ -41,7 +41,7 @@
     </div>
 
     <div v-if="format === 'Bijbeltekst'" class="title" :style="titleStyle">
-      <svg :class="{ alpha }">
+      <svg :class="{ stroke : classStroke.title, shadow : classShadow.title, alpha }">
         <text x="0" y="0" :class="formatTextClass">
           <tspan
             v-for="(titleLine, i) in titleLines"
@@ -60,6 +60,7 @@
 
 <script>
 import { defineComponent } from 'vue'
+import { boldFontWeight } from '../common/WrapText.js'
 export default defineComponent({
   name: 'CaptionBeamer',
   props: {
@@ -146,7 +147,12 @@ export default defineComponent({
       }
     },
     textTspanX () {
-      return this.format === 'Titel' ? '50%' : '4vw'
+      switch (this.format) {
+        case 'Titel': 
+          return '50%'
+        default: 
+          return '4vw'
+      }
     },
     textTspanDy () {
       switch (this.format) {
@@ -163,6 +169,40 @@ export default defineComponent({
         case 'Alleen tekst':
         default: return ''
       }
+    },
+    // style
+    fontFamily () {
+      return this.$appSettings.safeStyles.fontFamily
+    },
+    sStyles () {
+      return this.$appSettings.safeStyles.b.caption
+    },
+    classStroke () {
+      return {
+        text: this.sStyles?.text?.strokeWidth !== '0vw' ? true : false,
+        title: this.format === 'Bijbeltekst'
+          ? this.sStyles?.scriptureTitle?.strokeWidth !== '0vw' ? true : false
+          : this.sStyles?.title?.strokeWidth !== '0vw' ? true : false,
+        label: this.sStyles?.themeLabel?.strokeWidth !== '0vw' ? true : false,
+      }
+    },
+    classShadow () {
+      return {
+        text: this.sStyles?.text?.shadow ? true : false,
+        title: this.format === 'Bijbeltekst'
+          ? this.sStyles?.scriptureTitle?.shadow ? true : false
+          : this.sStyles?.title.shadow ? true : false,
+        label: this.sStyles?.themeLabel?.shadow ? true : false,
+      }
+    },
+    stylesBoldFontWeight () {
+      return {
+        text: boldFontWeight(this.sStyles?.text?.fontWeight),
+        title: this.format === 'Bijbeltekst'
+          ? boldFontWeight(this.sStyles?.scriptureTitle?.fontWeight)
+          : boldFontWeight(this.sStyles?.title?.fontWeight),
+        label: boldFontWeight(this.sStyles?.themeLabel?.fontWeight)
+      }
     }
   }
 })
@@ -173,12 +213,13 @@ export default defineComponent({
   @return drop-shadow(0.3vw 0.3vw 0.3vw rgba($color, $opacity));
 }
 .caption {
+  font-family: v-bind(fontFamily);
   overflow: hidden;
   position: relative;
   width: 100%;
   height: 100%;
 
-  .theme {
+  .theme { // label
     padding: 6vw 0 0 2vw;
 
     svg {
@@ -190,23 +231,29 @@ export default defineComponent({
       text {
         font-size: 2.6vw;
         letter-spacing: 0.01vw;
-        font-style: italic;
-
-        fill: #fff;
-        stroke: #000;
-        stroke-width: 0.3vw;
-        stroke-linejoin: round;
-        paint-order: stroke;
-
+        font-style: v-bind('sStyles.themeLabel.fontStyle');
+        font-weight: v-bind('sStyles.themeLabel.fontWeight');
+        fill: v-bind('sStyles.themeLabel.fill');
         text-anchor: left;
         dominant-baseline: Auto;
-
+      }
+      &.stroke text {
+        stroke: v-bind('sStyles.themeLabel.stroke');
+        stroke-width: v-bind('sStyles.themeLabel.strokeWidth');
+        stroke-linejoin: round;
+        paint-order: stroke;
+      }
+      &.shadow text {
         filter: shadow(#000, 0.8);
       }
       &.alpha {
         text {
           fill: #fff;
+        }
+        &.stroke text {
           stroke: #fff;
+        }
+        &.shadow text {
           filter: shadow(#fff, 0.8);
         }
       }
@@ -222,24 +269,29 @@ export default defineComponent({
       text {
         font-size: 4.6vw;
         letter-spacing: 0.01vw;
-        font-weight: 700;
-
-        fill: #fff;
-        stroke: #000;
-        stroke-width: 0.5vw;
-        stroke-linejoin: round;
-        paint-order: stroke;
-
+        font-style: v-bind('sStyles.title.fontStyle');
+        font-weight: v-bind('sStyles.title.fontWeight');
+        fill: v-bind('sStyles.title.fill');
         text-anchor: left;
         dominant-baseline: Auto;
-
+      }
+      &.stroke text {
+        stroke: v-bind('sStyles.title.stroke');
+        stroke-width: v-bind('sStyles.title.strokeWidth');
+        stroke-linejoin: round;
+        paint-order: stroke;
+      }
+      &.shadow text {
         filter: shadow(#000, 0.8);
       }
-
       &.alpha {
         text {
           fill: #fff;
+        }
+        &.stroke text {
           stroke: #fff;
+        }
+        &.shadow text {
           filter: shadow(#fff, 0.8);
         }
       }
@@ -252,12 +304,18 @@ export default defineComponent({
     }
     .textScripture{
       text-anchor: end;
-      font-weight: 300;
-      fill: rgba(255, 255, 255, 0.6);
-      stroke: rgba(0, 0, 0, 0.6);
+      font-style: v-bind('sStyles.scriptureTitle.fontStyle');
+      font-weight: v-bind('sStyles.scriptureTitle.fontWeight');
+      fill: v-bind('sStyles.scriptureTitle.fill'); //rgba(255, 255, 255, 0.6);
+
+      .stroke & {
+        stroke: v-bind('sStyles.scriptureTitle.stroke'); // rgba(0, 0, 0, 0.6);
+        stroke-width: v-bind('sStyles.scriptureTitle.strokeWidth');
+      }
+      
     }
     .bold {
-      font-weight: bold;
+      font-weight: v-bind('stylesBoldFontWeight.title');
     }
     .italic {
       font-style: italic;
@@ -266,18 +324,33 @@ export default defineComponent({
       text-decoration: underline;
     }
     .sup {
-      stroke-width: 0.3vw;
       font-size: 0.7em;
       baseline-shift: 3;
+
+      .stroke & {
+        stroke-width: calc(#{v-bind('sStyles.title.strokeWidth')} * 0.7);
+      }
+      .stroke .textScripture & {
+        stroke-width: calc(#{v-bind('sStyles.scriptureTitle.strokeWidth')} * 0.7);
+      }
     }
     .small {
-      stroke-width: 0.3vw;
       font-size: 0.7em;
+
+      .stroke & {
+        stroke-width: calc(#{v-bind('sStyles.title.strokeWidth')} * 0.7);
+      }
+      .stroke .textScripture & {
+        stroke-width: calc(#{v-bind('sStyles.scriptureTitle.strokeWidth')} * 0.7);
+      }
     }
     .alpha {
-      .textScripture{
+      .textScripture {
         fill: #fff;
-        stroke: #fff;
+
+        .stroke & {
+          stroke: #fff;
+        }
       }
     }
   }
@@ -293,23 +366,28 @@ export default defineComponent({
       text {
         font-size: 3.4vw;
         letter-spacing: 0.00vw;
-
-        fill: #fff;
-        stroke: #000;
-        stroke-width: 0.5vw;
-        stroke-linejoin: round;
-        paint-order: stroke;
-
+        fill: v-bind('sStyles.text.fill');
+        font-weight: v-bind('sStyles.text.fontWeight');
         text-anchor: left;
         dominant-baseline: Auto;
-
+      }
+      &.stroke text {
+      stroke: v-bind('sStyles.text.stroke');
+      stroke-width: v-bind('sStyles.text.strokeWidth');
+      stroke-linejoin: round;
+      paint-order: stroke;
+      }
+      &.shadow text {
         filter: shadow(#000, 0.8);
       }
-
       &.alpha {
         text {
           fill: #fff;
+        }
+        &.stroke text {
           stroke: #fff;
+        }
+        &.shadow text {
           filter: shadow(#fff, 0.8);
         }
       }
@@ -321,7 +399,7 @@ export default defineComponent({
       font-size: 5vw;
     }
     .bold {
-      font-weight: bold;
+      font-weight: v-bind('stylesBoldFontWeight.text');
     }
     .italic {
       font-style: italic;
@@ -330,14 +408,20 @@ export default defineComponent({
       text-decoration: underline;
     }
     .sup {
-      fill: gray;
-      stroke-width: 0.3vw;
+      fill: v-bind('sStyles.text.sup.fill');
       font-size: 0.7em;
       baseline-shift: 3;
+
+      .stroke & {
+        stroke-width: calc(#{v-bind('sStyles.text.strokeWidth')} * 0.7);
+      }
     }
     .small {
-      stroke-width: 0.3vw;
       font-size: 0.7em;
+
+      .stroke & {
+        stroke-width: calc(#{v-bind('sStyles.text.strokeWidth')} * 0.7);
+      }
     }
     .alpha {
       .sup {

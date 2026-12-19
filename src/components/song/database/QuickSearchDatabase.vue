@@ -161,7 +161,7 @@ import { defineComponent } from 'vue'
 import BaseSongDatabaseSearch from './BaseSongDatabaseSearch.vue'
 import presentationTypes from '../../presentation-types.js'
 import { sanitizerHtmlPresentation } from '../../common/CleanText.js'
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep } from 'lodash-es'
 
 export default defineComponent({
   name: 'QuickSearchDatabase',
