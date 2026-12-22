@@ -40,12 +40,12 @@ export const useServiceStore = defineStore('service', {
     },
     livePresentationId(state) {
       return state.livePresentation?.id
-    },
-    isSaved(state) {
-      return (!state.service ? true : JSON.stringify(state.service) === state.serviceSaved)
     }
   },
   actions: {
+    isSaved() {
+      return (!this.service ? true : JSON.stringify(this.service) === this.serviceSaved)
+    },
     setServiceSaved () {
       this.serviceSaved = JSON.stringify(this.service)
     },
@@ -220,7 +220,7 @@ export const useServiceStore = defineStore('service', {
           // update live & preview
           this.$patch((state) => {
             // preview update
-            state.previewPresentation = addControlCloneDeep(nextPresentation, this.noLivestream, this.splitSongLines, true, false)          
+            state.previewPresentation = addControlCloneDeep(nextPresentation, this.noLivestream, this.splitSongLines, true, false)
             state.setlistScroll = true
             // live update
             state.livePresentation = addControlCloneDeep(presentation, this.noLivestream, this.splitSongLines, false, this.startEnd)

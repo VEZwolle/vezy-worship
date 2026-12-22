@@ -25,10 +25,60 @@ export const useSettingsStore = defineStore('settings', {
     safeOscOutput: (state) => {
       return extend(true, {}, oscOutput, state.osc.output)
     },
+    bSongLineHeight () {
+      const text = this.removeVw(this.safeStyles.b.song.lineHeight) || 0
+      const translation = this.removeVw(this.safeStyles.b.song.translation.lineHeight) || 0
+      return {
+        text,
+        translation,
+        gemiddeld:  ( text + translation ) * 0.5
+      }
+    },
+    bCaptionFontSize () {
+      const sStyles = (this.safeStyles.b.caption) || {}
+      return {
+        text: {
+          default: this.removeVw(sStyles.text.fontSize) || 0,
+          title: this.removeVw(sStyles.text.title.fontSize) || 0,
+          thema: this.removeVw(sStyles.text.thema.fontSize) || 0,
+        },
+        title: {
+          default: this.removeVw(sStyles.title.fontSize) || 0,
+          title: this.removeVw(sStyles.title.title.fontSize) || 0,
+          thema: this.removeVw(sStyles.title.thema.fontSize) || 0
+        }
+      }
+
+    }
   },
   actions: {
     parseJson(raw, fallback) {
       return parseJson(raw, fallback)
+    },
+    removeVw(numberVw) {
+      const getal = parseFloat(numberVw)
+      return getal || 0
+    },
+    captionFontSizeVw(format) {
+      switch (format) {
+        case 'Thema':
+          return {
+            text: this.bCaptionFontSize.text.thema,
+            title: this.bCaptionFontSize.title.thema
+          }
+        case 'Titel':
+          return {
+            text: this.bCaptionFontSize.text.title,
+            title: this.bCaptionFontSize.title.title
+          }
+        case 'Bijbeltekst':
+        case 'Alleen tekst':
+        default:
+          return {
+            text: this.bCaptionFontSize.text.default,
+            title: this.bCaptionFontSize.title.default
+          }
+      }
     }
   },
     share: { // piniaSharedState --> deze waarde niet syncen met output schermen.

@@ -134,16 +134,26 @@
             <q-tab-panel name="caption">
               <div class="text-h6">Titels/Bijbeltekst Beamer</div>
               <div class="row q-gutter-x-sm">
+                <AppSettingsFont :key="`b.caption.title${stylesKey}`" label="Titel Standaard" :font-settings="styles.b.caption.title" class="col" />
                 <div class="col colum">
-                  <AppSettingsFont :key="`b.caption.text${stylesKey}`" label="Text" :font-settings="styles.b.caption.text" />
+                  <AppSettingsFont :key="`b.caption.text${stylesKey}`" label="Text Standaard" :font-settings="styles.b.caption.text" />
                   <AppSettingsFont :key="`b.caption.text.sup${stylesKey}`" label="Nummer (sup)" :font-settings="styles.b.caption.text.sup" />
                 </div>
-                <AppSettingsFont label="Titel" :font-settings="styles.b.caption.title" class="col" />
               </div>
               <q-separator color="secondary" class="q-my-md" />
               <div class="row q-gutter-x-sm">
-                <AppSettingsFont :key="`b.caption.scripturetitle${stylesKey}`" label="Titel Bijbeltekst" :font-settings="styles.b.caption.scriptureTitle" class="col" />
-                <AppSettingsFont :key="`b.caption.themelabel${stylesKey}`" label="Label Thema" :font-settings="styles.b.caption.themeLabel" class="col" />
+                  <AppSettingsFont :key="`b.caption.title${stylesKey}`" label="Titel bij Titel" :font-settings="styles.b.caption.title.title" class="col" />
+                  <AppSettingsFont :key="`b.caption.text.title${stylesKey}`" label="Text bij Titel" :font-settings="styles.b.caption.text.title" class="col" />
+              </div>
+              <q-separator color="secondary" class="q-my-md" />
+              <div class="row q-gutter-x-sm">
+                  <AppSettingsFont :key="`b.caption.title${stylesKey}`" label="Titel bij Thema" :font-settings="styles.b.caption.title.thema" class="col" />
+                  <AppSettingsFont :key="`b.caption.text.title${stylesKey}`" label="Text bij Thema" :font-settings="styles.b.caption.text.thema" class="col" />
+              </div>
+              <q-separator color="secondary" class="q-my-md" />
+              <div class="row q-gutter-x-sm">
+                <AppSettingsFont :key="`b.caption.title.scripture${stylesKey}`" label="Titel bij Bijbeltekst" :font-settings="styles.b.caption.title.scripture" class="col" />
+                <AppSettingsFont :key="`b.caption.label${stylesKey}`" label="Label Thema" :font-settings="styles.b.caption.label" class="col" />
               </div>
               <q-separator color="secondary" class="q-my-md" />
               <div class="text-h6">Titels/Bijbeltekst Livestream</div>
@@ -691,4 +701,5 @@ export default defineComponent({
 .q-card {
   min-width: 800px;
 }
+
 </style>

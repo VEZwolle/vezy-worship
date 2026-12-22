@@ -45,10 +45,10 @@ export default defineComponent({
       return this.$appSettings.safeStyles.l.countdown
     },
     classStroke () {
-      return this.sStyles?.strokeWidth !== '0vw' ? true : false
+      return this.sStyles.strokeWidth !== '0vw' ? true : false
     },
     classShadow () {
-      return this.sStyles?.shadow ? true : false
+      return this.sStyles.shadow ? true : false
     }
   }
 })
@@ -71,7 +71,7 @@ export default defineComponent({
     transform-origin: center;
     transform-box: fill-box;
 
-    font-size: 3.4vw;
+    font-size: v-bind('sStyles.fontSize');
     letter-spacing: 0.01vw;
     fill: v-bind('sStyles.fill');
     font-style: v-bind('sStyles.fontStyle');
