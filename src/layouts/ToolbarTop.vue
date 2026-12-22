@@ -247,7 +247,7 @@ export default defineComponent({
   created () {
     if (this.$q.platform.is.electron) {
       window.electron.onAppClose(() => {
-        if (this.$store.isSaved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
+        if (this.$store.isSaved() || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
           this.$electron.closeApp()
         }
       })
@@ -285,7 +285,7 @@ export default defineComponent({
     } else {
       // not working on electron -> blijft open.... en geen vraag.
       window.onbeforeunload = (event) => {
-        if (!this.$store.isSaved) {
+        if (!this.$store.isSaved()) {
           event.preventDefault()
           //event.returnValue = ''
         }
@@ -309,11 +309,11 @@ export default defineComponent({
     },
     create () {
       this.getPresentationsPresetsSettings() // check once load default images set by settings -> werkt pas na user input by webapp; >=30 electron; <= v29 always
-      if (this.$store.isSaved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) this.$refs.serviceSettingsDialog.show()
+      if (this.$store.isSaved() || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) this.$refs.serviceSettingsDialog.show()
     },
     open (add) {
       this.getPresentationsPresetsSettings() // check once load default images set by settings -> werkt pas na user input by webapp; >=30 electron; <= v29 always
-      if (this.$store.isSaved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
+      if (this.$store.isSaved() || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
         this.isLoading = true
         this.$fs.open(add)
           .finally(() => {
