@@ -74,7 +74,7 @@ const vezyFullDefault = {
       }
     },
     message: {
-      background: '#1a361d',
+      background: '#9f8bb3',
       fill: '#fff',
       fontStyle: 'normal',
       fontWeight: 400
