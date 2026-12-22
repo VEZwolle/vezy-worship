@@ -33,6 +33,7 @@ export const useServiceStore = defineStore('service', {
     dbCollections: [''], // start with 1 empty string so showpopup works to load rest
     lastShortKey: '',
     setlistScroll: false,
+    newCaptionThemaLong: localStorage.getItem('newCaptionThemaLong') === 'true'
   }),
   getters: {
     previewPresentationId(state) {
@@ -109,18 +110,31 @@ export const useServiceStore = defineStore('service', {
         }
       })
 
-      // Default host caption
+      // Default theme caption
       if (theme) {
-        this.addOrUpdatePresentation({
-          id: 'info',
-          type: 'caption',
-          settings: {
-            title: theme,
-            text: '<div>Spreker &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ' + preacher + '<br>Aanbidding : ' + worshiplead + '<br>Host &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ' + host + '</div>',
-            formatBeamer: 'Thema',
-            formatLivestream: 'Breed'
-          }
-        })
+        if (this.newCaptionThemaLong) {
+          this.addOrUpdatePresentation({
+            id: 'info',
+            type: 'caption',
+            settings: {
+              title: theme,
+              text: '<div>Spreker &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ' + preacher + '<br>Aanbidding : ' + worshiplead + '<br>Host &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ' + host + '</div>',
+              formatBeamer: 'Thema',
+              formatLivestream: 'Breed'
+            }
+          })
+        } else {
+          this.addOrUpdatePresentation({
+            id: 'info',
+            type: 'caption',
+            settings: {
+              title: theme,
+              text: '',
+              formatBeamer: 'Titel',
+              formatLivestream: 'Standaard'
+            }
+          })
+        }
       }
 
       // Default host caption
@@ -368,7 +382,8 @@ export const useServiceStore = defineStore('service', {
       'algoliaIndexId',
       'dbCollections',
       'lastShortKey',
-      'setlistScroll'
+      'setlistScroll',
+      'newCaptionThemaLong'
     ]
   }
 })

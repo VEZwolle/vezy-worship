@@ -48,7 +48,10 @@
               0 = niet opslplitsen.
             </q-tooltip>
           </q-input>
-
+          <q-toggle
+            v-model="newCaptionThemaLong"
+            label="Nieuwe dienst: Alleen titel | Titel, Spreker, Aanbidding, Host"
+          />
           <q-separator color="secondary" class="q-my-md" />
 
           <div class="text-h6">
@@ -406,6 +409,7 @@ export default defineComponent({
         livestream: ''
       },
       autoupdate: true,
+      newCaptionThemaLong: false,
       songDatabase: '',
       dbCollection: '',
       dbCollections: [''],
@@ -509,6 +513,7 @@ export default defineComponent({
         if (this.autoupdate === undefined) this.autoupdate = true
         // image settings load by toolbar on new/open/appsettings start
       }
+      this.newCaptionThemaLong = localStorage.getItem('newCaptionThemaLong') === 'true'
       this.backgroundColor.beamer = localStorage.getItem('backgroundColor.beamer') || ''
       this.backgroundColor.livestream = localStorage.getItem('backgroundColor.livestream') || ''
       this.dbCollection = localStorage.getItem('database.collection') || ''
@@ -539,6 +544,8 @@ export default defineComponent({
         if (this.osc.enabled) await this.$electron.udp()
         setPresentationPresetsSettings() // save image handle's or empty
       }
+      localStorage.setItem('newCaptionThemaLong', this.newCaptionThemaLong)
+      this.$store.newCaptionThemaLong = this.newCaptionThemaLong || false
       localStorage.setItem('backgroundColor.beamer', this.backgroundColor.beamer || '')
       localStorage.setItem('backgroundColor.livestream', this.backgroundColor.livestream || '')
       localStorage.setItem('database.collection', this.dbCollection || '')

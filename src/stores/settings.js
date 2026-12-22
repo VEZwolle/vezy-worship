@@ -81,7 +81,7 @@ export const useSettingsStore = defineStore('settings', {
       }
     }
   },
-    share: { // piniaSharedState --> deze waarde niet syncen met output schermen.
+  share: { // piniaSharedState --> deze waarde niet syncen met output schermen.
     omit: [
       'osc' // outputOSC staat in live control
     ]
