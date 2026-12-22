@@ -1,3 +1,5 @@
+import { fromHtmlEntity } from './CleanText.js'
+
 export function getTextWidth (text, font, letterSpacing) {
   const context = document.createElement('canvas').getContext('2d')
   context.font = font
@@ -49,7 +51,7 @@ export function wrapTextLines (lines, maxWidth, font, letterSpacing) {
   return allLines
 }
 
-export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSizeSup, fontSizeSmall, fontBold, letterSpacing, maxLineCount = 10000) {
+export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSizeSup, fontSizeSmall, fontWeight, letterSpacing, maxLineCount = 10000) {
   // lineRFS.push({text: string, class: string, font, letterSpacing, firstCharSpace: boolean, lastCharSpace: boolean })
   // allLines.push({ text: string, class: sting, newLine: boolean, line: integer })
 
@@ -93,6 +95,8 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
   *
   * Na alle lines[] gehad te hebben geef allLines[] retour
   */
+  const styleBold = boldFontWeight(fontWeight) // default bold = size 700 (normal = 400)
+
   const allBeamerSections = []
   let allLines = []
 
@@ -119,7 +123,7 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
     let lineRFS = [] // line pieces Result Format Segments
     // get format change
     linePieces.forEach(linePiece => {
-      let linePieceText = ''
+      let linePieceText // =''
       switch (true) {
         case linePiece.startsWith('b>'):
           bold = true
@@ -166,9 +170,7 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
       }
       // check if text or loop bij second format change
       if (linePieceText.length > 0) {
-        linePieceText = linePieceText
-          .replace(/&nbsp;/g, ' ')
-          .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') // html-entities
+        linePieceText = fromHtmlEntity(linePieceText) // html-entities
         // tspan class
         let resultClass = bold ? ' bold' : ''
         resultClass += italic ? ' italic' : ''
@@ -177,7 +179,7 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
         resultClass += small ? ' small' : ''
         // getTextWidth font & space
         let font = italic ? 'italic ' : ''
-        font += bold ? 'bold ' : fontBold ? `${fontBold} ` : ''
+        font += bold ? `${styleBold} ` : fontWeight ? `${fontWeight} ` : '' // bold of wanneer niet, basis font dikte ingesteld of niets
         font += sup ? `${fontSizeSup} ` : small ? `${fontSizeSmall} ` : `${fontSize} `
         font += fonttype
         // line pieces Result Format Segments
@@ -312,7 +314,7 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
             remainingWidth = maxWidth
             firstlinePiece = true
             const lineRFStemp = []
-            let endSpace = false
+            let endSpace // = false
             if (allLines[0].line !== i) { // niet afgebroken in laatste line.
               // <--> kan dit wel voorkomen? nieuwe line i gebeurt alleen bij regeleinde <br> en dat kan nooit meer dan 1 i verder zijn en die blijft dan geheel voor volgende sheet of een deel.
               i = allLines[0].line // 'start opnieuw na i, resterend van i nog laten lopen
@@ -334,7 +336,7 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
             for (let indexF = 0; indexF < allLines.length; indexF++) {
               // getTextWidth font & space
               let font = allLines[indexF].class?.includes('italic') ? 'italic ' : ''
-              font += allLines[indexF].class?.includes('bold') ? 'bold ' : fontBold ? `${fontBold} ` : ''
+              font += allLines[indexF].class?.includes('bold') ? 'bold ' : fontWeight ? `${fontWeight} ` : ''
               font += allLines[indexF].class?.includes('sup') ? `${fontSizeSup} ` : allLines[indexF].class?.includes('small') ? `${fontSizeSmall} ` : `${fontSize} `
               font += fonttype
               if (indexF === 0) { // start spatie op nieuwe extra pagina verwijderen.
@@ -394,4 +396,18 @@ export function wrapTextLinesFormat (lines, maxWidth, fonttype, fontSize, fontSi
   }
   
   return allBeamerSections
+}
+
+export function boldFontWeight (fontWeight) {
+  switch (fontWeight) {
+    case '300':
+      return '600'
+    case '600':
+      return '800'
+    case '700':
+    case '800':
+      return '900'
+    default:
+      return 'bold' // default bold = size 700 (normal = 400)
+  }
 }

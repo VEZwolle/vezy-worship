@@ -1,17 +1,31 @@
-import functions from 'firebase-functions/v1'
-import admin from 'firebase-admin'
+import * as functions from 'firebase-functions/v1'
+import { initializeApp } from 'firebase-admin/app'
+import { getFirestore } from 'firebase-admin/firestore'
 import express from 'express'
 import axios from 'axios'
 import cors from 'cors'
 import { algoliasearch } from 'algoliasearch'
 
 // Initialization
-admin.initializeApp()
+initializeApp()
 
-const db = admin.firestore()
+const db = getFirestore()
 
 const app = express()
-app.use(cors())
+var allowedOrigins = ['http://localhost:8080',
+                      'https://vezy-worship.web.app'];
+app.use(cors({
+  origin: function(origin, callback){
+    // allow requests with no origin
+    // (like mobile apps or curl requests)
+    if(!origin) return callback(null, true);
+    if(allowedOrigins.indexOf(origin) === -1){
+      var msg = 'The CORS policy for this site does not allow access from the specified Origin.'
+      return callback(new Error(msg), false)
+    }
+    return callback(null, true)
+  }
+}))
 
 /**
  * Check authorization
@@ -346,12 +360,19 @@ const delay = (delayInms) => {
 }
 const algoliaCheckMaxCallsWait = async () => {
   const msNow = Date.now()
-  if (algoliaCalls.length < 3) return algoliaCalls.push(msNow)
-  const oldExecuteTime = algoliaCalls.shift()
-  if ((oldExecuteTime + 1100) < msNow) return algoliaCalls.push(msNow)
-  algoliaCalls.push(oldExecuteTime + 1100)
-  // to many calls in second --> waiting...
-  await delay(oldExecuteTime + 1100 - msNow)
+  // Verwijder alle calls die langer dan 1100ms geleden zijn uitgevoerd
+  while (algoliaCalls.length > 0 && algoliaCalls[0] <= msNow - 1100) {
+    algoliaCalls.shift()
+  }
+  // Als er al 3 calls gepland/uitgevoerd zijn in het huidige tijdvenster:
+  if (algoliaCalls.length >= 3) {
+    const oldestCall = algoliaCalls.shift()
+    const nextAllowedTime = oldestCall + 1100
+    algoliaCalls.push(nextAllowedTime)
+    await delay(nextAllowedTime - msNow)
+  } else {
+    algoliaCalls.push(msNow)
+  }
 }
 
 app.post('/api/database/search', async (req, res) => {
@@ -364,7 +385,7 @@ app.post('/api/database/search', async (req, res) => {
   // https://support.algolia.com/hc/en-us/articles/15072471836561-Can-I-filter-by-an-attribute-value-which-is-null-or-an-empty-string-
   // const isTranslation = req.body.isTranslation || false
 
-  algoliaCheckMaxCallsWait()
+  await algoliaCheckMaxCallsWait()
 
   // Start the API client
   const client = algoliasearch(process.env.ALGOLIA_APP_ID, process.env.ALGOLIA_API_KEY_SEARCH, {
@@ -450,7 +471,7 @@ app.post('/api/database/backup', async (req, res) => {
   // Download all records for the index...
   // https://www.algolia.com/doc/libraries/javascript/v5/methods/search/browse/
 
-  algoliaCheckMaxCallsWait()
+  await algoliaCheckMaxCallsWait()
 
   let result = []
   client.browseObjects({

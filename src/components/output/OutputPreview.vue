@@ -1,5 +1,5 @@
 <template>
-  <q-responsive :ratio="$store.outputRatio" class="output-preview" :style="style">
+  <q-responsive :ratio="$appSettings.outputRatio" class="output-preview" :style="style">
     <iframe v-show="show" ref="iframe" />
     <img v-if="visualView" :src="visualViewPng" class="overlay">
   </q-responsive>
@@ -9,9 +9,9 @@
 import { defineComponent } from 'vue'
 import { createApp } from 'vue'
 import { debounce } from 'quasar'
-import BgPng from '../../assets/bg.png'
-import ViewbeamerPng from '../../assets/viewbeamer.png'
-import ViewlivestreamPng from '../../assets/viewlivestream.png'
+import BgPng from '@/assets/bg.png'
+import ViewbeamerPng from '@/assets/viewbeamer.png'
+import ViewlivestreamPng from '@/assets/viewlivestream.png'
 
 export default defineComponent({
   name: 'OutputPreview',
@@ -83,8 +83,9 @@ export default defineComponent({
 
     const app = createApp(this.component, this.$attrs)
 
-    // Sync store
+    // Sync stores
     app.config.globalProperties.$store = this.$store
+    app.config.globalProperties.$appSettings = this.$appSettings
 
     app.mount(iframe.body)
 

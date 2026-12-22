@@ -22,7 +22,7 @@
           x-webkit-airplay="deny"
           @timeupdate="timeupdate"
           @loadedmetadata="loadedmetadata"
-          @canplaythrough="canplaythrough"
+          @canplay="canplay"
         />
       </div>
       <div v-if="duration" class="q-px-md row">
@@ -146,8 +146,8 @@ export default defineComponent({
       this.setTimeoutIdPauze = setTimeout(() => this.pause(), 300)
     },
     'presentation.control.readyStateFirst' (val) {
-      if (!val || (val && this.readyStateFirst < 4)) {
-        if (this.readyStateFirst < 4) this.presentation.control.readyStateFirst = false
+      if (!val || (val && this.readyStateFirst < 3)) {
+        if (this.readyStateFirst < 3) this.presentation.control.readyStateFirst = false
         // reset time to wait
         if (this.setTimeoutReadyStateAll) clearTimeout(this.setTimeoutReadyStateAll)
         this.presentation.control.readyStateAll = false
@@ -241,9 +241,9 @@ export default defineComponent({
         this.readyStateFirst = 1
       }
     },
-    canplaythrough (e) {
-      if (this.readyStateFirst < 4 && e.target.readyState === 4) {
-        this.readyStateFirst = 4
+    canplay (e) {
+      if (this.readyStateFirst < 3 && e.target.readyState >= 3) {
+        this.readyStateFirst = 3
         this.presentation.control.readyStateFirst = true
         this.setTimeoutReadyStateAll = setTimeout(() => this.allLoaded(), 150)
       }

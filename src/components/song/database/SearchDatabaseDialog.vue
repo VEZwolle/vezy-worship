@@ -26,7 +26,6 @@
             v-model="searchInput"
             outlined
             label="Lied zoeken in database"
-            :rules="['required']"
             debounce="500"
             @update:model-value="searchResults"
           >
@@ -194,7 +193,7 @@
 <script>
 import { defineComponent } from 'vue'
 import BaseSongDatabaseSearch from './BaseSongDatabaseSearch.vue'
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep } from 'lodash-es'
 import presentationTypes from '../../presentation-types.js'
 import { ConvertToAlgoliaRecord, AddToAlgoliaDatabase, RemoveFromAlgoliaDatabase } from './algolia.js'
 import { sanitizerHtml, sanitizerHtmlPresentation} from '../../common/CleanText.js'

@@ -1,4 +1,4 @@
-import { CleanText } from '../components/common/CleanText.js'
+import { CleanText } from '@/components/common/CleanText.js'
 
 export function versionUpdate (service) {
   let version = 0
@@ -102,7 +102,7 @@ export function versionUpdate (service) {
       service.presentations.forEach(presentation => {
         switch (presentation.type) {
           case 'countdown': {
-            presentation.settings.position = 'RO'
+            presentation.settings.position = 'LO'
             break
           }
           default:

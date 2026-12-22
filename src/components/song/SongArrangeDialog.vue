@@ -185,7 +185,7 @@
 <script>
 import { defineComponent } from 'vue'
 import labels, { isLabel } from './labels.js'
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep } from 'lodash-es'
 
 export default defineComponent({
   name: 'SongArrangeDialog',
@@ -469,7 +469,7 @@ export default defineComponent({
 
       const getLanguage = []
       const lines = []
-      let language = []
+      let language // = []
       for (let i = 0; i < this.lyricsLines.length; i++) {
         if (this.lyricsLines[i].output === 1) {
           getLanguage.push(this.lyricsLines[i].text)
