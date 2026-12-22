@@ -300,9 +300,11 @@ export default defineComponent({
   methods: {
     async getPresentationsPresetsSettings () {
       if (this.$q.platform.is.electron) {
-        const [ replaceDefaultsImages, replaceBackgroundUrl ] = await getPresentationsPresetsSettings()
-        this.$store.replaceBackgroundUrl = replaceBackgroundUrl
-        this.$store.replaceDefaultsImages = replaceDefaultsImages
+        const [ replaceDefaultsImages, replaceBackgroundUrl, first ] = await getPresentationsPresetsSettings()
+        if (first) {
+          this.$store.replaceBackgroundUrl = replaceBackgroundUrl
+          this.$store.replaceDefaultsImages = replaceDefaultsImages
+        }
       }
     },
     create () {

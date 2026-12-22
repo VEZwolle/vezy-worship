@@ -97,6 +97,7 @@ let replaceBackgroundUrl
 let firstRunGet = true
 // run once after first user klik; new/open/appsettings
 export async function getPresentationsPresetsSettings () {
+  const first = firstRunGet
   if (firstRunGet) {
     firstRunGet = false // only run once
     // presentation-presets
@@ -127,9 +128,9 @@ export async function getPresentationsPresetsSettings () {
     const index = imageFiles.findIndex(t => t.name === 'background')
     imageFiles[index].beamer.baseFileId = BgPng
     if (imageFiles[index]?.beamer.URL) replaceBackgroundUrl = imageFiles[index].beamer.URL
-    // return replaceMedia
-    return [ replaceDefaults, replaceBackgroundUrl ]
   }
+  // return replaceMedia
+  return [ replaceDefaults, replaceBackgroundUrl, first ]
 }
 
 // used in settings
