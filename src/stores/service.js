@@ -1,45 +1,39 @@
 import { defineStore, acceptHMRUpdate } from 'pinia'
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep } from 'lodash-es'
 import { nanoid } from 'nanoid'
 import PACKAGE from '../../package.json'
 import presentationPresets from '@/components/presentation-presets.js'
 import { versionUpdate } from './versionUpdate.js'
 import { sanitizerHtmlService } from '@/components/common/CleanText.js'
 import { addControlCloneDeep } from '@/components/presentation-control-create.js'
-import oscOutput from '@/components/osc-output-settings.js'
 
 let clearLastShortKey
 
 export const useServiceStore = defineStore('service', {
   state: () => ({
     service: null,
-    serviceSaved: null,
     media: {},
     replaceBackgroundUrl: null,
     replaceDefaultsImages: null,
-    outputRatio: 16 / 9,
     previewPresentation: null,
     livePresentation: null,
     isClear: true,
     isOnlyLivestreamClear: false,
     noLivestream: false,
+    splitSongLines: localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4,
+    message: '',
+
+    // onder geen sync (zie share onderin dit bestand)
+    serviceSaved: null,
     arrowKeyContinueRemoteSetlist: 0, // 0 = false, 1 = true, 2 = true + remote keys
     arrowKeyLocation: false, // true = preview, false = live
     startEnd: false, // start in live aan einde item
     searchBaseIsLocal: !(localStorage.getItem('database.searchBase') === 'cloud' || false),
     algoliaIndexId: localStorage.getItem('database.algoliaIndexId') ? parseInt(localStorage.getItem('database.algoliaIndexId')) : 0,
-    splitSongLines: localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4,
-    serviceType: localStorage.getItem('serviceType') || 'standaard',
     dbCollections: [''], // start with 1 empty string so showpopup works to load rest
-    message: '',
     lastShortKey: '',
     setlistScroll: false,
-    osc: {
-      enabled: localStorage.getItem('oscEnabled') === 'true' || false,
-      outAddress: localStorage.getItem('oscOutAddress') || 'localhost',
-      outPort: localStorage.getItem('oscOutPort') || 7000,
-      output: JSON.parse(localStorage.getItem('oscOutput')) || cloneDeep(oscOutput)
-    }
+    newCaptionThemaLong: localStorage.getItem('newCaptionThemaLong') === 'true'
   }),
   getters: {
     previewPresentationId(state) {
@@ -50,6 +44,9 @@ export const useServiceStore = defineStore('service', {
     }
   },
   actions: {
+    isSaved() {
+      return (!this.service ? true : JSON.stringify(this.service) === this.serviceSaved)
+    },
     setServiceSaved () {
       this.serviceSaved = JSON.stringify(this.service)
     },
@@ -67,7 +64,7 @@ export const useServiceStore = defineStore('service', {
         state.previewPresentation = null
         state.livePresentation = null
       })
-      this.serviceSaved = JSON.stringify(this.service)
+      this.setServiceSaved
     },
     addService (data) {
       // first update en check
@@ -113,18 +110,31 @@ export const useServiceStore = defineStore('service', {
         }
       })
 
-      // Default host caption
+      // Default theme caption
       if (theme) {
-        this.addOrUpdatePresentation({
-          id: 'info',
-          type: 'caption',
-          settings: {
-            title: theme,
-            text: '<div>Spreker &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ' + preacher + '<br>Aanbidding : ' + worshiplead + '<br>Host &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ' + host + '</div>',
-            formatBeamer: 'Thema',
-            formatLivestream: 'Breed'
-          }
-        })
+        if (this.newCaptionThemaLong) {
+          this.addOrUpdatePresentation({
+            id: 'info',
+            type: 'caption',
+            settings: {
+              title: theme,
+              text: '<div>Spreker &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ' + preacher + '<br>Aanbidding : ' + worshiplead + '<br>Host &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ' + host + '</div>',
+              formatBeamer: 'Thema',
+              formatLivestream: 'Breed'
+            }
+          })
+        } else {
+          this.addOrUpdatePresentation({
+            id: 'info',
+            type: 'caption',
+            settings: {
+              title: theme,
+              text: '',
+              formatBeamer: 'Titel',
+              formatLivestream: 'Standaard'
+            }
+          })
+        }
       }
 
       // Default host caption
@@ -224,7 +234,7 @@ export const useServiceStore = defineStore('service', {
           // update live & preview
           this.$patch((state) => {
             // preview update
-            state.previewPresentation = addControlCloneDeep(nextPresentation, this.noLivestream, this.splitSongLines, true, false)          
+            state.previewPresentation = addControlCloneDeep(nextPresentation, this.noLivestream, this.splitSongLines, true, false)
             state.setlistScroll = true
             // live update
             state.livePresentation = addControlCloneDeep(presentation, this.noLivestream, this.splitSongLines, false, this.startEnd)
@@ -361,6 +371,20 @@ export const useServiceStore = defineStore('service', {
       }
       return mediaIds
     }
+  },
+  share: { // piniaSharedState --> deze waarde niet syncen met output schermen.
+    omit: [
+      'serviceSaved',
+      'arrowKeyContinueRemoteSetlist',
+      'arrowKeyLocation',
+      'startEnd',
+      'searchBaseIsLocal',
+      'algoliaIndexId',
+      'dbCollections',
+      'lastShortKey',
+      'setlistScroll',
+      'newCaptionThemaLong'
+    ]
   }
 })
 

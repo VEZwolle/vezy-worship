@@ -25,7 +25,7 @@
 <script>
 import { defineComponent } from 'vue'
 import presentationTypes from '../presentation-types.js'
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep } from 'lodash-es'
 import { sanitizerHtmlPresentation } from '../common/CleanText.js'
 
 export default defineComponent({

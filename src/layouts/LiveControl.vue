@@ -41,7 +41,7 @@
 
     <OutputBoxes :beamer="true" :livestream="true" >
       <template #footer>
-        <OutputOsc v-if="$q.platform.is.electron && $store.osc.enabled" :presentation :presentationTypeId = "presentationType?.id" :title :isClear="$store.isClear" />
+        <OutputOsc v-if="$q.platform.is.electron && $appSettings.osc.enabled" :presentation :presentationTypeId = "presentationType?.id" :title :isClear="$store.isClear" />
       </template>
     </OutputBoxes>
   </div>
