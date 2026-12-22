@@ -1,5 +1,5 @@
 import { isLabel } from './labels.js'
-import chunk from 'lodash/chunk'
+import { chunk } from 'lodash-es'
 
 export function splitSong (text, linesPerSlideLivestream, linesPerSlideBeamer = 0, minOneSlide = true) {
   if (!text) return []

@@ -202,14 +202,14 @@
 
 <script>
 import { defineComponent, defineAsyncComponent } from 'vue'
-import ServiceSettingsDialog from '../service/ServiceSettingsDialog.vue'
-import AppSettingsDialog from './AppSettingsDialog.vue'
-import SetlistDatabaseCompareDialog from '../song/database/SetlistDatabaseCompareDialog.vue'
-import icon from 'assets/icon.svg'
-import PACKAGE from '../../../package.json'
-import MessageControl from '../message/MessageControl.vue'
-import { ApiKeyEdit } from '../song/database/algolia.js'
-import { getPresentationsPresetsSettings } from '../presets-settings.js'
+import ServiceSettingsDialog from '@/components/service/ServiceSettingsDialog.vue'
+import AppSettingsDialog from '@/components/settings/AppSettingsDialog.vue'
+import SetlistDatabaseCompareDialog from '@/components/song/database/SetlistDatabaseCompareDialog.vue'
+import icon from '@/assets/icon.svg'
+import PACKAGE from '../../package.json'
+import MessageControl from '@/components/message/MessageControl.vue'
+import { ApiKeyEdit } from '@/components/song/database/algolia.js'
+import { getPresentationsPresetsSettings } from '@/components/settings/presets-settings.js'
 
 export default defineComponent({
   name: 'ToolbarTop',
@@ -219,7 +219,7 @@ export default defineComponent({
     MessageControl,
     SetlistDatabaseCompareDialog,
     // CheckNrTabsOpen
-    CheckNrTabsOpen: defineAsyncComponent(() => import('./CheckNrTabsOpen.vue'))
+    CheckNrTabsOpen: defineAsyncComponent(() => import('@/components/settings/CheckNrTabsOpen.vue'))
   },
   setup () {
     return { icon, version: PACKAGE.version }
@@ -236,9 +236,6 @@ export default defineComponent({
     }
   },
   computed: {
-    saved () {
-      return (JSON.stringify(this.$store.service) === this.$store.serviceSaved) || !this.$store.service
-    },
     suggestedName () {
       let date = this.$store.service.date
       return date ? `vezy_${date.replace(/\//g,'-')}.vez` : 'setlist.vez'
@@ -250,7 +247,7 @@ export default defineComponent({
   created () {
     if (this.$q.platform.is.electron) {
       window.electron.onAppClose(() => {
-        if (this.saved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
+        if (this.$store.isSaved() || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
           this.$electron.closeApp()
         }
       })
@@ -288,31 +285,35 @@ export default defineComponent({
     } else {
       // not working on electron -> blijft open.... en geen vraag.
       window.onbeforeunload = (event) => {
-        if (this.saved) {
+        if (!this.$store.isSaved()) {
           event.preventDefault()
-        } else {
-          event.returnValue = 'false'
+          //event.returnValue = ''
         }
       }
     }
   },
   mounted () {
   },
+  beforeUnmount () {
+    window.onbeforeunload = null
+  },
   methods: {
     async getPresentationsPresetsSettings () {
       if (this.$q.platform.is.electron) {
-        const [ replaceDefaultsImages, replaceBackgroundUrl ] = await getPresentationsPresetsSettings()
-        this.$store.replaceBackgroundUrl = replaceBackgroundUrl
-        this.$store.replaceDefaultsImages = replaceDefaultsImages
+        const [ replaceDefaultsImages, replaceBackgroundUrl, first ] = await getPresentationsPresetsSettings()
+        if (first) {
+          this.$store.replaceBackgroundUrl = replaceBackgroundUrl
+          this.$store.replaceDefaultsImages = replaceDefaultsImages
+        }
       }
     },
     create () {
       this.getPresentationsPresetsSettings() // check once load default images set by settings -> werkt pas na user input by webapp; >=30 electron; <= v29 always
-      if (this.saved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) this.$refs.serviceSettingsDialog.show()
+      if (this.$store.isSaved() || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) this.$refs.serviceSettingsDialog.show()
     },
     open (add) {
       this.getPresentationsPresetsSettings() // check once load default images set by settings -> werkt pas na user input by webapp; >=30 electron; <= v29 always
-      if (this.saved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
+      if (this.$store.isSaved() || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
         this.isLoading = true
         this.$fs.open(add)
           .finally(() => {

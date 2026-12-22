@@ -4,12 +4,13 @@ import ElectronUpdater from 'electron-updater'
 const { autoUpdater } = ElectronUpdater // ivm CommonJS module
 import path from 'node:path'
 import os from 'node:os'
-import { fileURLToPath } from 'node:url'
+import {
+  registerQuasarRuntime,
+  resolveElectronAssetsPath
+} from '#q-app/electron/main'
 
 // needed in case process is undefined under Linux
 const platform = process.platform || os.platform()
-
-const currentDir = fileURLToPath(new URL('.', import.meta.url))
 
 let autoUpdaterDownloaded = false
 
@@ -44,7 +45,7 @@ ipcMain.handle('showDisplaysNr', (e, show) => {
     // show display numbers
     const displays = screen.getAllDisplays()
     for (let i = 0; i < displays.length; i++) {
-      displayWindowsNr.push(createWindow(`/showtext/${i + 1}`, displays[i], false, 150, 150, false))
+      displayWindowsNr.push(createWindow(`/showtext/${i + 1}`, displays[i], true, false, 150, 150, false))
       displayWindowsNr[i].setAlwaysOnTop(true)
       displayWindowsNr[i].setSkipTaskbar(true)
     }
@@ -76,11 +77,12 @@ ipcMain.handle('oscSend', (e, outAddress, outPort, buffer) => {
 app.commandLine.appendSwitch('enable-experimental-web-platform-features')
 
 app.whenReady().then(() => {
+  registerQuasarRuntime()
   const primaryDisplay = screen.getPrimaryDisplay()
 
-  mainWindow = createWindow('/', primaryDisplay)
+  mainWindow = createWindow('/', primaryDisplay, false)
 
-  if (process.env.DEBUGGING) {
+  if (import.meta.env.QUASAR_DEBUG) {
     // if on DEV or Production with debug enabled
     mainWindow.webContents.openDevTools()
   } else {
@@ -103,7 +105,7 @@ app.whenReady().then(() => {
   })
 
   // help window, create & hide, prevent closing
-  let helpWindow = createWindow('/help', primaryDisplay, false, 1000, 800)
+  let helpWindow = createWindow('/help', primaryDisplay, true, false, 1000, 800)
   helpWindow.hide()
   helpWindow.on('close', (event) => {
     if (app.quitting) {
@@ -135,7 +137,7 @@ app.whenReady().then(() => {
         return {
           action: 'allow',
           overrideBrowserWindowOptions: {
-            icon: path.resolve(currentDir, 'icons/icon.png'), // tray icon
+            icon: resolveElectronAssetsPath('icons/icon.png'), // Windows and Linux
             title: 'VezyWorship | Planning Center Online',
             autoHideMenuBar: true,
             width: 750,
@@ -149,7 +151,7 @@ app.whenReady().then(() => {
         return {
           action: 'allow',
           overrideBrowserWindowOptions: {
-            icon: path.resolve(currentDir, 'icons/icon.png'), // tray icon
+            icon: resolveElectronAssetsPath('icons/icon.png'), // Windows and Linux
             autoHideMenuBar: true
           }
         }
@@ -161,17 +163,17 @@ app.whenReady().then(() => {
   const outputDisplays = config.get('displays') || {}
 
   // displays[i].id === primaryDisplay.id --> Check as equal --> only full screen if not equal
-  if (displays[outputDisplays.beamer]) createWindow('/output/beamer', displays[outputDisplays.beamer], displays[outputDisplays.beamer].id !== primaryDisplay.id)
-  if (displays[outputDisplays.beamerAlpha]) createWindow('/output/beamer/alpha', displays[outputDisplays.beamerAlpha], displays[outputDisplays.beamerAlpha].id !== primaryDisplay.id)
-  if (displays[outputDisplays.livestream]) createWindow('/output/livestream', displays[outputDisplays.livestream], displays[outputDisplays.livestream].id !== primaryDisplay.id)
-  if (displays[outputDisplays.livestreamAlpha]) createWindow('/output/livestream/alpha', displays[outputDisplays.livestreamAlpha], displays[outputDisplays.livestreamAlpha].id !== primaryDisplay.id)
-  if (displays[outputDisplays.stage]) createWindow('/output/stage', displays[outputDisplays.stage], displays[outputDisplays.stage].id !== primaryDisplay.id)
+  if (displays[outputDisplays.beamer]) createWindow('/output/beamer', displays[outputDisplays.beamer], false, displays[outputDisplays.beamer].id !== primaryDisplay.id)
+  if (displays[outputDisplays.beamerAlpha]) createWindow('/output/beamer/alpha', displays[outputDisplays.beamerAlpha], false, displays[outputDisplays.beamerAlpha].id !== primaryDisplay.id)
+  if (displays[outputDisplays.livestream]) createWindow('/output/livestream', displays[outputDisplays.livestream], false, displays[outputDisplays.livestream].id !== primaryDisplay.id)
+  if (displays[outputDisplays.livestreamAlpha]) createWindow('/output/livestream/alpha', displays[outputDisplays.livestreamAlpha], false, displays[outputDisplays.livestreamAlpha].id !== primaryDisplay.id)
+  if (displays[outputDisplays.stage]) createWindow('/output/stage', displays[outputDisplays.stage], false, displays[outputDisplays.stage].id !== primaryDisplay.id)
 
   // pcoLive window, create & hide, prevent closing
   if (displays[outputDisplays.pcolive]) {
-    pcoLiveWindow = createWindow('about:blank', displays[outputDisplays.pcolive], displays[outputDisplays.pcolive].id !== primaryDisplay.id)
+    pcoLiveWindow = createWindow('about:blank', displays[outputDisplays.pcolive], true, displays[outputDisplays.pcolive].id !== primaryDisplay.id)
   } else {
-    pcoLiveWindow = createWindow('about:blank', primaryDisplay, false, 960, 540)
+    pcoLiveWindow = createWindow('about:blank', primaryDisplay, true, false, 960, 540)
     pcoLiveWindow.hide()
   }
   pcoLiveWindow.setBackgroundColor('#000000')
@@ -194,7 +196,7 @@ app.on('window-all-closed', () => {
 
 app.on('before-quit', () => { app.quitting = true })
 
-function createWindow (url, display, fullscreen = false, width = 1344, height = 765, frame = true) {
+function createWindow (url, display, backgroundThrottling = true, fullscreen = false, width = 1344, height = 765, frame = true) {
   if (!display) {
     return // Display not found
   }
@@ -202,7 +204,7 @@ function createWindow (url, display, fullscreen = false, width = 1344, height = 
   const { x, y } = display.bounds
 
   const window = new BrowserWindow({
-    icon: path.resolve(currentDir, 'icons/icon.png'), // tray icon
+    icon: resolveElectronAssetsPath('icons/icon.png'), // Windows and Linux
     width,
     height,
     frame,
@@ -211,11 +213,9 @@ function createWindow (url, display, fullscreen = false, width = 1344, height = 
     useContentSize: true,
     webPreferences: {
       contextIsolation: true,
-      // More info: https://v2.quasar.dev/quasar-cli-vite/developing-electron-apps/electron-preload-script
-      preload: path.resolve(
-        currentDir,
-        path.join(process.env.QUASAR_ELECTRON_PRELOAD_FOLDER, 'electron-preload' + process.env.QUASAR_ELECTRON_PRELOAD_EXTENSION)
-      )
+      backgroundThrottling,
+      // https://v2.quasar.dev/quasar-cli-vite/developing-electron-apps/electron-preload-script
+      preload: path.join(import.meta.dirname, 'electron-preload.cjs')
     }
   })
 
@@ -228,8 +228,8 @@ function createWindow (url, display, fullscreen = false, width = 1344, height = 
   }
 
   if (url !== 'about:blank') {
-    if (process.env.DEV) {
-      window.loadURL(process.env.APP_URL + '#' + url)
+    if (import.meta.env.QUASAR_DEV) {
+      window.loadURL(import.meta.env.QUASAR_APP_URL + '#' + url)
     } else {
       window.loadFile('index.html', { hash: url })
     }
@@ -237,7 +237,7 @@ function createWindow (url, display, fullscreen = false, width = 1344, height = 
     window.loadURL(url)
   }
 
-  if (process.env.DEBUGGING) {
+  if (import.meta.env.QUASAR_DEBUG) {
     // if on DEV or Production with debug enabled
     window.webContents.openDevTools()
   }

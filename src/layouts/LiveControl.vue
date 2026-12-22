@@ -41,7 +41,7 @@
 
     <OutputBoxes :beamer="true" :livestream="true" >
       <template #footer>
-        <OutputOsc v-if="$q.platform.is.electron && $store.osc.enabled" :presentation :presentationTypeId = "presentationType?.id" :title :isClear="$store.isClear" />
+        <OutputOsc v-if="$q.platform.is.electron && $appSettings.osc.enabled" :presentation :presentationTypeId = "presentationType?.id" :title :isClear="$store.isClear" />
       </template>
     </OutputBoxes>
   </div>
@@ -49,14 +49,14 @@
 
 <script>
 import { defineComponent, defineAsyncComponent } from 'vue'
-import presentationTypes from '../presentation-types.js'
-import OutputBoxes from '../output/OutputBoxes.vue'
+import presentationTypes from '@/components/presentation-types.js'
+import OutputBoxes from '@/components/output/OutputBoxes.vue'
 
 export default defineComponent({
   name: 'LiveControl',
   components: { 
     OutputBoxes,
-    OutputOsc: defineAsyncComponent(() => import('../output/OutputOsc.vue'))
+    OutputOsc: defineAsyncComponent(() => import('@/components/output/OutputOsc.vue'))
   },
   computed: {
     presentation () {

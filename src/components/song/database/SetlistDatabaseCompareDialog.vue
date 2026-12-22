@@ -192,7 +192,7 @@
 <script>
 import { defineComponent } from 'vue'
 import BaseSongDatabaseCompare from './BaseSongDatabaseCompare.vue'
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep } from 'lodash-es'
 import { GetAlgoliaDatabase } from './algolia.js'
 
 export default defineComponent({

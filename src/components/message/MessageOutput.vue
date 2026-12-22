@@ -14,34 +14,44 @@ export default defineComponent({
   computed: {
     message () {
       return this.$store.message
-    }
-  }
+    },
+    // styles
+    fontFamily () {
+      return this.$appSettings.safeStyles.fontFamily
+    },
+    sStyles () {
+      return this.$appSettings.safeStyles.b.message
+    },
+  },
 })
 </script>
 
 <style scoped lang="scss">
-.message-box, .message-text {
+.message-box {
   position: absolute;
   top: 0px;
   left: 0px;
-  padding: 3vw;
   width: 100%;
-  height: 5vw;
-  background: $primary;
-}
-.message-box {
+  background: v-bind('sStyles.background');
+  padding: 1vw;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;     /* Verticaal in het midden */
+  justify-content: center; /* Horizontaal in het midden */
   overflow: hidden;
 }
 .message-text {
-  margin: auto;
-  padding: 1.5vw;
+  font-family: v-bind(fontFamily);
+  font-style: v-bind('sStyles.fontStyle');
+  font-weight: v-bind('sStyles.fontWeight');
   text-align: center;
-  font-size: 3.4vw;
+  font-size: v-bind('sStyles.fontSize');
   letter-spacing: 0.01vw;
-  color: #fff;
+  color: v-bind('sStyles.fill');
   width: 100%;
   max-width: 100%;
-  line-height: 2.2vw;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 /* https://vuejs.org/guide/built-ins/transition.html#css-based-transitions */

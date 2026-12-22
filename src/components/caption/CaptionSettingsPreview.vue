@@ -7,6 +7,7 @@
           :options="listFormatBeamer"
           fill-input
           class="col q-pb-none"
+          hide-bottom-space
           outlined
           label="Opmaak type"
           @update:model-value="$emit('update:formatBeamer', settingsFormatBeamer)"
@@ -17,6 +18,7 @@
           outlined
           stack-label
           class="col2 q-pl-md q-pb-none"
+          hide-bottom-space
           min="1"
           step="1"
           label="max regels"
@@ -36,6 +38,7 @@
           :options="listFormatLivestream"
           fill-input
           class="col q-pb-none"
+          hide-bottom-space
           outlined
           label="Opmaak type"
           @update:model-value="$emit('update:formatLivestream', settingsFormatLivestream)"
@@ -46,6 +49,7 @@
           outlined
           stack-label
           class="col2 q-pl-md q-pb-none"
+          hide-bottom-space
           min="50"
           step="50"
           label="max tekens"
@@ -67,6 +71,7 @@ import OutputPreview from '../output/OutputPreview.vue'
 import CaptionOutputLivestream from './CaptionOutputLivestream.vue'
 import CaptionOutputBeamer from './CaptionOutputBeamer.vue'
 import { splitTextCaption, titleLines } from '../caption/CaptionSplit.js'
+import { fromHtmlEntity } from '../common/CleanText.js'
 import { debounce } from 'quasar'
 
 export default defineComponent({
@@ -130,8 +135,8 @@ export default defineComponent({
       this.beamerTitleDebounce()
     },
     'settings.formatBeamer' () {
-      this.beamerTitleDebounce()
-      this.splitSlidesDebounce()
+      this.beamerTitle() //Debounce() ivm preview direct uitrekenen bij wijzigen opmaak.
+      this.splitSlides() //Debounce()
     },
     'settings.maxBeamerLine' () {
       this.updated = false
@@ -151,6 +156,26 @@ export default defineComponent({
     this.beamerTitleDebounce = debounce(this.beamerTitleDebounce, 500)
     this.splitSlidesDebounce = debounce(this.splitSlidesDebounce, 500)
   },
+  computed: {
+    // style
+    fontFamily () {
+      return this.$appSettings.safeStyles.fontFamily
+    },
+    sStyles () {
+      return this.$appSettings.safeStyles.b.caption
+    },
+    stylesFontWeight () {
+      return {
+        text: this.sStyles.text.fontWeight,
+        title: this.settingsFormatBeamer === 'Bijbeltekst'
+          ? this.sStyles.title.scripture.fontWeight
+          : this.sStyles.title.fontWeight
+      }
+    },
+    fontSize () {
+      return this.$appSettings.captionFontSizeVw(this.settingsFormatBeamer)
+    }
+  },
   methods: {
     min1 (val) {
       if (typeof val !== 'number') {
@@ -166,14 +191,14 @@ export default defineComponent({
     },
     beamerTitle () {
       // title beamer
-      this.control.beamerTitleLines = titleLines(this.settings.title, this.settings.formatBeamer)
+      this.control.beamerTitleLines = titleLines(this.settings.title, this.settings.formatBeamer, this.fontSize.title, this.fontFamily, this.stylesFontWeight.title)
     },
     beamerTitleDebounce () {
       this.beamerTitle()
     },
     splitSlides () {
       // slides livestream & beamer
-      this.control.sections = splitTextCaption(this.settings.text, this.settings.formatBeamer,  this.settings.maxBeamerLine || 7, this.settings.maxLivestreamChar || 500)
+      this.control.sections = splitTextCaption(this.settings.text, this.settings.formatBeamer, this.fontSize.text, this.fontFamily, this.stylesFontWeight.text,  this.settings.maxBeamerLine || 7, this.settings.maxLivestreamChar || 500)
       this.countCharSections()
     },
     splitSlidesDebounce () {
@@ -185,11 +210,7 @@ export default defineComponent({
       for (let i = 0; i < this.control.sections.length; i++) {
         for (let j = 0; j < this.control.sections[i].slides.length; j++) {
           if (this.control.sections[i].slides[j][0]) {
-            const charLength = this.control.sections[i].slides[j][0]
-              .replace(/<.+?>/g, '')
-              .replace(/&nbsp;/g, ' ')
-              .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') // html-entities
-              .length
+            const charLength = fromHtmlEntity(this.control.sections[i].slides[j][0].replace(/<.+?>/g, '')).length
             sumLength += charLength
           }
           sumCharLength.push({ count: sumLength, section: i, slide: j })

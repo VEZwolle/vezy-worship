@@ -1,13 +1,17 @@
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep } from 'lodash-es'
 import { splitSong } from './song/SongSplit.js'
 import { splitTextCaption, titleLines } from './caption/CaptionSplit.js'
+import { useSettingsStore } from '@/stores/settings.js'
 
 export function addControlCloneDeep (presentation, noLivestream, splitSongLines, preview, startEnd) {
   if (!presentation) return cloneDeep(presentation)
   const resultPresentation = cloneDeep(presentation)
   const split = noLivestream ? 100 : 1
   const splitLines = resultPresentation.settings.noSplitLines ? 0 : splitSongLines
-  
+  const appSettingsStyles = useSettingsStore().safeStyles
+  const fontFamily = appSettingsStyles.fontFamily
+  let fontWeight, fontSize
+
   switch (resultPresentation.type) {
     case 'song':
       if (!resultPresentation.control) resultPresentation.control = {}
@@ -42,11 +46,18 @@ export function addControlCloneDeep (presentation, noLivestream, splitSongLines,
         if (!resultPresentation.control.selectedSlideIndex) {
           resultPresentation.control.selectedSlideIndex = 0
         }
-        resultPresentation.control.beamerTitleLines = resultPresentation.settings.formatBeamer === 'Geen' ? [] : titleLines(resultPresentation.settings.title, resultPresentation.settings.formatBeamer)
+        fontWeight = {
+          text: appSettingsStyles.b.caption.text.fontWeight,
+          title: resultPresentation.settings.formatBeamer === 'Bijbeltekst'
+            ? appSettingsStyles.b.caption.title.scripture.fontWeight
+            : appSettingsStyles.b.caption.title.fontWeight
+          }
+        fontSize = useSettingsStore().captionFontSizeVw(resultPresentation.settings.formatBeamer)
+        resultPresentation.control.beamerTitleLines = resultPresentation.settings.formatBeamer === 'Geen' ? [] : titleLines(resultPresentation.settings.title, resultPresentation.settings.formatBeamer, fontSize.title, fontFamily, fontWeight.title)
         if (noLivestream || resultPresentation.settings.formatLivestream === 'Geen') {
-          resultPresentation.control.sections = splitTextCaption(resultPresentation.settings.text, resultPresentation.settings.formatBeamer, resultPresentation.settings.maxBeamerLine || 7, 10000)
+          resultPresentation.control.sections = splitTextCaption(resultPresentation.settings.text, resultPresentation.settings.formatBeamer, fontSize.text, fontFamily, fontWeight.text, resultPresentation.settings.maxBeamerLine || 7, 10000)
         } else {
-          resultPresentation.control.sections = splitTextCaption(resultPresentation.settings.text, resultPresentation.settings.formatBeamer, resultPresentation.settings.maxBeamerLine || 7, resultPresentation.settings.maxLivestreamChar || 500)
+          resultPresentation.control.sections = splitTextCaption(resultPresentation.settings.text, resultPresentation.settings.formatBeamer, fontSize.text, fontFamily, fontWeight.text, resultPresentation.settings.maxBeamerLine || 7, resultPresentation.settings.maxLivestreamChar || 500)
         }
         if (!preview && startEnd) {
           // this.$store.startEnd = false // reset --> bijgolive
