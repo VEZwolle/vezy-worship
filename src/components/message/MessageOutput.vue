@@ -45,12 +45,13 @@ export default defineComponent({
   font-style: v-bind('sStyles.fontStyle');
   font-weight: v-bind('sStyles.fontWeight');
   text-align: center;
-  font-size: 3.4vw;
+  font-size: v-bind('sStyles.fontSize');
   letter-spacing: 0.01vw;
   color: v-bind('sStyles.fill');
   width: 100%;
   max-width: 100%;
   line-height: 1;
+  white-space: nowrap;
 }
 
 /* https://vuejs.org/guide/built-ins/transition.html#css-based-transitions */

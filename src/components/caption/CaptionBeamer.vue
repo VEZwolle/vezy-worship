@@ -3,7 +3,7 @@
     <div v-if="format === 'Thema'" class="theme">
       <svg :class="{ stroke : classStroke.label, shadow : classShadow.label, alpha }">
         <text x="0" y="0">
-          <tspan x="4vw" dy="2.6vw">Thema:</tspan>
+          <tspan x="4vw" :dy="sStyles.label.lineHeight">Thema:</tspan>
         </text>
       </svg>
     </div>
@@ -70,6 +70,21 @@ export default defineComponent({
     alpha: Boolean
   },
   computed: {
+    textTspanX () {
+      switch (this.format) {
+        case 'Titel':
+          return '50%'
+        default:
+          return '4vw'
+      }
+    },
+    textTspanDy () {
+      switch (this.format) {
+        case 'Titel': return this.sStyles.text.title.lineHeight
+        case 'Thema': return this.sStyles.text.thema.lineHeight
+        default: return this.sStyles.text.lineHeight
+      }
+    },
     textStyle () {
       const style = {}
       style.position = 'relative'
@@ -101,12 +116,29 @@ export default defineComponent({
       }
       return i
     },
+    titleTspanX () {
+      switch (this.format) {
+        case 'Titel': return '50%'
+        case 'Bijbeltekst': return '96vw'
+        default: return '4vw'
+      }
+    },
+    titleTspanDy () {
+      switch (this.format) {
+        case 'Titel': return this.sStyles.title.title.lineHeight
+        case 'Thema': return this.sStyles.title.thema.lineHeight
+        default: return this.sStyles.title.lineHeight
+      }
+    },
+    titleLineHeight () {
+      return this.$appSettings.removeVw(this.titleTspanDy)
+    },
     titleStyle () {
       const style = {}
       style.padding = '0'
       style.top = '0'
       style.width = '100vw'
-      style.height = `${(this.titleNewLines || 0) * 5 + 2}vw`
+      style.height = `${(this.titleNewLines || 0) * this.titleLineHeight + 2}vw`
       switch (this.format) {
         case 'Thema':
           style.position = 'fixed'
@@ -116,7 +148,7 @@ export default defineComponent({
           break
         case 'Titel':
           style.marginTop = this.titleNewLines !== 1 ? '2.1vw' : '6vw'
-          style.height = `${(this.titleNewLines || 0) * 6.6 + 3}vw`
+          style.height = `${(this.titleNewLines || 0) * this.titleLineHeight + 3}vw`
           style.textAnchor = 'middle'
           style.dominantBaseline = 'middle'
           break
@@ -131,35 +163,6 @@ export default defineComponent({
         default:
       }
       return style
-    },
-    titleTspanX () {
-      switch (this.format) {
-        case 'Titel': return '50%'
-        case 'Bijbeltekst': return '96vw'
-        default: return '4vw'
-      }
-    },
-    titleTspanDy () {
-      switch (this.format) {
-        case 'Titel': return '6.6vw'
-        case 'Thema': return '6.6vw'
-        default: return '5vw'
-      }
-    },
-    textTspanX () {
-      switch (this.format) {
-        case 'Titel': 
-          return '50%'
-        default: 
-          return '4vw'
-      }
-    },
-    textTspanDy () {
-      switch (this.format) {
-        case 'Titel': return '6vw'
-        case 'Thema': return '3.1vw'
-        default: return '4.4vw'
-      }
     },
     formatTextClass () {
       switch (this.format) {
@@ -179,29 +182,29 @@ export default defineComponent({
     },
     classStroke () {
       return {
-        text: this.sStyles?.text?.strokeWidth !== '0vw' ? true : false,
+        text: this.sStyles.text.strokeWidth !== '0vw' ? true : false,
         title: this.format === 'Bijbeltekst'
-          ? this.sStyles?.scriptureTitle?.strokeWidth !== '0vw' ? true : false
-          : this.sStyles?.title?.strokeWidth !== '0vw' ? true : false,
-        label: this.sStyles?.themeLabel?.strokeWidth !== '0vw' ? true : false,
+          ? this.sStyles.title.scripture.strokeWidth !== '0vw' ? true : false
+          : this.sStyles.title.strokeWidth !== '0vw' ? true : false,
+        label: this.sStyles.label.strokeWidth !== '0vw' ? true : false,
       }
     },
     classShadow () {
       return {
-        text: this.sStyles?.text?.shadow ? true : false,
+        text: this.sStyles.text.shadow ? true : false,
         title: this.format === 'Bijbeltekst'
-          ? this.sStyles?.scriptureTitle?.shadow ? true : false
-          : this.sStyles?.title.shadow ? true : false,
-        label: this.sStyles?.themeLabel?.shadow ? true : false,
+          ? this.sStyles.title.scripture.shadow ? true : false
+          : this.sStyles.title.shadow ? true : false,
+        label: this.sStyles.label.shadow ? true : false,
       }
     },
     stylesBoldFontWeight () {
       return {
-        text: boldFontWeight(this.sStyles?.text?.fontWeight),
+        text: boldFontWeight(this.sStyles.text.fontWeight),
         title: this.format === 'Bijbeltekst'
-          ? boldFontWeight(this.sStyles?.scriptureTitle?.fontWeight)
-          : boldFontWeight(this.sStyles?.title?.fontWeight),
-        label: boldFontWeight(this.sStyles?.themeLabel?.fontWeight)
+          ? boldFontWeight(this.sStyles.title.scripture.fontWeight)
+          : boldFontWeight(this.sStyles.title.fontWeight),
+        label: boldFontWeight(this.sStyles.label.fontWeight)
       }
     }
   }
@@ -229,17 +232,17 @@ export default defineComponent({
       height: 3.5vw;
 
       text {
-        font-size: 2.6vw;
+        font-size: v-bind('sStyles.label.fontSize');
         letter-spacing: 0.01vw;
-        font-style: v-bind('sStyles.themeLabel.fontStyle');
-        font-weight: v-bind('sStyles.themeLabel.fontWeight');
-        fill: v-bind('sStyles.themeLabel.fill');
+        font-style: v-bind('sStyles.label.fontStyle');
+        font-weight: v-bind('sStyles.label.fontWeight');
+        fill: v-bind('sStyles.label.fill');
         text-anchor: left;
         dominant-baseline: Auto;
       }
       &.stroke text {
-        stroke: v-bind('sStyles.themeLabel.stroke');
-        stroke-width: v-bind('sStyles.themeLabel.strokeWidth');
+        stroke: v-bind('sStyles.label.stroke');
+        stroke-width: v-bind('sStyles.label.strokeWidth');
         stroke-linejoin: round;
         paint-order: stroke;
       }
@@ -267,7 +270,7 @@ export default defineComponent({
       height: 100%;
 
       text {
-        font-size: 4.6vw;
+        font-size: v-bind('sStyles.title.fontSize');
         letter-spacing: 0.01vw;
         font-style: v-bind('sStyles.title.fontStyle');
         font-weight: v-bind('sStyles.title.fontWeight');
@@ -297,22 +300,22 @@ export default defineComponent({
       }
     }
     .textTheme {
-      font-size: 5.8vw;
+      font-size: v-bind('sStyles.title.thema.fontSize');
     }
     .textTitle {
-      font-size: 6vw;
+      font-size: v-bind('sStyles.title.title.fontSize');
     }
     .textScripture{
       text-anchor: end;
-      font-style: v-bind('sStyles.scriptureTitle.fontStyle');
-      font-weight: v-bind('sStyles.scriptureTitle.fontWeight');
-      fill: v-bind('sStyles.scriptureTitle.fill'); //rgba(255, 255, 255, 0.6);
+      font-style: v-bind('sStyles.title.scripture.fontStyle');
+      font-weight: v-bind('sStyles.title.scripture.fontWeight');
+      fill: v-bind('sStyles.title.scripture.fill'); //rgba(255, 255, 255, 0.6);
 
       .stroke & {
-        stroke: v-bind('sStyles.scriptureTitle.stroke'); // rgba(0, 0, 0, 0.6);
-        stroke-width: v-bind('sStyles.scriptureTitle.strokeWidth');
+        stroke: v-bind('sStyles.title.scripture.stroke'); // rgba(0, 0, 0, 0.6);
+        stroke-width: v-bind('sStyles.title.scripture.strokeWidth');
       }
-      
+
     }
     .bold {
       font-weight: v-bind('stylesBoldFontWeight.title');
@@ -331,7 +334,7 @@ export default defineComponent({
         stroke-width: calc(#{v-bind('sStyles.title.strokeWidth')} * 0.7);
       }
       .stroke .textScripture & {
-        stroke-width: calc(#{v-bind('sStyles.scriptureTitle.strokeWidth')} * 0.7);
+        stroke-width: calc(#{v-bind('sStyles.title.scripture.strokeWidth')} * 0.7);
       }
     }
     .small {
@@ -341,7 +344,7 @@ export default defineComponent({
         stroke-width: calc(#{v-bind('sStyles.title.strokeWidth')} * 0.7);
       }
       .stroke .textScripture & {
-        stroke-width: calc(#{v-bind('sStyles.scriptureTitle.strokeWidth')} * 0.7);
+        stroke-width: calc(#{v-bind('sStyles.title.scripture.strokeWidth')} * 0.7);
       }
     }
     .alpha {
@@ -364,7 +367,7 @@ export default defineComponent({
       height: 100%;
 
       text {
-        font-size: 3.4vw;
+        font-size: v-bind('sStyles.text.fontSize');
         letter-spacing: 0.00vw;
         fill: v-bind('sStyles.text.fill');
         font-weight: v-bind('sStyles.text.fontWeight');
@@ -393,10 +396,10 @@ export default defineComponent({
       }
     }
     .textTheme {
-      font-size: 2.5vw;
+      font-size: v-bind('sStyles.text.thema.fontSize');
     }
     .textTitle {
-      font-size: 5vw;
+      font-size: v-bind('sStyles.text.title.fontSize');
     }
     .bold {
       font-weight: v-bind('stylesBoldFontWeight.text');

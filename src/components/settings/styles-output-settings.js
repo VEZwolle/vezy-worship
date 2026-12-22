@@ -24,6 +24,8 @@ const vezyFullDefault = {
       stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 500,
+      fontSize: '3.8vw',
+      lineHeight: '4.4vw',
       strokeWidth: '0vw',
       shadow: false,
       position: 'top',
@@ -32,6 +34,8 @@ const vezyFullDefault = {
         stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 400,
+        fontSize: '3.4vw',
+        lineHeight: '4.4vw',
         strokeWidth: '0vw',
         shadow: false
       }
@@ -42,10 +46,20 @@ const vezyFullDefault = {
         stroke: '#000',
         // fontStyle: 'normal', // wordt in textvak zelf aangepast
         fontWeight: 500,
+        fontSize: '3.4vw',
+        lineHeight: '4.4vw',
         strokeWidth: '0vw',
         shadow: false,
         sup: {
           fill: '#ACA896'
+        },
+        title: {
+          fontSize: '5vw',
+          lineHeight: '6vw',
+        },
+        thema: {
+          fontSize: '2.5vw',
+          lineHeight: '3.1vw',
         }
       },
       title: {
@@ -53,22 +67,34 @@ const vezyFullDefault = {
         stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 700,
+        fontSize: '4.6vw',
+        lineHeight: '5vw',
         strokeWidth: '0vw',
-        shadow: false
+        shadow: false,
+        scripture: {
+          fill: '#C7C9C1', //rgba(255, 255, 255, 0.6)',
+          stroke: '#00000099', // rgba(0, 0, 0, 0.6)'
+          fontStyle: 'normal',
+          fontWeight: 400,
+          strokeWidth: '0vw',
+          shadow: false
+        },
+        title: {
+          fontSize: '6vw',
+          lineHeight: '6.6vw',
+        },
+        thema: {
+          fontSize: '5.8vw',
+          lineHeight: '6.6vw',
+        }
       },
-      scriptureTitle: {
-        fill: '#65644699', //rgba(255, 255, 255, 0.6)',
-        stroke: '#00000099', // rgba(0, 0, 0, 0.6)'
-        fontStyle: 'normal',
-        fontWeight: 400,
-        strokeWidth: '0vw',
-        shadow: false
-      },
-      themeLabel: {
+      label:{ // theme
         fill: '#fff',
         stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 300,
+        fontSize: '2.6vw',
+        lineHeight: '2.6vw',
         strokeWidth: '0vw',
         shadow: false
       }
@@ -77,7 +103,8 @@ const vezyFullDefault = {
       background: '#1a361d',
       fill: '#fff',
       fontStyle: 'normal',
-      fontWeight: 400
+      fontWeight: 400,
+      fontSize: '3.4vw',
     }
   },
   l: { // livestream
@@ -86,6 +113,8 @@ const vezyFullDefault = {
       stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 500,
+      fontSize: '3.8vw',
+      lineHeight: '4.4vw',
       strokeWidth: '0.3vw',
       shadow: true,
       translation: {
@@ -93,6 +122,8 @@ const vezyFullDefault = {
         stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 400,
+        fontSize: '3vw',
+        lineHeight: '4.2vw',
         strokeWidth: '0.25vw',
         shadow: true
       }
@@ -107,7 +138,7 @@ const vezyFullDefault = {
         background: '#d7ae00',
         fill: '#1a361d',
         fontStyle: 'normal',
-        fontWeight: 400
+        fontWeight: 600
       }
     },
     countdown: {
@@ -115,6 +146,7 @@ const vezyFullDefault = {
       stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 500,
+      fontSize: '3.4vw',
       strokeWidth: '0.4vw',
       shadow: true
     }
@@ -130,6 +162,8 @@ const vezy2default = {
       stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 400,
+      fontSize: '3.8vw',
+      lineHeight: '4.4vw',
       strokeWidth: '0.5vw',
       shadow: true,
       translation: {
@@ -137,6 +171,8 @@ const vezy2default = {
         stroke: '#000',
         fontStyle: 'italic',
         fontWeight: 400,
+        fontSize: '3.4vw',
+        lineHeight: '4.4vw',
         strokeWidth: '0.4vw',
         shadow: true
       }
@@ -147,10 +183,20 @@ const vezy2default = {
         stroke: '#000',
         // fontStyle: 'normal', // wordt in textvak zelf gewijzigd
         fontWeight: 400,
+        fontSize: '3.4vw',
+        lineHeight: '4.4vw',
         strokeWidth: '0.5vw',
         shadow: true,
         sup: {
           fill: '#808080'
+        },
+        title: {
+          fontSize: '5vw',
+          lineHeight: '6vw',
+        },
+        thema: {
+          fontSize: '2.5vw',
+          lineHeight: '3.1vw',
         }
       },
       title: {
@@ -158,22 +204,34 @@ const vezy2default = {
         stroke: '#000',
         fontStyle: 'normal',
         fontWeight: 700,
+        fontSize: '4.6vw',
+        lineHeight: '5vw',
         strokeWidth: '0.5vw',
-        shadow: true
+        shadow: true,
+        scripture: {
+          fill: '#ffffff99', //rgba(255, 255, 255, 0.6)',
+          stroke: '#00000099', // rgba(0, 0, 0, 0.6)'
+          fontStyle: 'normal',
+          fontWeight: 300,
+          strokeWidth: '0.5vw',
+          shadow: true
+        },
+        title: {
+          fontSize: '6vw',
+          lineHeight: '6.6vw',
+        },
+        thema: {
+          fontSize: '5.8vw',
+          lineHeight: '6.6vw',
+        }
       },
-      scriptureTitle: {
-        fill: '#ffffff99', //rgba(255, 255, 255, 0.6)',
-        stroke: '#00000099', // rgba(0, 0, 0, 0.6)'
-        fontStyle: 'normal',
-        fontWeight: 300,
-        strokeWidth: '0.5vw',
-        shadow: true
-      },
-      themeLabel: {
+      label: {
         fill: '#fff',
         stroke: '#000',
         fontStyle: 'italic',
         fontWeight: 400,
+        fontSize: '2.6vw',
+        lineHeight: '2.6vw',
         strokeWidth: '0.3vw',
         shadow: true
       }
@@ -182,7 +240,8 @@ const vezy2default = {
       background: '#a64d8a',
       fill: '#fff',
       fontStyle: 'normal',
-      fontWeight: 400
+      fontWeight: 400,
+      fontSize: '3.4vw',
     }
   },
   l: { // livestream
@@ -191,6 +250,8 @@ const vezy2default = {
       stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 400,
+      fontSize: '3.8vw',
+      lineHeight: '4.4vw',
       strokeWidth: '0.5vw',
       shadow: true,
       translation: {
@@ -198,6 +259,8 @@ const vezy2default = {
         stroke: '#000',
         fontStyle: 'italic',
         fontWeight: 400,
+        fontSize: '3vw',
+        lineHeight: '4.2vw',
         strokeWidth: '0.4vw',
         shadow: true
       }
@@ -220,6 +283,7 @@ const vezy2default = {
       stroke: '#000',
       fontStyle: 'normal',
       fontWeight: 400,
+      fontSize: '3.4vw',
       strokeWidth: '0.5vw',
       shadow: true
     }

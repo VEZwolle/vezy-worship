@@ -1,6 +1,32 @@
 <template>
   <div class="column q-gutter-x-sm">
     <div class="text-h6" v-text="label" />
+    <q-item v-if="existFontSize">
+      <q-item-section>
+        {{`Letterhoogte: ${fontSize.toFixed(1)}vw`}}
+        <q-slider
+          v-model="fontSize"
+          :min="0.1"
+          :max="20"
+          :step="0.1"
+          dense
+          @update:model-value="fontSizeVw()"
+        />
+      </q-item-section>
+    </q-item>
+    <q-item v-if="existLineHeight">
+      <q-item-section>
+        {{`Regelhoogte: ${lineHeight.toFixed(1)}vw`}}
+        <q-slider
+          v-model="lineHeight"
+          :min="0.1"
+          :max="20"
+          :step="0.1"
+          dense
+          @update:model-value="lineHeightVw()"
+        />
+      </q-item-section>
+    </q-item>
     <q-item v-if="existFontWeight">
       <q-item-section>
         {{`font dikte: ${settings.fontWeight}`}}
@@ -50,7 +76,9 @@ export default defineComponent({
   data () {
     return {
       settings: this.fontSettings,
-      strokeWidth: this.removeVw(this.fontSettings.strokeWidth),
+      strokeWidth: this.$appSettings.removeVw(this.fontSettings.strokeWidth),
+      fontSize: this.$appSettings.removeVw(this.fontSettings.fontSize),
+      lineHeight: this.$appSettings.removeVw(this.fontSettings.lineHeight),
       serviceTypesFontStyle: [
         {label: 'normal', value: 'normal' },
         {label: 'cursief', value: 'italic' },
@@ -80,6 +108,12 @@ export default defineComponent({
     existFontWeight () {
       return Object.hasOwn(this.settings, 'fontWeight')
     },
+    existFontSize () {
+      return Object.hasOwn(this.settings, 'fontSize')
+    },
+    existLineHeight () {
+      return Object.hasOwn(this.settings, 'lineHeight')
+    },
     existStrokeWidth () {
       return Object.hasOwn(this.settings, 'strokeWidth')
     },
@@ -94,9 +128,11 @@ export default defineComponent({
     strokeWidthVw() {
       this.settings.strokeWidth = `${this.strokeWidth ? this.strokeWidth : 0}vw`
     },
-    removeVw(numberVw) {
-      const getal = parseFloat(numberVw)
-      return getal || 0
+    fontSizeVw() {
+      this.settings.fontSize = `${this.fontSize ? this.fontSize : 0}vw`
+    },
+    lineHeightVw() {
+      this.settings.lineHeight = `${this.lineHeight ? this.lineHeight : 0}vw`
     },
     isDarkColor(hex) {
       if (!hex || !hex.startsWith('#') || hex.length < 4) return false
