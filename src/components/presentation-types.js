@@ -14,6 +14,12 @@ import ImageControl from './image/ImageControl.vue'
 import ImageOutputStage from './image/ImageOutputStage.vue'
 import ImageOutputBeamer from './image/ImageOutputBeamer.vue'
 import ImageOutputLivestream from './image/ImageOutputLivestream.vue'
+import TestSettings from './test/TestSettings.vue'
+import TestControl from './test/TestControl.vue'
+import TestOutputStage from './test/TestOutputStage.vue'
+import TestOutputBeamer from './test/TestOutputBeamer.vue'
+import TestOutputLivestream from './test/TestOutputLivestream.vue'
+import curvePath from './test/CurvePath.js'
 import VideoSettings from './video/VideoSettings.vue'
 import VideoControl from './video/VideoControl.vue'
 import VideoOutputStage from './video/VideoOutputStage.vue'
@@ -24,6 +30,17 @@ import CountdownControl from './countdown/CountdownControl.vue'
 import CountdownOutputStage from './countdown/CountdownOutputStage.vue'
 import CountdownOutputBeamer from './countdown/CountdownOutputBeamer.vue'
 import CountdownOutputLivestream from './countdown/CountdownOutputLivestream.vue'
+
+const bgStyleDefaults = {
+  color: null,
+  fileId: null,
+  ratio: null,
+  advanced: false,
+  zoom: 100,
+  x: 0,
+  y: 0,
+  rotate: 0
+}
 
 export default [
   {
@@ -69,7 +86,7 @@ export default [
     id: 'caption',
     name: 'Ondertitel & tekst',
     icon: 'short_text',
-    color: 'primary',
+    color: 'tertiair-b',
     settings: {
       title: 'Titel',
       text: 'Lorem ipsum...', // html
@@ -140,6 +157,89 @@ export default [
     }
   },
   {
+    id: 'test',
+    name: 'TestAfbeelding',
+    icon: 'image',
+    color: 'primary',
+    settings: {
+      title: '',
+      bgOpacity: 0,
+      bgFileId: null,
+      bgStyle: {
+        right: {
+          ...bgStyleDefaults
+        },
+        mid: {
+          ...bgStyleDefaults
+        },
+        left: {
+          ...bgStyleDefaults
+        },
+        pathPointsArray: [
+          {
+            randRB:  { x: 0.7983, y: 0 },
+            randLO: { x: 0, y: 0.8897 },
+            vectorRB:   { x: 0.7566, y: 0.695 },
+            vectorLO:  { x: 0.1916, y: 0.8553 }
+          },
+          {
+            randRB:  { x: 0.7842, y: 0 },
+            randLO: { x: 0, y: 0.3283 },
+            vectorRB:   { x: 0.5467, y: 0.4295 },
+            vectorLO:  { x: 0.1526, y: 0.3708 }
+          }
+        ],
+        path (pathPoints) {
+          return curvePath(pathPoints)
+        }
+      },
+      qrCode: {
+        pos: {x: 0.4, y: 0.1, size: 0.2},
+        url: '',
+        level: 'L' //Error correction level: 'L', 'M', 'Q', 'H'
+      },
+      textBoxs: [
+        {
+          lb: {x: 0, y: 0},
+          ro: {x: 0.7, y: 0.7},
+          text: '',
+          textClass: 'text',
+          bgColor: ''
+        }
+      ],
+      beamer: {
+        fileId: null,
+        ratio: null,
+        advanced: false,
+        zoom: 100,
+        x: 0,
+        y: 0,
+        rotate: 0
+      },
+      livestream: {
+        fileId: null,
+        ratio: null,
+        advanced: false,
+        zoom: 100,
+        x: 0,
+        y: 0,
+        rotate: 0
+      },
+      osc: {
+        clip: null
+      }
+    },
+    components: {
+      settings: TestSettings,
+      control: TestControl
+    },
+    outputs: {
+      stage: TestOutputStage,
+      beamer: TestOutputBeamer,
+      livestream: TestOutputLivestream
+    }
+  },
+  {
     id: 'video',
     name: 'Video',
     icon: 'smart_display',
@@ -173,7 +273,7 @@ export default [
     id: 'countdown',
     name: 'Countdown',
     icon: 'alarm',
-    color: 'orange',
+    color: 'tertiair',
     settings: {
       time: null,
       type: 0,
