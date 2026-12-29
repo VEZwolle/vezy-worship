@@ -37,13 +37,13 @@ export default defineComponent({
   components: { TextSlidesControl },
   extends: BaseControl,
 
-  created () {
-    // create .control via store: preview/golive
-  },
   computed: {
     noOutput () {
       return (this.settings?.formatBeamer === 'Geen' || this.settings?.formatBeamer === undefined ) && (this.settings?.formatLivestream === 'Geen' || this.settings?.formatLivestream === undefined)
     }
+  },
+  created () {
+    // create .control via store: preview/golive
   }
 })
 </script>

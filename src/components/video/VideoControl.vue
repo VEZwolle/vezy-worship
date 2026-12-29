@@ -162,7 +162,7 @@ export default defineComponent({
     this.readyStateFirst = -1
     if (this.preview) this.settings.time = this.settings.startTime
   },
-  unmouted () {
+  unmounted () {
     if (this.setTimeoutIdPlay) clearTimeout(this.setTimeoutIdPlay)
     if (this.setTimeoutIdPauze) clearTimeout(this.setTimeoutIdPauze)
     if (this.setTimeoutReadyStateAll) clearTimeout(this.setTimeoutReadyStateAll)
@@ -209,7 +209,7 @@ export default defineComponent({
     },
     play () {
       if (this.duration > 0) this.presentation.control.oscTimeFactor = this.settings.time / this.duration
-      if (!this.player || this.player.readyState < 4 || !this.presentation.control || !this.presentation.control.readyStateAll || !this.presentation.control.readyStateFirst) {
+      if (!this.player || this.player.readyState < 3 || !this.presentation.control || !this.presentation.control.readyStateAll || !this.presentation.control.readyStateFirst) {
         if (this.setTimeoutIdPlay) clearTimeout(this.setTimeoutIdPlay) // no dubble
         this.setTimeoutIdPlay = setTimeout(() => this.play(), 50)
         return

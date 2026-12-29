@@ -64,9 +64,10 @@ export const useServiceStore = defineStore('service', {
         state.previewPresentation = null
         state.livePresentation = null
       })
-      this.setServiceSaved
+      this.setServiceSaved()
     },
     addService (data) {
+      if (!this.service) return this.loadService(data)
       // first update en check
       let serviceAdd = cloneDeep(data)
       if (serviceAdd.version !== PACKAGE.version) {
@@ -99,6 +100,8 @@ export const useServiceStore = defineStore('service', {
         })
         this.serviceSaved = null
       }
+      // check of load gelukt is, anders vervolg afbreken
+      if (!this.service) return
 
       // Default countdown
       this.addOrUpdatePresentation({
@@ -263,7 +266,7 @@ export const useServiceStore = defineStore('service', {
       if (!this.livePresentationId) return
       const i = this.service.presentations.findIndex(s => s.id === this.livePresentationId)
       if (i === 0) return
-      const backPresentation = this.service.presentations[i + -1]
+      const backPresentation = this.service.presentations[i - 1]
       if (backPresentation) {
         switch (backPresentation.type) {
           case 'song':

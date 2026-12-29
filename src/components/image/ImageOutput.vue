@@ -15,10 +15,11 @@ import { defineComponent } from 'vue'
 import BaseOutput from '../output/BaseOutput.vue'
 
 export default defineComponent({
-  name: 'ImageOutput',
+  name: 'ImageOutput', // = base voor ..Beamer en ..Livestream
   extends: BaseOutput,
   data () {
     return {
+      // beamer: true/false, // in extend gedefineerd
       imgLoaded: false
     }
   },

@@ -42,6 +42,7 @@ export default defineComponent({
       messageText: '',
       time: 0,
       timeDefault: 15,
+      ticker: null,
       messageList: [
         '... (baby\'s)',
         'Gevraagd: extra BHV (melden bij kosters)',
@@ -66,6 +67,9 @@ export default defineComponent({
   },
   created () {
     this.time = this.timeDefault
+  },
+  beforeUnmount () {
+    clearInterval(this.ticker)
   },
   methods: {
     updateMessage (text, update) {

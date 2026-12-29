@@ -348,6 +348,9 @@ export function HtmlDiff (first, changed) {
   if (!first) { return `<ins>${changed || ''}</ins>` }
   if (!changed) { return `<del>${first}</del>` }
 
+  // reset mark
+  mark = []
+
   // text to array of <tag> | word | space(s)
   first = htmlToTokens(first)
   changed = htmlToTokens(changed)

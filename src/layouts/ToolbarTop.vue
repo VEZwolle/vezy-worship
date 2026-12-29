@@ -253,7 +253,7 @@ export default defineComponent({
       })
       const autoupdateCheck = this.$electron.getConfig('autoupdate')
       if (autoupdateCheck === undefined || autoupdateCheck) {
-        window.electron.onAutoUpdate((event, status, percent, message) => {
+        window.electron.onAutoUpdate((status, percent, message) => {
           switch (status) {
             case -1:
               this.autoupdate.percent = percent

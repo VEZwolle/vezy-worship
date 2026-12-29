@@ -316,7 +316,7 @@ app.post('/api/pco', async (req, res) => {
     res.json({ data, pcoTokens: { refreshToken: pcoTokens.refreshToken, tokenExpiry: pcoTokens.tokenExpiry, token: pcoTokens.token } })
   } catch (error) {
     if (error.response) { //       The request was made and the server responded with a status code that falls out of the range of 2xx
-      const status = error.response.data.errors[0].status
+      const status = error.response?.data?.errors?.[0]?.status ?? 500
       res.json({ errorStatus: `${status}`, pcoTokens: { refreshToken: pcoTokens.refreshToken, tokenExpiry: pcoTokens.tokenExpiry, token: pcoTokens.token } })
     } else if (error.request) { // The request was made but no response was received
       res.status(500).json({ error: 'pco_error geen response .../api/pco' })

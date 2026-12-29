@@ -33,7 +33,7 @@ export function addControlCloneDeep (presentation, noLivestream, splitSongLines,
           // this.$store.startEnd = false // reset --> bijgolive
           if (resultPresentation.control.sections) {
             resultPresentation.control.selectedSectionIndex = resultPresentation.control.sections.length - 1
-            resultPresentation.control.selectedSlideIndex = resultPresentation.control.sections[resultPresentation.control.selectedSectionIndex].slides?.length - 1 || 0
+            resultPresentation.control.selectedSlideIndex = Math.max(resultPresentation.control.sections[resultPresentation.control.selectedSectionIndex].slides?.length - 1 || 0, 0)
           }
         }
       break

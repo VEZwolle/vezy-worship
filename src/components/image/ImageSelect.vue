@@ -215,7 +215,7 @@ export default defineComponent({
       }
     },
     align (y, x) {
-      const { zoom } = this.settings
+      const { zoom } = this.imageSettings
 
       const top = ((this.factor * zoom) - 100) / (this.factor + 1)
       const bottom = -1 * top

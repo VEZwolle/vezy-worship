@@ -237,10 +237,10 @@ export default defineComponent({
   },
   computed: {
     selectedLyrics () {
-      return sanitizerHtml(this.selected[0]?.lyrics.replaceAll('\n', '<br>'))
+      return sanitizerHtml((this.selected[0]?.lyrics || '').replaceAll('\n', '<br>'))
     },
     selectedLyricsTranslation () {
-      return sanitizerHtml(this.selected[0]?.lyricstranslate.replaceAll('\n', '<br>'))
+      return sanitizerHtml((this.selected[0]?.lyricstranslate || '').replaceAll('\n', '<br>'))
     },
     selectedTitle () {
       return this.selected[0]?.title || ''

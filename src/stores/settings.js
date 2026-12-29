@@ -7,20 +7,24 @@ export const useSettingsStore = defineStore('settings', {
   state: () => ({
     outputRatio: 16 / 9,
     serviceType: localStorage.getItem('serviceType') || 'standaard',
-    styles: extend(true, {}, stylesDefault, parseJson(localStorage.getItem('stylesCustom'), {})),
+    styles: extend(true, {}, stylesDefault, parseJson(localStorage.getItem('stylesCustom') || {})),
+    backgroundColor: {
+        beamer: localStorage.getItem('backgroundColor.beamer') || '',
+        livestream: localStorage.getItem('backgroundColor.livestream') || ''
+      },
     // onder geen sync (zie share onderin dit bestand)
     osc: {
       enabled: localStorage.getItem('oscEnabled') === 'true' || false,
       outAddress: localStorage.getItem('oscOutAddress') || 'localhost',
       outPort: localStorage.getItem('oscOutPort') || 7000,
-      output: extend(true, {}, oscOutput, parseJson(localStorage.getItem('oscOutput'), {}))
+      output: extend(true, {}, oscOutput, parseJson(localStorage.getItem('oscOutput') || {}))
     }
   }),
   getters: {
     safeStyles: (state) => {
       return state.serviceType === 'custom'
         ? extend(true, {}, stylesDefault, state.styles)
-        : extend(true, {}, getStylesServiceType(state.serviceType) || stylesDefault)
+        : extend(true, {}, stylesDefault, getStylesServiceType(state.serviceType) || {})
     },
     safeOscOutput: (state) => {
       return extend(true, {}, oscOutput, state.osc.output)
@@ -38,14 +42,14 @@ export const useSettingsStore = defineStore('settings', {
       const sStyles = (this.safeStyles.b.caption) || {}
       return {
         text: {
-          default: this.removeVw(sStyles.text.fontSize) || 0,
-          title: this.removeVw(sStyles.text.title.fontSize) || 0,
-          thema: this.removeVw(sStyles.text.thema.fontSize) || 0,
+          default: this.removeVw(sStyles?.text?.fontSize) || 0,
+          title: this.removeVw(sStyles?.text?.title?.fontSize) || 0,
+          thema: this.removeVw(sStyles?.text?.thema?.fontSize) || 0,
         },
         title: {
-          default: this.removeVw(sStyles.title.fontSize) || 0,
-          title: this.removeVw(sStyles.title.title.fontSize) || 0,
-          thema: this.removeVw(sStyles.title.thema.fontSize) || 0
+          default: this.removeVw(sStyles?.title?.fontSize) || 0,
+          title: this.removeVw(sStyles?.title?.title?.fontSize) || 0,
+          thema: this.removeVw(sStyles?.title?.thema?.fontSize) || 0
         }
       }
 

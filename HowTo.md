@@ -34,6 +34,8 @@ in terminal:
 - in terminal, in rootmap van project uitvoeren:
   - `npm install`
   - `npm i -g firebase-tools`
+- in terminal, in rootmap\src-electron van project uitvoeren:
+  - `npm install`
 - in terminal, in rootmap\api van project uitvoeren:
   - `npm install`
 - in terminal, in rootmap van project uitvoeren: 

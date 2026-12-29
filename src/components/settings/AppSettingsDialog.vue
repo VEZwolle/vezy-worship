@@ -527,12 +527,12 @@ export default defineComponent({
       this.vezyWorshipApiToken = localStorage.getItem('VezyWorshipApiToken') ? 'is ingesteld' : ''
       this.splitSongLines = localStorage.getItem('splitSongLines') ? parseInt(localStorage.getItem('splitSongLines')) : 4
       this.serviceType = localStorage.getItem('serviceType') || 'standaard'
-      this.styles = extend(true, {}, stylesDefault, this.$appSettings.parseJson(localStorage.getItem('stylesCustom'), {})),
+      this.styles = extend(true, {}, stylesDefault, this.$appSettings.parseJson(localStorage.getItem('stylesCustom') || {})),
       this.darkMode = localStorage.getItem('darkMode') === 'true'
       this.osc.enabled = localStorage.getItem('oscEnabled') === 'true'
       this.osc.outAddress = localStorage.getItem('oscOutAddress') || 'localhost'
       this.osc.outPort = parseInt(localStorage.getItem('oscOutPort')) || 7000
-      this.osc.output = extend(true, {}, oscOutput, this.$appSettings.parseJson(localStorage.getItem('oscOutput'), {}))
+      this.osc.output = extend(true, {}, oscOutput, this.$appSettings.parseJson(localStorage.getItem('oscOutput') || {}))
     },
     async save () {
       this.loading = true
@@ -572,7 +572,8 @@ export default defineComponent({
       this.$appSettings.$patch({
         osc : extend(true, {}, this.$appSettings.osc, this.osc),
         serviceType : this.serviceType,
-        styles : extend(true, {}, this.$appSettings.styles, this.styles)
+        styles : extend(true, {}, this.$appSettings.styles, this.styles),
+        backgroundColor: extend(true, {}, this.$appSettings.backgroundColor, this.backgroundColor)
       })
 
       this.loading = false
@@ -681,9 +682,9 @@ export default defineComponent({
     },
     loadServiceTypeStyles (serviceType) {
       if (serviceType !== 'custom') {
-        this.styles = extend(true, {}, stylesDefault, getStylesServiceType(serviceType))
+        this.styles = extend(true, {}, stylesDefault, getStylesServiceType(serviceType) || {})
       } else {
-        this.styles = extend(true, {}, stylesDefault, this.$appSettings.parseJson(localStorage.getItem('stylesCustom'), {}))
+        this.styles = extend(true, {}, stylesDefault, this.$appSettings.parseJson(localStorage.getItem('stylesCustom') || {}))
       }
       this.stylesKey++
     },

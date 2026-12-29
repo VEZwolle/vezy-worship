@@ -126,6 +126,26 @@ export default defineComponent({
       }
     }
   },
+  computed: {
+    // style
+    fontFamily () {
+      return this.$appSettings.safeStyles.fontFamily
+    },
+    sStyles () {
+      return this.$appSettings.safeStyles.b.caption
+    },
+    stylesFontWeight () {
+      return {
+        text: this.sStyles.text.fontWeight,
+        title: this.settingsFormatBeamer === 'Bijbeltekst'
+          ? this.sStyles.title.scripture.fontWeight
+          : this.sStyles.title.fontWeight
+      }
+    },
+    fontSize () {
+      return this.$appSettings.captionFontSizeVw(this.settingsFormatBeamer)
+    }
+  },
   watch: {
     'settings.text' () {
       this.updated = false
@@ -155,26 +175,6 @@ export default defineComponent({
     this.splitSlides()
     this.beamerTitleDebounce = debounce(this.beamerTitleDebounce, 500)
     this.splitSlidesDebounce = debounce(this.splitSlidesDebounce, 500)
-  },
-  computed: {
-    // style
-    fontFamily () {
-      return this.$appSettings.safeStyles.fontFamily
-    },
-    sStyles () {
-      return this.$appSettings.safeStyles.b.caption
-    },
-    stylesFontWeight () {
-      return {
-        text: this.sStyles.text.fontWeight,
-        title: this.settingsFormatBeamer === 'Bijbeltekst'
-          ? this.sStyles.title.scripture.fontWeight
-          : this.sStyles.title.fontWeight
-      }
-    },
-    fontSize () {
-      return this.$appSettings.captionFontSizeVw(this.settingsFormatBeamer)
-    }
   },
   methods: {
     min1 (val) {

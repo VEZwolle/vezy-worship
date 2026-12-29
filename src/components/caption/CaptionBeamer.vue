@@ -64,8 +64,14 @@ import { boldFontWeight } from '../common/WrapText.js'
 export default defineComponent({
   name: 'CaptionBeamer',
   props: {
-    titleLines: Object,
-    textLines: Object,
+    titleLines: {
+      type: Array,
+      default: () => []
+    },
+    textLines: {
+      type: Array,
+      default: () => []
+    },
     format: String,
     alpha: Boolean
   },
