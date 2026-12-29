@@ -1,6 +1,6 @@
 {
   "name": "vezy-worship",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Presentatiesoftware voor beamer én livestream",
   "productName": "VezyWorship",
   "author": "Jan-Paul Kleemans jpkleemans@gmail.com & Jeroen Faber",
@@ -26,7 +26,7 @@
   },
   "dependencies": {
     "@quasar/extras": "^2.1.0",
-    "@zip.js/zip.js": "^2.28.1",
+    "@zip.js/zip.js": "^2.31.0",
     "axios": "^1.23.0",
     "core-js": "^3.52.0",
     "dayjs": "^1.11.23",
@@ -52,7 +52,7 @@
     "prettier": "^3.10.3",
     "globals": "^17.15.1",
     "postcss": "^8.5.35",
-    "vite-plugin-checker": "^1.1.0",
+    "vite-plugin-checker": "^1.2.0",
     "vue-eslint-parser": "^10.5.1"
   },
   "keywords": [

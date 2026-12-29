@@ -1,7 +1,7 @@
 {
   "name": "vezy-worship-electron-app",
-  "version": "3.0.0",
-  "description": "VezyWorship Electron Folder",
+  "version": "3.0.1",
+  "description": "VezyWorship Desktop",
   "private": true,
   "type": "module",
   "dependencies": {
