@@ -106,33 +106,6 @@ export default defineComponent({
       }
     }
   },
-  watch: {
-    activeSettings: {
-      handler() {
-        if (this.activeModify === 6) {
-          this.settings.textBoxs.push(
-            {
-              lb: {x: 0, y: 0},
-              ro: {x: 0.7, y: 0.7},
-              text: '',
-              textClass: 'text',
-              bgColor: ''
-            }
-          )
-          this.activeModify = this.settings.textBoxs.length + 6
-        }
-        if (this.activeModify > 6) {
-          this.updated = false
-          this.textToLinesDebounce()
-        }
-      },
-      deep: true
-    }
-  },
-  created () {
-    this.textToLines()
-    this.textToLinesDebounce = debounce(this.textToLinesDebounce, 500)
-  },
   computed: {
     options () {
       const options = [
@@ -192,7 +165,7 @@ export default defineComponent({
             return this.settings.textBoxs[this.activeModify - 7]
           }
           return this.settings.beamer
-      } 
+      }
     },
     textboxClass () {
       return [
@@ -217,6 +190,33 @@ export default defineComponent({
         {label: 'tertiair-b', value: '#9f8bb3'}
       ]
     }
+  },
+  watch: {
+    activeSettings: {
+      handler() {
+        if (this.activeModify === 6) {
+          this.settings.textBoxs.push(
+            {
+              lb: {x: 0, y: 0},
+              ro: {x: 0.7, y: 0.7},
+              text: '',
+              textClass: 'text',
+              bgColor: ''
+            }
+          )
+          this.activeModify = this.settings.textBoxs.length + 6
+        }
+        if (this.activeModify > 6) {
+          this.updated = false
+          this.textToLinesDebounce()
+        }
+      },
+      deep: true
+    }
+  },
+  created () {
+    this.textToLines()
+    this.textToLinesDebounce = debounce(this.textToLinesDebounce, 500)
   },
   methods: {
     textToLines () {
