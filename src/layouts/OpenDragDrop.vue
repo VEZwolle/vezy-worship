@@ -1,5 +1,5 @@
 <template>
-  <div 
+  <div
     class="layout-column droparea items-center justify-center text-grey-5"
     :class="dragClass"
     @dragover = dragover
@@ -26,9 +26,6 @@ export default defineComponent({
     }
   },
   computed: {
-    saved () {
-      return (JSON.stringify(this.$store.service) === this.$store.serviceSaved) || !this.$store.service
-    }
   },
   methods: {
     dragover (e) {
@@ -50,7 +47,7 @@ export default defineComponent({
       for await (const handle of fileHandlesPromises) {
         if (handle.kind === 'file') { // 'directory' or 'file'
           if (handle.name.split('.').pop().toLowerCase() === 'vez') {
-            if (this.saved || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
+            if (this.$store.isSaved() || confirm('Aangebrachte wijzigingen worden niet opgeslagen.')) {
               this.isLoading = true
               this.$fs.open(false, handle)
                 .finally(() => {

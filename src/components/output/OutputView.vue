@@ -16,7 +16,7 @@
 import { defineComponent } from 'vue'
 import presentationTypes from '../presentation-types.js'
 import MessageOutput from '../message/MessageOutput.vue'
-import BgPng from '../../assets/bg.png'
+import BgPng from '@/assets/bg.png'
 
 export default defineComponent({
   name: 'OutputView',
@@ -31,10 +31,6 @@ export default defineComponent({
   },
   data () {
     return {
-      backgroundColor: {
-        beamer: '',
-        livestream: ''
-      },
       lastItemBG: false
     }
   },
@@ -62,11 +58,11 @@ export default defineComponent({
       const style = {}
 
       if (this.showBackground) {
-        if (this.backgroundColor.beamer && !this.backgroundImageUrl) {
+        if (this.$appSettings.backgroundColor.beamer && !this.backgroundImageUrl) {
           if (this.alpha) {
             style.backgroundColor = '#000'
           } else {
-            style.backgroundColor = this.backgroundColor.beamer || '#000'
+            style.backgroundColor = this.$appSettings.backgroundColor.beamer || '#000'
           }
         } else {
           const image = this.backgroundImageUrl || this.$store.replaceBackgroundUrl || BgPng
@@ -75,22 +71,18 @@ export default defineComponent({
             style.filter = 'brightness(0) invert(1)'
           }
         }
-      } else if (this.id === 'livestream' && !this.alpha && this.backgroundColor.livestream) {
-        style.backgroundColor = this.backgroundColor.livestream
+      } else if (this.id === 'livestream' && !this.alpha && this.$appSettings.backgroundColor.livestream) {
+        style.backgroundColor = this.$appSettings.backgroundColor.livestream
       }
 
       return style
     }
   },
-  mounted () {
-    this.backgroundColor.beamer = localStorage.getItem('backgroundColor.beamer') || ''
-    this.backgroundColor.livestream = localStorage.getItem('backgroundColor.livestream') || ''
-  },
   methods: {
     setLastBg () {
       if (this.showBackground) {
         if (this.presentation?.settings?.bgFileId) {
-          if (!this.backgroundColor.beamer) {
+          if (!this.$appSettings.backgroundColor.beamer) {
             this.lastItemBG = true
             return
           }

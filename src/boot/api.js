@@ -1,4 +1,4 @@
-import { defineBoot } from '#q-app/wrappers'
+import { defineBoot } from '#q-app'
 import axios from 'axios'
 import { Notify, Dialog } from 'quasar'
 
@@ -10,7 +10,7 @@ import { Notify, Dialog } from 'quasar'
 // for each client)
 
 const api = axios.create({
-  baseURL: process.env.API_URL
+  baseURL: import.meta.env.API_URL
 })
 
 api.interceptors.request.use((request) =>
@@ -52,11 +52,11 @@ api.interceptors.request.use((request) =>
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
-    if (error.response.status === 401 && error.response.data?.api === 'VezyWorshipApi') {
+    if (error.response?.status === 401 && error.response?.data?.api === 'VezyWorshipApi') {
       localStorage.removeItem('VezyWorshipApiToken')
       Notify.create({ type: 'negative', message: 'Cloud functies: Gebruikers sleutel niet geldig!' })
     }
-    Promise.reject(error)
+    return Promise.reject(error)
   }
 )
 

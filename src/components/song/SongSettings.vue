@@ -4,7 +4,7 @@
       <q-tab name="text" label="Liedtekst" />
       <q-tab v-if="!editEmit" name="settings" label="Instellingen" />
       <q-tab v-if="!editEmit" name="background" label="Achtergrond" />
-      <q-tab v-if="!editEmit && $store.osc.enabled" name="osc" label="OSC" />
+      <q-tab v-if="!editEmit && $appSettings.osc.enabled" name="osc" label="OSC" />
     </q-tabs>
 
     <q-separator />
@@ -13,7 +13,7 @@
       <q-tab-panel name="text">
         <div class="row q-gutter-md">
           <div class="col">
-            <q-input v-model="settings.title" outlined label="Titel" :rules="['required']" />
+            <q-input v-model="settings.title" outlined label="Titel" :rules="[isRequired]" />
           </div>
           <div class="col">
             <div class="row q-gutter-md">
@@ -22,7 +22,6 @@
                   <template #append>
                     <q-select
                       v-model="settings.collection"
-                      borderless
                       hide-selected
                       menu-anchor="bottom right"
                       menu-self="top right"
@@ -271,8 +270,7 @@ import OscSetting from '../presentation/OscSetting.vue'
 import VezyEditorSong from '../common/VezyEditorSong.vue'
 import { splitSong } from '../song/SongSplit.js'
 import { getAlgoliaCollections } from './database/algolia.js'
-import get from 'lodash/get'
-import set from 'lodash/set'
+import { get, set } from 'lodash-es'
 
 export default defineComponent({
   name: 'SongSettings',
@@ -477,6 +475,7 @@ export default defineComponent({
 .q-input {
   :deep(.q-select) {
     margin-right: -12px;
+    max-width: none;
 
     .q-field__control,
     .q-field__control::before {

@@ -45,7 +45,7 @@
 
 <script>
 import { defineComponent } from 'vue'
-import BgPng from '../../assets/bg.png'
+import BgPng from '@/assets/bg.png'
 
 export default defineComponent({
   name: 'BackgroundSetting',
@@ -93,7 +93,7 @@ export default defineComponent({
       return style
     },
     ratio () {
-      return this.$store.outputRatio
+      return this.$appSettings.outputRatio
     },
     imageIds () {
       return this.$store.getImageIds()

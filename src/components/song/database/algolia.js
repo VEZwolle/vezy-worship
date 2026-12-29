@@ -1,8 +1,8 @@
 import { Notify } from 'quasar'
 import dayjs from 'dayjs'
 import { nanoid } from 'nanoid'
-import { api } from 'boot/api.js'
-import { fsdb } from 'boot/filesystemdb.js'
+import { api } from '@/boot/api.js'
+import { fsdb } from '@/boot/filesystemdb.js'
 
 export const algoliaIndexNames = [
   { value: 0, label: 'VEZ projectie', apiKeyEdit: 'database.apiKeyEdit' },
@@ -63,13 +63,14 @@ export async function GetAlgoliaDatabase (indexId = 0) {
   // return true || false by error
   try {
     const setSaveName = await fsdb.setFileHandleSongDatabase() // set first the save name before download; otherwise the download may take too long to be allowed to show upslaanschrem.
-    if (!setSaveName) return // cancelled
+    if (!setSaveName) return false // cancelled
     const result = await api.post('/database/backup', { indexId })
     if (result[0]?.objectID &&
       result[0]?.title &&
       result[0]?.lyrics
-    ) { // ga uit dat database klopt
-      const saved = setSaveName ? await fsdb.saveSongDatabase(false, result) : await fsdb.saveSongDatabase(true, result)
+    ) { // ga uit dat database klopt, check op setSaveName boven reeds gedaan
+      // const saved = setSaveName ? await fsdb.saveSongDatabase(false, result) : await fsdb.saveSongDatabase(true, result)
+      const saved = await fsdb.saveSongDatabase(false, result)
       if (!saved) {
         Notify.create({ type: 'negative', message: 'Opslaan algolia database bestand mislukt' })
         return false

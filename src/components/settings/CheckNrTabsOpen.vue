@@ -38,7 +38,7 @@ export default defineComponent({
         // send update to other tabs (not self)
         this.lastTimeStamp = Date.now()
         bc.postMessage({
-          countTabs: this.countTabs, 
+          countTabs: this.countTabs,
           lastTimeStamp: this.lastTimeStamp
         })
       }
@@ -49,7 +49,7 @@ export default defineComponent({
     bc.onmessage = (message) => {
       if (message === undefined) {
         bc.postMessage({
-          countTabs: this.countTabs, 
+          countTabs: this.countTabs,
           lastTimeStamp: this.lastTimeStamp
         })
         return
@@ -70,7 +70,7 @@ export default defineComponent({
   mounted () {
     this.reCountTabs()
   },
-  unmouted () {
+  unmounted () {
     if (this.setTimeoutReCount) clearTimeout(this.setTimeoutReCount)
     bc.close()
   },

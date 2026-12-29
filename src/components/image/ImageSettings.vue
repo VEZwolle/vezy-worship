@@ -3,7 +3,7 @@
     <q-tabs v-model="tab" class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator :breakpoint="0">
       <q-tab name="image" label="Afbeelding" />
       <q-tab name="background" label="Achtergrond" />
-      <q-tab v-if="$store.osc.enabled" name="osc" label="OSC" />
+      <q-tab v-if="$appSettings.osc.enabled" name="osc" label="OSC" />
     </q-tabs>
 
     <q-separator />
@@ -13,7 +13,7 @@
         <q-card-section>
           <div class="row q-gutter-md">
             <div class="col">
-              <q-input v-model="settings.title" outlined label="Naam" :rules="['required']" class="q-mt-sm" />
+              <q-input v-model="settings.title" outlined label="Naam" :rules="[isRequired]" class="q-mt-sm" />
             </div>
             <div v-if="!defaultPresetId" class="col2">
               <q-btn-dropdown color="primary" label="standaard" class="q-mt-sm">
