@@ -100,10 +100,10 @@ const vezyFullDefault = {
       }
     },
     message: {
-      background: '#9f8bb3',
-      fill: '#fff',
+      background: '#d7ae00',
+      fill: '#1a361d',
       fontStyle: 'normal',
-      fontWeight: 400,
+      fontWeight: 600,
       fontSize: '3.4vw',
     }
   },
