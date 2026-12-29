@@ -37,7 +37,7 @@ contextBridge.exposeInMainWorld('electron', {
   udp: () => ipcRenderer.invoke('udp'),
   oscSend: (outAddress, outPort, buffer) => ipcRenderer.invoke('oscSend', outAddress, outPort, buffer),
   showDisplaysNr: (show) => ipcRenderer.invoke('showDisplaysNr', show),
-  onAutoUpdate: (status, percent, message) => ipcRenderer.on('autoUpdate', status, percent, message),
-  onAppClose: (key) => ipcRenderer.on('appClose', key),
+  onAutoUpdate: (callback) => ipcRenderer.on('autoUpdate', (_event, status, percent, message) => callback(status, percent, message)),
+  onAppClose: (callback) => ipcRenderer.on('appClose', () => callback()),
   closeApp: () => ipcRenderer.send('closeApp')
 })

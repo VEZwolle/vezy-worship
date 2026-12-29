@@ -44,7 +44,7 @@ export default defineComponent({
         1: 'Klok'
       }
 
-      return types[this.settings.type]
+      return types[this.settings.type] || 'Aftellen'
     }
   },
   created () {

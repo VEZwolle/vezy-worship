@@ -1,5 +1,5 @@
 <template>
-  <q-responsive :ratio="$store.outputRatio" class="output-preview" :style="style">
+  <q-responsive :ratio="$appSettings.outputRatio" class="output-preview" :style="style">
     <iframe v-show="show" ref="iframe" />
     <img v-if="visualView" :src="visualViewPng" class="overlay">
   </q-responsive>
@@ -67,6 +67,7 @@ export default defineComponent({
     }
   },
   created () {
+    this.app = null // niet reactief, wel beschikbaar in component
     this.showDebounce = debounce(this.showDebounce, 1)
     if (this.bgShow) this.backgroundColor = localStorage.getItem(`backgroundColor.${this.bgShow}`) || ''
   },
@@ -81,15 +82,20 @@ export default defineComponent({
       iframe.head.append(style.cloneNode(true))
     }
 
-    const app = createApp(this.component, this.$attrs)
+    this.app = createApp(this.component, this.$attrs)
 
-    // Sync store
-    app.config.globalProperties.$store = this.$store
+    // Sync stores
+    this.app.config.globalProperties.$store = this.$store
+    this.app.config.globalProperties.$appSettings = this.$appSettings
 
-    app.mount(iframe.body)
+    this.app.mount(iframe.body)
 
     // delay 1ms show iframe: ivm first css must be fully loaded before display, otherwise you see text in wrong place without formatting
     this.showDebounce()
+  },
+  beforeUnmount () {
+    this.app?.unmount()
+    this.app = null
   },
   methods: {
     showDebounce () {

@@ -92,7 +92,7 @@
       Een achtergrond kleur instellen voor de livestream en beamer bijv. voor gebruik van de chroma en/of alpha key (of weer leeg gehaald worden voor standaard waarden).
     </li>
     <li>
-      Welk thema je wilt gebruiken voor (liederen) weergave: Standaard bovenin of Glow (gecentreerd in midden met capitalen).
+      Welk thema je wilt gebruiken voor weergave of een eigen instelling.
     </li>
     <li>
       Hoeveel regels de liedtekst standaard gesplitst moet worden op de beamer.

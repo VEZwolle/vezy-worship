@@ -2,7 +2,7 @@
   <div class="bg-output" :style="styleBgBeamer">
     <Transition name="q-transition--fade">
       <div v-if="alpha" v-show="!clear && show && control.readyStateAll" class="alpha" :style="styleOpacityBeamer" />
-      <video v-else v-show="!clear && show && control.readyStateAll" ref="player" :muted="muted" :src="fileUrl" class="video" @canplaythrough="canplaythrough" />
+      <video v-else v-show="!clear && show && control.readyStateAll" ref="player" :muted="muted" :src="fileUrl" class="video" @canplay="canplay" />
     </Transition>
   </div>
 </template>
@@ -47,14 +47,14 @@ export default defineComponent({
       this.player.currentTime = val
     },
     'control.readyStateFirst' (val) {
-      if (!val || this.alpha || this.readyStateFirst === 4 || (this.player && this.player?.readyState === 4)) return
+      if (!val || this.alpha || this.readyStateFirst >= 3 || (this.player && this.player?.readyState >= 3)) return
       if (val) this.control.readyStateFirst = false
     }
   },
   methods: {
-    canplaythrough (e) {
-      if (this.readyStateFirst < 4 && e.target.readyState === 4) {
-        this.readyStateFirst = 4
+    canplay (e) {
+      if (this.readyStateFirst < 3 && e.target.readyState >= 3) {
+        this.readyStateFirst = 3
         this.control.readyStateFirst = true
       }
     }

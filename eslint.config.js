@@ -2,6 +2,7 @@ import js from '@eslint/js'
 import globals from 'globals'
 import pluginVue from 'eslint-plugin-vue'
 import pluginQuasar from '@quasar/app-vite/eslint'
+import prettierSkipFormatting from '@vue/eslint-config-prettier/skip-formatting'
 
 export default [
   {
@@ -54,7 +55,8 @@ export default [
     rules: {
       'prefer-promise-reject-errors': 'off',
       // slots use the "#" shorthand everywhere, as in the Quasar docs
-      // 'vue/v-slot-style': ['warn', 'shorthand'],
+      'vue/v-slot-style': ['warn', 'shorthand'],
+      'vue/order-in-components': 'warn', // of 'error'
 
       // allow debugger during development only
       'no-debugger': process.env.NODE_ENV === 'production' ? 'error' : 'off',
@@ -69,4 +71,6 @@ export default [
       },
     },
   },
+
+  prettierSkipFormatting,
 ]

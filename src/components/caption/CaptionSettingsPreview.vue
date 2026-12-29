@@ -126,6 +126,26 @@ export default defineComponent({
       }
     }
   },
+  computed: {
+    // style
+    fontFamily () {
+      return this.$appSettings.safeStyles.fontFamily
+    },
+    sStyles () {
+      return this.$appSettings.safeStyles.b.caption
+    },
+    stylesFontWeight () {
+      return {
+        text: this.sStyles.text.fontWeight,
+        title: this.settingsFormatBeamer === 'Bijbeltekst'
+          ? this.sStyles.title.scripture.fontWeight
+          : this.sStyles.title.fontWeight
+      }
+    },
+    fontSize () {
+      return this.$appSettings.captionFontSizeVw(this.settingsFormatBeamer)
+    }
+  },
   watch: {
     'settings.text' () {
       this.updated = false
@@ -135,8 +155,8 @@ export default defineComponent({
       this.beamerTitleDebounce()
     },
     'settings.formatBeamer' () {
-      this.beamerTitleDebounce()
-      this.splitSlidesDebounce()
+      this.beamerTitle() //Debounce() ivm preview direct uitrekenen bij wijzigen opmaak.
+      this.splitSlides() //Debounce()
     },
     'settings.maxBeamerLine' () {
       this.updated = false
@@ -171,14 +191,14 @@ export default defineComponent({
     },
     beamerTitle () {
       // title beamer
-      this.control.beamerTitleLines = titleLines(this.settings.title, this.settings.formatBeamer)
+      this.control.beamerTitleLines = titleLines(this.settings.title, this.settings.formatBeamer, this.fontSize.title, this.fontFamily, this.stylesFontWeight.title)
     },
     beamerTitleDebounce () {
       this.beamerTitle()
     },
     splitSlides () {
       // slides livestream & beamer
-      this.control.sections = splitTextCaption(this.settings.text, this.settings.formatBeamer,  this.settings.maxBeamerLine || 7, this.settings.maxLivestreamChar || 500)
+      this.control.sections = splitTextCaption(this.settings.text, this.settings.formatBeamer, this.fontSize.text, this.fontFamily, this.stylesFontWeight.text,  this.settings.maxBeamerLine || 7, this.settings.maxLivestreamChar || 500)
       this.countCharSections()
     },
     splitSlidesDebounce () {

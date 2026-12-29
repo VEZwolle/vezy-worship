@@ -140,8 +140,8 @@ export default defineComponent({
       return this.$store.getMediaUrl(this.imageSettings.fileId)
     },
     factor () {
-      if (this.$store.outputRatio && this.imageSettings.ratio) {
-        return this.$store.outputRatio / this.imageSettings.ratio
+      if (this.$appSettings.outputRatio && this.imageSettings.ratio) {
+        return this.$appSettings.outputRatio / this.imageSettings.ratio
       }
       return 1
     },
@@ -215,7 +215,7 @@ export default defineComponent({
       }
     },
     align (y, x) {
-      const { zoom } = this.settings
+      const { zoom } = this.imageSettings
 
       const top = ((this.factor * zoom) - 100) / (this.factor + 1)
       const bottom = -1 * top

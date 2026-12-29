@@ -3,7 +3,7 @@
     <q-tabs v-model="tab" class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator :breakpoint="0">
       <q-tab name="video" label="Film" />
       <q-tab name="background" label="Achtergrond" />
-      <q-tab v-if="$store.osc.enabled" name="osc" label="OSC" />
+      <q-tab v-if="$appSettings.osc.enabled" name="osc" label="OSC" />
     </q-tabs>
 
     <q-separator />

@@ -97,7 +97,7 @@ export default defineComponent({
   components: { SetlistItem, ServiceSettingsDialog, Draggable, QuickSearchDatabase },
   setup () {
     return {
-      presentationTypes: presentationTypes.reverse()
+      presentationTypes: [...presentationTypes].reverse()
     }
   },
   data () {

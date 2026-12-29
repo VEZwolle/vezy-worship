@@ -52,11 +52,11 @@ api.interceptors.request.use((request) =>
 api.interceptors.response.use(
   (response) => response.data,
   (error) => {
-    if (error.response.status === 401 && error.response.data?.api === 'VezyWorshipApi') {
+    if (error.response?.status === 401 && error.response?.data?.api === 'VezyWorshipApi') {
       localStorage.removeItem('VezyWorshipApiToken')
       Notify.create({ type: 'negative', message: 'Cloud functies: Gebruikers sleutel niet geldig!' })
     }
-    Promise.reject(error)
+    return Promise.reject(error)
   }
 )
 

@@ -93,7 +93,7 @@ export default defineComponent({
       return style
     },
     ratio () {
-      return this.$store.outputRatio
+      return this.$appSettings.outputRatio
     },
     imageIds () {
       return this.$store.getImageIds()

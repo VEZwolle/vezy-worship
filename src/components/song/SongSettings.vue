@@ -4,7 +4,7 @@
       <q-tab name="text" label="Liedtekst" />
       <q-tab v-if="!editEmit" name="settings" label="Instellingen" />
       <q-tab v-if="!editEmit" name="background" label="Achtergrond" />
-      <q-tab v-if="!editEmit && $store.osc.enabled" name="osc" label="OSC" />
+      <q-tab v-if="!editEmit && $appSettings.osc.enabled" name="osc" label="OSC" />
     </q-tabs>
 
     <q-separator />
@@ -270,8 +270,7 @@ import OscSetting from '../presentation/OscSetting.vue'
 import VezyEditorSong from '../common/VezyEditorSong.vue'
 import { splitSong } from '../song/SongSplit.js'
 import { getAlgoliaCollections } from './database/algolia.js'
-import get from 'lodash/get'
-import set from 'lodash/set'
+import { get, set } from 'lodash-es'
 
 export default defineComponent({
   name: 'SongSettings',

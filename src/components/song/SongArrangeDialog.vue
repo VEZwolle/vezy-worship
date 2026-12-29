@@ -185,7 +185,7 @@
 <script>
 import { defineComponent } from 'vue'
 import labels, { isLabel } from './labels.js'
-import cloneDeep from 'lodash/cloneDeep'
+import { cloneDeep } from 'lodash-es'
 
 export default defineComponent({
   name: 'SongArrangeDialog',

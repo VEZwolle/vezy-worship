@@ -3,7 +3,7 @@ import { toHtmlEntity } from '../common/CleanText.js'
 
 const beamerFont = 'Ubuntu, "-apple-system", "Helvetica Neue", Helvetica, Arial, sans-serif'
 
-export function splitTextCaption (text, beamerFormat, maxBeamerLinePerSection = 7, maxCharsPerSlide = 500) {
+export function splitTextCaption (text, beamerFormat, fontSize, fontFamily = beamerFont, fontWeight = '', maxBeamerLinePerSection = 7, maxCharsPerSlide = 500) {
   if (!text) {
     const slides = [['']]
     const beamerLines = [['']]
@@ -20,9 +20,9 @@ export function splitTextCaption (text, beamerFormat, maxBeamerLinePerSection = 
     .replace(/<div>((<([biuspmal]*?)>)*?)<br>((<\/([biuspmal]*?)>)*?)<\/div>/g, '<div><br></div>')
     .split(new RegExp(lineBreaks.join('|')))
     // beamer = sections[].beamerLines | livestream = sections[].slides[]
-  
+
   const outputSections = []
-  
+
   inputSections.forEach(inputSection => {
       if (!inputSection) {
         const slides = [['']]
@@ -30,8 +30,8 @@ export function splitTextCaption (text, beamerFormat, maxBeamerLinePerSection = 
         const oscText = ''
         outputSections.push( { slides, beamerLines, oscText } )
       }
-      // beamer regels & opsplitsen naar ..regels & slides met maximaal ...char vanuit inputsecton 
-      const textLinesTemp = textLines(inputSection, beamerFormat, beamerFont, maxBeamerLinePerSection)
+      // beamer regels & opsplitsen naar ..regels & slides met maximaal ...char vanuit inputsecton
+      const textLinesTemp = textLines(inputSection, beamerFormat, fontSize, fontFamily, fontWeight, maxBeamerLinePerSection)
       textLinesTemp.forEach(textLineTemp => {
         const beamerLines = textLineTemp.formats
         const slides = splitSectionToSlides(textLineTemp, maxCharsPerSlide) // opsplisten naar livestream (sommatie hiervan = beamer section in control)
@@ -40,7 +40,7 @@ export function splitTextCaption (text, beamerFormat, maxBeamerLinePerSection = 
       })
   })
 
-  return outputSections  
+  return outputSections
 }
 
 function textToLines (text) {
@@ -55,49 +55,46 @@ function textToLines (text) {
     .split('<br>')
 }
 
-function textLines (text, format, font, maxLineCount = 10000) {
+function textLines (text, format, fontSize, font, fontWeight = '', maxLineCount = 10000) {
   // for measurement text wrap (same as css)
   // and split to beamer sections
   let maxWidth = 1000 // fictive width
   const letterSpacing = '0'
-  let fontSize = 34 // px = 3.4vw /100*1000
-  const fontBold = ''
+  //let fontSize = 34 // px = 3.4vw /100*1000
 
   switch (format) {
     case 'Thema':
-      fontSize = 25 // px = 2.5vw /100*1000
+      //fontSize = 25 // px = 2.5vw /100*1000
       maxWidth *= 0.90
       break
     case 'Titel':
-      fontSize = 50 // px = 5vw /100*1000
+      //fontSize = 50 // px = 5vw /100*1000
       maxWidth *= 0.92
       break
     default:
       maxWidth *= 0.92
   }
 
-  return wrapTextLinesFormat(textToLines(text), maxWidth, font, `${fontSize}px`, `${0.7 * fontSize}px`, `${0.7 * fontSize}px`, fontBold, letterSpacing, maxLineCount)
+  return wrapTextLinesFormat(textToLines(text), maxWidth, font, `${fontSize * 10}px`, `${0.7 * fontSize}px`, `${0.7 * fontSize}px`, fontWeight, letterSpacing, maxLineCount)
   // output beamer sections [{formats:[{beamerlines}], plainText:string]]
 }
 
-export function titleLines (title, format) {
+export function titleLines (title, format, fontSize, fontFamily = beamerFont, fontWeight = '700') {
   // for measurement text wrap (same as css)
   let maxWidth = 1000 // fictive width
   const letterSpacing = '0.1px' // = 0.01vw /100*1000
-  let fontSize = 46 // px = 4.6vw /100*1000
-  let fontBold = '700'
+  // let fontSize = 46 // px = 4.6vw /100*1000
 
   switch (format) {
     case 'Thema':
-      fontSize = 58 // px = 5.8vw /100*1000
+      //fontSize = 58 // px = 5.8vw /100*1000
       maxWidth *= 0.90
       break
     case 'Titel':
-      fontSize = 60 // px = 6vw /100*1000
+      //fontSize = 60 // px = 6vw /100*1000
       maxWidth *= 0.92
       break
     case 'Bijbeltekst':
-      fontBold = '300'
       maxWidth *= 0.92
       break
     case 'Alleen tekst':
@@ -106,7 +103,7 @@ export function titleLines (title, format) {
       maxWidth *= 0.92
   }
 
-  const titleLinesTemp = wrapTextLinesFormat(textToLines(title), maxWidth, beamerFont, `${fontSize}px`, `${0.7 * fontSize}px`, `${0.7 * fontSize}px`, fontBold, letterSpacing)
+  const titleLinesTemp = wrapTextLinesFormat(textToLines(title), maxWidth, fontFamily, `${fontSize * 10}px`, `${0.7 * fontSize}px`, `${0.7 * fontSize}px`, fontWeight, letterSpacing)
   // titel zit altijd op 1 pagina, geen splitsing (fictief op 10000 regels bepaald)
   return titleLinesTemp[0] ? titleLinesTemp[0].formats : []
   // output beamer section: [{beamerlines}]
@@ -177,10 +174,10 @@ function splitSectionToSlides (section, livestreamMaxCharCount = 500) {
             lengthCount = 0
             break
           }
-          lengthCount = plainTextSlides[n].replaceAll('\n', '').length    
+          lengthCount = plainTextSlides[n].replaceAll('\n', '').length
         }
       }
-      
+
     }
     if (tempFormatBeamerLines.length) slidesFormatBeamerLines.push(tempFormatBeamerLines)
   }
@@ -213,7 +210,7 @@ function splitSectionToSlides (section, livestreamMaxCharCount = 500) {
           }
         })
       }
-      
+
       htmlText +=
         htmlformatS
         + toHtmlEntity(formatText.text)
