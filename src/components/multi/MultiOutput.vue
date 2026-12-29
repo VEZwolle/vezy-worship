@@ -1,7 +1,7 @@
 <template>
   <div class="bg-output" :style="beamer ? styleBgBeamer : ''">
     <Transition name="q-transition--fade">
-      <div v-show="!clear" class="test-output" :style="beamer ? styleOpacityBeamer : ''">
+      <div v-show="!clear" class="multi-output" :style="beamer ? styleOpacityBeamer : ''">
         <!-- 2D Pad Surface Area -->
         <div
           ref="padRef"
@@ -83,10 +83,10 @@
             <path :d="curvePathRO" :fill="colorMid ? colorMid : 'url(#imagePatternMid)'"></path>
             <!-- VAK 1: VOORSTE VAK -->
             <path class="rand-laag" :d="curvePathLB"></path>
-            <path :d="curvePathLB" :fill="colorLeft ? colorLeft : 'url(#imagePatternLeft)'"></path> 
+            <path :d="curvePathLB" :fill="colorLeft ? colorLeft : 'url(#imagePatternLeft)'"></path>
           </svg>
           <!-- text -->
-          <svg  
+          <svg
             class="absolute-full"
             width="100%"
             height="100%"
@@ -136,7 +136,7 @@ import BgPng from '@/assets/bg.png'
 import QrcodeSvg from 'qrcode.vue'
 
 export default defineComponent({
-  name: 'TestOutput',
+  name: 'MultiOutput',
   components: { QrcodeSvg },
   extends: BaseOutput,
   data () {
@@ -158,10 +158,10 @@ export default defineComponent({
     },
     // Basisafmetingen afbeelding: cover op canvas
     imageBaseRight() {
-      return this.imageBase(this.settings.bgStyle.right.ratio || 16/9) 
+      return this.imageBase(this.settings.bgStyle.right.ratio || 16/9)
     },
     imageBaseMid() {
-      return this.imageBase(this.settings.bgStyle.mid.ratio || 16/9) 
+      return this.imageBase(this.settings.bgStyle.mid.ratio || 16/9)
     },
     imageBaseLeft() {
       return this.imageBase(this.settings.bgStyle.left.ratio || 16/9)
@@ -280,7 +280,7 @@ export default defineComponent({
   @return drop-shadow(0.3vw 0.3vw 0.3vw rgba($color, $opacity));
 }
 
-.test-output {
+.multi-output {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -291,7 +291,7 @@ export default defineComponent({
     fill: none;
     stroke: #ffffff;
     stroke-width: 0.5vw; /* ca. 10px; 10px totaal, waarvan 5px zichtbaar blijft */
-    vector-effect: non-scaling-stroke; /* Altijd exact 5px op elk scherm */ 
+    vector-effect: non-scaling-stroke; /* Altijd exact 5px op elk scherm */
 }
 
 .pad-surface {

@@ -17,21 +17,21 @@
         <div class="row q-gutter-md">
           <div class="col">
             Beamer:<br>
-            <OutputPreview :component="TestOutputBeamer" :presentation="presentation" />
+            <OutputPreview :component="MultiOutputBeamer" :presentation="presentation" />
           </div>
           <div class="col">
             Livestream:<br>
-            <OutputPreview :component="TestOutputLivestream" :presentation="presentation" />
+            <OutputPreview :component="MultiOutputLivestream" :presentation="presentation" />
           </div>
         </div>
       </q-tab-panel>
 
       <q-tab-panel name="beamer">
-        <OutputPreview :component="TestOutputBeamer" :presentation="presentation" />
+        <OutputPreview :component="MultiOutputBeamer" :presentation="presentation" />
       </q-tab-panel>
 
       <q-tab-panel name="livestream">
-        <OutputPreview :component="TestOutputLivestream" :presentation="presentation" />
+        <OutputPreview :component="MultiOutputLivestream" :presentation="presentation" />
       </q-tab-panel>
     </q-tab-panels>
   </div>
@@ -41,15 +41,15 @@
 import { defineComponent } from 'vue'
 import BaseControl from '../presentation/BaseControl.vue'
 import OutputPreview from '../output/OutputPreview.vue'
-import TestOutputBeamer from './TestOutputBeamer.vue'
-import TestOutputLivestream from './TestOutputLivestream.vue'
+import MultiOutputBeamer from './MultiOutputBeamer.vue'
+import MultiOutputLivestream from './MultiOutputLivestream.vue'
 
 export default defineComponent({
-  name: 'TestControl',
+  name: 'MultiControl',
   components: { OutputPreview },
   extends: BaseControl,
   setup () {
-    return { TestOutputBeamer, TestOutputLivestream }
+    return { MultiOutputBeamer, MultiOutputLivestream }
   },
   created () {
     // create .control via store: preview/golive

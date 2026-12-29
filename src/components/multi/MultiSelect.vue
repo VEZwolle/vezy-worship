@@ -5,9 +5,9 @@
         <q-icon name="image" />
       </template>
     </q-file>
-    <q-btn-dropdown v-if="testIds.length" :disable="!testIds.length" flat>
+    <q-btn-dropdown v-if="multiIds.length" :disable="!multiIds.length" flat>
       <q-list>
-        <q-item v-for="id in testIds" :key="id" v-close-popup clickable @click="setMedia(id)">
+        <q-item v-for="id in multiIds" :key="id" v-close-popup clickable @click="setMedia(id)">
           <q-item-section>
             <q-img :src="$store.getMediaUrl(id)" loading="lazy" fit="contain" height="8vh" width="16vh">
               <q-tooltip>{{ id }}</q-tooltip>
@@ -18,9 +18,9 @@
     </q-btn-dropdown>
   </div>
 
-  <div v-if="fileUrl && testSettings.ratio" class="q-mt-md">
+  <div v-if="fileUrl && multiSettings.ratio" class="q-mt-md">
     <!-- Zoom -->
-    <div v-if="testSettings.advanced" class="row">
+    <div v-if="multiSettings.advanced" class="row">
       <div class="col-narrow">
         <q-btn flat round dense :label="fitType" class="reset-button" @click="fit">
           <q-tooltip>Reset zoom naar volledige {{ fitType === '↕' ? 'hoogte' : 'breedte' }}</q-tooltip>
@@ -29,18 +29,18 @@
 
       <div class="col">
         <q-slider
-          v-model="testSettings.zoom"
+          v-model="multiSettings.zoom"
           :min="0"
           :max="100"
           label
-          :label-value="`Zoom: ${testSettings.zoom}%`"
+          :label-value="`Zoom: ${multiSettings.zoom}%`"
           label-always
         />
       </div>
     </div>
 
     <!-- Rotate -->
-    <div v-if="testSettings.advanced" class="row">
+    <div v-if="multiSettings.advanced" class="row">
       <div class="col-narrow">
         <q-btn flat round dense label="🗘" class="reset-button" @click="resetRotate">
           <q-tooltip>Reset rotatie naar 0°</q-tooltip>
@@ -49,32 +49,32 @@
 
       <div class="col">
         <q-slider
-          v-model="testSettings.rotate"
+          v-model="multiSettings.rotate"
           :min="-180"
           :max="180"
           label
-          :label-value="`Rotatie: ${testSettings.rotate}°`"
+          :label-value="`Rotatie: ${multiSettings.rotate}°`"
           label-always
         />
       </div>
     </div>
 
     <div class="row">
-      <div v-if="testSettings.advanced" class="col-narrow">
+      <div v-if="multiSettings.advanced" class="col-narrow">
         <q-slider
-          v-model="testSettings.y"
+          v-model="multiSettings.y"
           vertical
           :min="-110"
           :max="110"
           label
-          :label-value="`Vanaf midden: ${testSettings.y > 0 ? '+' : ''}${testSettings.y}%`"
+          :label-value="`Vanaf midden: ${multiSettings.y > 0 ? '+' : ''}${multiSettings.y}%`"
           class="full-height"
         />
       </div>
 
       <div class="col relative-position">
         <slot />
-        <div v-if="testSettings.advanced" class="position-buttons">
+        <div v-if="multiSettings.advanced" class="position-buttons">
           <div>
             <q-btn flat round dense label="⭦" @click="align('top', 'left')" />
             <q-btn flat round dense label="⭡" @click="align('top', 'center')" />
@@ -94,23 +94,23 @@
       </div>
     </div>
 
-    <div v-if="testSettings.advanced" class="row">
+    <div v-if="multiSettings.advanced" class="row">
       <div class="col-narrow" />
 
       <div class="col">
         <q-slider
-          v-model="testSettings.x"
+          v-model="multiSettings.x"
           :min="-110"
           :max="110"
           label
-          :label-value="`Vanaf midden: ${testSettings.x > 0 ? '+' : ''}${testSettings.x}%`"
+          :label-value="`Vanaf midden: ${multiSettings.x > 0 ? '+' : ''}${multiSettings.x}%`"
           class="q-pt-xs"
         />
       </div>
     </div>
 
     <div class="text-center q-mt-xs">
-      <q-toggle v-model="testSettings.advanced" size="xs" label="Geavanceerde instellingen" @click="toggleAdvanced">
+      <q-toggle v-model="multiSettings.advanced" size="xs" label="Geavanceerde instellingen" @click="toggleAdvanced">
         <q-tooltip>Toon instellingen als zoom, positie, etc.</q-tooltip>
       </q-toggle>
     </div>
@@ -121,7 +121,7 @@
 import { defineComponent } from 'vue'
 
 export default defineComponent({
-  name: 'TestSelect',
+  name: 'MultiSelect',
   props: {
     label: String,
     settings: Object
@@ -129,7 +129,7 @@ export default defineComponent({
   emits: ['updateFile'],
   data () {
     return {
-      testSettings: this.settings,
+      multiSettings: this.settings,
       file: null,
       fitType: '↕',
       isLoading: false
@@ -137,15 +137,15 @@ export default defineComponent({
   },
   computed: {
     fileUrl () {
-      return this.$store.getMediaUrl(this.testSettings.fileId)
+      return this.$store.getMediaUrl(this.multiSettings.fileId)
     },
     factor () {
-      if (this.$store.outputRatio && this.testSettings.ratio) {
-        return this.$store.outputRatio / this.testSettings.ratio
+      if (this.$store.outputRatio && this.multiSettings.ratio) {
+        return this.$store.outputRatio / this.multiSettings.ratio
       }
       return 1
     },
-    testIds () {
+    multiIds () {
       return this.$store.getImageIds()
     }
   },
@@ -153,8 +153,8 @@ export default defineComponent({
     async updateFile (file) {
       this.isLoading = true
 
-      this.testSettings.fileId = this.$store.addMedia(file)
-      this.testSettings.ratio = await this.getTestRatio(this.testSettings.fileId)
+      this.multiSettings.fileId = this.$store.addMedia(file)
+      this.multiSettings.ratio = await this.getMultiRatio(this.multiSettings.fileId)
 
       this.$emit('updateFile', file)
 
@@ -164,12 +164,12 @@ export default defineComponent({
       this.file = null
       this.isLoading = true
 
-      this.testSettings.fileId = id
-      this.testSettings.ratio = await this.getTestRatio(id)
+      this.multiSettings.fileId = id
+      this.multiSettings.ratio = await this.getMultiRatio(id)
 
       this.isLoading = false
     },
-    getTestRatio (id) {
+    getMultiRatio (id) {
       return new Promise((resolve) => {
         const img = new Image()
 
@@ -187,10 +187,10 @@ export default defineComponent({
     },
     fit () {
       if (this.fitType === '↕') {
-        this.testSettings.zoom = 100 / this.factor
+        this.multiSettings.zoom = 100 / this.factor
         this.fitType = '↔'
       } else {
-        this.testSettings.zoom = 100
+        this.multiSettings.zoom = 100
         this.fitType = '↕'
       }
     },
@@ -200,17 +200,17 @@ export default defineComponent({
       this.resetPosition()
     },
     resetZoom () {
-      this.testSettings.zoom = 100
+      this.multiSettings.zoom = 100
     },
     resetRotate () {
-      this.testSettings.rotate = 0
+      this.multiSettings.rotate = 0
     },
     resetPosition () {
-      this.testSettings.x = 0
-      this.testSettings.y = 0
+      this.multiSettings.x = 0
+      this.multiSettings.y = 0
     },
     toggleAdvanced () {
-      if (!this.testSettings.advanced) {
+      if (!this.multiSettings.advanced) {
         this.reset()
       }
     },
@@ -225,8 +225,8 @@ export default defineComponent({
 
       const bounds = { top, bottom, left, right, center }
 
-      this.testSettings.y = bounds[y]
-      this.testSettings.x = bounds[x]
+      this.multiSettings.y = bounds[y]
+      this.multiSettings.x = bounds[x]
     }
   }
 })

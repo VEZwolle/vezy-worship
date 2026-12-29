@@ -26,7 +26,7 @@
               height="100%"
               style="pointer-events: none;"
             >
-            
+
               <!-- Hulprechthoek bewerken -->
               <rect
                 :x="boxSettings.pos.x"
@@ -63,7 +63,7 @@
 import { defineComponent } from 'vue'
 
 export default defineComponent({
-  name: 'TestQrCode',
+  name: 'MultiQrCode',
   props: {
     label: String,
     settings: Object
@@ -103,7 +103,7 @@ export default defineComponent({
       }
     },
     // Afronden op 3 decimalen
-    round(value) { 
+    round(value) {
       return Math.round(value * 1000) / 1000
     },
 
@@ -172,7 +172,7 @@ export default defineComponent({
           p.pos.x = this.round(this.dragStart.pos.x + move.dx)
           p.pos.y = this.round(this.dragStart.pos.y + move.dy)
           break
-        case 'lb': 
+        case 'lb':
           // vierkant blijven, rekening houden met ratio
           move.ro = {
             x: this.dragStart.pos.x + this.dragStart.pos.size,
@@ -194,7 +194,7 @@ export default defineComponent({
             (y - this.dragStart.pos.y) / this.$store.outputRatio
           ))
           break
-        case 'lo': 
+        case 'lo':
           move.rb = {
             x: this.dragStart.pos.x + this.dragStart.pos.size,
             y: this.dragStart.pos.y

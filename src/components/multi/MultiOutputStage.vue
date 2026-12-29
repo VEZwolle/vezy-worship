@@ -1,13 +1,13 @@
 <template>
-  <div ref="outputStage" class="row q-gutter-md test">
+  <div ref="outputStage" class="row q-gutter-md multi">
     <div class="col" :class="classLive">
       Beamer:<br>
-      <OutputPreview :component="TestOutputBeamer" :presentation="presentation" :bg-style="styleBeamer" />
+      <OutputPreview :component="MultiOutputBeamer" :presentation="presentation" :bg-style="styleBeamer" />
     </div>
     <div class="col" :class="classLive">
       <template v-if="!$store.noLivestream">
         Livestream:<br>
-        <OutputPreview :component="TestOutputLivestream" :presentation="presentation" :bg-style="styleLivestream" />
+        <OutputPreview :component="MultiOutputLivestream" :presentation="presentation" :bg-style="styleLivestream" />
       </template>
     </div>
   </div>
@@ -17,15 +17,15 @@
 import { defineComponent } from 'vue'
 import BaseOutputStage from '../output/BaseOutputStage.vue'
 import OutputPreview from '../output/OutputPreview.vue'
-import TestOutputBeamer from './TestOutputBeamer.vue'
-import TestOutputLivestream from './TestOutputLivestream.vue'
+import MultiOutputBeamer from './MultiOutputBeamer.vue'
+import MultiOutputLivestream from './MultiOutputLivestream.vue'
 
 export default defineComponent({
-  name: 'TestOutputStage',
+  name: 'MultiOutputStage',
   components: { OutputPreview },
   extends: BaseOutputStage,
   setup () {
-    return { TestOutputBeamer, TestOutputLivestream }
+    return { MultiOutputBeamer, MultiOutputLivestream }
   },
   computed: {
     styleBeamer () {
@@ -46,7 +46,7 @@ export default defineComponent({
 </script>
 
 <style scoped>
-.test {
+.multi {
   margin-left: 7vw;
   width: 86vw;
 }

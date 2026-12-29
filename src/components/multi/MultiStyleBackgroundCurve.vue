@@ -70,7 +70,7 @@
 import { defineComponent } from 'vue'
 
 export default defineComponent({
-  name: 'TestStyleBackgroundCurve',
+  name: 'MultiStyleBackgroundCurve',
   props: {
     label: String,
     settings: Object
@@ -92,7 +92,7 @@ export default defineComponent({
       }
     },
     // Afronden op 3 decimalen
-    round(value) { 
+    round(value) {
       return Math.round(value * 1000) / 1000
     },
 
@@ -135,7 +135,7 @@ export default defineComponent({
           return ( distLeft < distBottom ) ? { x: 0, y }: { x, y : 1}
         default:
           return { x, y: 1 }
-      }      
+      }
     },
 
     // Beperkingen voor de punten

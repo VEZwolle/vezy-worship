@@ -214,7 +214,7 @@ export const useServiceStore = defineStore('service', {
           if (!presentation.settings.osc.text) presentation.settings.osc.text = null
           break
         case 'image':
-        case 'test':
+        case 'multi':
           break
         case 'video':
           if (!presentation.settings.osc.resolumePlayPauzeSync) presentation.settings.osc.resolumePlayPauzeSync = '0'

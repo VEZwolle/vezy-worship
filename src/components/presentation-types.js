@@ -14,12 +14,12 @@ import ImageControl from './image/ImageControl.vue'
 import ImageOutputStage from './image/ImageOutputStage.vue'
 import ImageOutputBeamer from './image/ImageOutputBeamer.vue'
 import ImageOutputLivestream from './image/ImageOutputLivestream.vue'
-import TestSettings from './test/TestSettings.vue'
-import TestControl from './test/TestControl.vue'
-import TestOutputStage from './test/TestOutputStage.vue'
-import TestOutputBeamer from './test/TestOutputBeamer.vue'
-import TestOutputLivestream from './test/TestOutputLivestream.vue'
-import curvePath from './test/CurvePath.js'
+import MultiSettings from './multi/MultiSettings.vue'
+import MultiControl from './multi/MultiControl.vue'
+import MultiOutputStage from './multi/MultiOutputStage.vue'
+import MultiOutputBeamer from './multi/MultiOutputBeamer.vue'
+import MultiOutputLivestream from './multi/MultiOutputLivestream.vue'
+import curvePath from './multi/CurvePath.js'
 import VideoSettings from './video/VideoSettings.vue'
 import VideoControl from './video/VideoControl.vue'
 import VideoOutputStage from './video/VideoOutputStage.vue'
@@ -157,8 +157,8 @@ export default [
     }
   },
   {
-    id: 'test',
-    name: 'TestAfbeelding',
+    id: 'multi',
+    name: 'MultiSheet',
     icon: 'image',
     color: 'primary',
     settings: {
@@ -230,13 +230,13 @@ export default [
       }
     },
     components: {
-      settings: TestSettings,
-      control: TestControl
+      settings: MultiSettings,
+      control: MultiControl
     },
     outputs: {
-      stage: TestOutputStage,
-      beamer: TestOutputBeamer,
-      livestream: TestOutputLivestream
+      stage: MultiOutputStage,
+      beamer: MultiOutputBeamer,
+      livestream: MultiOutputLivestream
     }
   },
   {
@@ -336,7 +336,7 @@ export default [
           title += `-${verseTo}`
         }
       }
-      
+
       return `${title} <small>(${bible})</small>`
     },
     description (settings) {

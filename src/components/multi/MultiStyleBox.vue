@@ -26,7 +26,7 @@
               height="100%"
               style="pointer-events: none;"
             >
-            
+
               <!-- Hulprechthoek bewerken -->
               <rect
                 :x="boxSettings.lb.x"
@@ -63,7 +63,7 @@
 import { defineComponent } from 'vue'
 
 export default defineComponent({
-  name: 'TestStyleBox',
+  name: 'MultiStyleBox',
   props: {
     label: String,
     settings: Object
@@ -100,7 +100,7 @@ export default defineComponent({
       }
     },
     // Afronden op 3 decimalen
-    round(value) { 
+    round(value) {
       return Math.round(value * 1000) / 1000
     },
 
@@ -151,7 +151,7 @@ export default defineComponent({
     applyConstraints(key, x, y) {
       const p = this.boxSettings
       const move = {}
-    
+
       switch (key) {
         case 'box':
           // Bereken hoeveel de muis is verplaatst sinds startDrag
@@ -173,7 +173,7 @@ export default defineComponent({
           p.ro.x = this.round(this.dragStart.ro.x + move.dx)
           p.ro.y = this.round(this.dragStart.ro.y + move.dy)
           break
-        case 'lb': 
+        case 'lb':
           // Linksboven mag niet voorbij rechtsonder
           p.lb.x = this.round(Math.min(x, p.ro.x - this.minDist))
           p.lb.y = this.round(Math.min(y, p.ro.y - this.minDist))
@@ -183,7 +183,7 @@ export default defineComponent({
           p.ro.x = this.round(Math.max(x, p.lb.x + this.minDist))
           p.ro.y = this.round(Math.max(y, p.lb.y + this.minDist))
           break
-        case 'lo': 
+        case 'lo':
           p.lb.x = this.round(Math.min(x, p.ro.x - this.minDist))
           p.ro.y = this.round(Math.max(y, p.lb.y + this.minDist))
           break

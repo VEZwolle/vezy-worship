@@ -1,17 +1,17 @@
 <script>
 import { defineComponent } from 'vue'
-import TestOutput from './TestOutput.vue'
+import MultiOutput from './MultiOutput.vue'
 
 export default defineComponent({
-  name: 'TestOutputLivestream',
-  extends: TestOutput,
+  name: 'MultiOutputLivestream',
+  extends: MultiOutput,
   data () {
     return {
       beamer: false
     }
   },
   computed: {
-    settingstest () {
+    multiSettings () {
       if (!this.presentation.settings.livestream.fileId) {
         return this.presentation.settings.beamer
       }

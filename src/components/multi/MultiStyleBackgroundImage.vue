@@ -5,9 +5,9 @@
         <q-icon name="image" />
       </template>
     </q-file>
-    <q-btn-dropdown v-if="testIds.length" :disable="!testIds.length" flat>
+    <q-btn-dropdown v-if="multiIds.length" :disable="!multiIds.length" flat>
       <q-list>
-        <q-item v-for="id in testIds" :key="id" v-close-popup clickable @click="setMedia(id)">
+        <q-item v-for="id in multiIds" :key="id" v-close-popup clickable @click="setMedia(id)">
           <q-item-section>
             <q-img :src="$store.getMediaUrl(id)" loading="lazy" fit="contain" height="8vh" width="16vh">
               <q-tooltip>{{ id }}</q-tooltip>
@@ -120,7 +120,7 @@
 import { defineComponent } from 'vue'
 
 export default defineComponent({
-  name: 'TestStyleBackgroundImage',
+  name: 'MultiStyleBackgroundImage',
   props: {
     label: String,
     settings: Object
@@ -144,7 +144,7 @@ export default defineComponent({
       }
       return 1
     },
-    testIds () {
+    multiIds () {
       return this.$store.getImageIds()
     }
   },
@@ -153,7 +153,7 @@ export default defineComponent({
       this.isLoading = true
 
       this.imageSettings.fileId = this.$store.addMedia(file)
-      this.imageSettings.ratio = await this.getTestRatio(this.imageSettings.fileId)
+      this.imageSettings.ratio = await this.getMultiRatio(this.imageSettings.fileId)
 
       this.$emit('updateFile', file)
 
@@ -164,11 +164,11 @@ export default defineComponent({
       this.isLoading = true
 
       this.imageSettings.fileId = id
-      this.imageSettings.ratio = await this.getTestRatio(id)
+      this.imageSettings.ratio = await this.getMultiRatio(id)
 
       this.isLoading = false
     },
-    getTestRatio (id) {
+    getMultiRatio (id) {
       return new Promise((resolve) => {
         const img = new Image()
 

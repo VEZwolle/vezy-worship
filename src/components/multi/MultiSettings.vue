@@ -1,15 +1,15 @@
 <template>
   <div>
     <q-tabs v-model="tab" class="text-grey" active-color="primary" indicator-color="primary" align="left" narrow-indicator :breakpoint="0">
-      <q-tab name="testCurve" label="curve" />
+      <q-tab name="multiCurve" label="curve" />
       <q-tab name="background" label="Achtergrond" />
-      <q-tab v-if="$store.osc.enabled" name="osc" label="OSC" />
+      <q-tab v-if="$appSettings.osc.enabled" name="osc" label="OSC" />
     </q-tabs>
 
     <q-separator />
 
     <q-tab-panels v-model="tab" animated>
-      <q-tab-panel name="testCurve">
+      <q-tab-panel name="multiCurve">
         <div class="row q-gutter-md">
           <div class="col">
             <q-input v-model="settings.title" outlined label="Naam" :rules="[isRequired]" class="q-mt-sm" />
@@ -38,18 +38,18 @@
             </div>
           </div>
           <div class="col">
-            <TestStyleBackgroundCurve v-if="activeModify <= 1" :key="activeModify" :label="activeLabel" :settings="activeSettings">
-              <OutputPreview :component="TestOutputBeamer" :presentation="{ settings, control }" bg-show="beamer" />
-            </TestStyleBackgroundCurve>
-            <TestStyleBackgroundImage v-if="activeModify > 1 && activeModify <= 4" :key="activeModify" :label="activeLabel" :settings="activeSettings">
-              <OutputPreview :component="TestOutputBeamer" :presentation="{ settings, control }" bg-show="beamer" />
-            </TestStyleBackgroundImage>
-            <TestQrCode v-if="activeModify == 5" :key="activeModify" :label="activeLabel" :settings="activeSettings">
-              <OutputPreview :component="TestOutputBeamer" :presentation="{ settings, control }" bg-show="beamer" />
-            </TestQrCode>
-            <TestStyleBox v-if="activeModify > 6" :key="activeModify" :label="activeLabel" :settings="activeSettings">
-              <OutputPreview :component="TestOutputBeamer" :presentation="{ settings, control }" bg-show="beamer" />
-            </TestStyleBox>
+            <MultiStyleBackgroundCurve v-if="activeModify <= 1" :key="activeModify" :label="activeLabel" :settings="activeSettings">
+              <OutputPreview :component="MultiOutputBeamer" :presentation="{ settings, control }" bg-show="beamer" />
+            </MultiStyleBackgroundCurve>
+            <MultiStyleBackgroundImage v-if="activeModify > 1 && activeModify <= 4" :key="activeModify" :label="activeLabel" :settings="activeSettings">
+              <OutputPreview :component="MultiOutputBeamer" :presentation="{ settings, control }" bg-show="beamer" />
+            </MultiStyleBackgroundImage>
+            <MultiQrCode v-if="activeModify == 5" :key="activeModify" :label="activeLabel" :settings="activeSettings">
+              <OutputPreview :component="MultiOutputBeamer" :presentation="{ settings, control }" bg-show="beamer" />
+            </MultiQrCode>
+            <MultiStyleBox v-if="activeModify > 6" :key="activeModify" :label="activeLabel" :settings="activeSettings">
+              <OutputPreview :component="MultiOutputBeamer" :presentation="{ settings, control }" bg-show="beamer" />
+            </MultiStyleBox>
           </div>
         </div>
       </q-tab-panel>
@@ -75,29 +75,29 @@ ToDo
 */
 import { defineComponent } from 'vue'
 import BaseSettings from '../presentation/BaseSettings.vue'
-import TestStyleBackgroundImage from './TestStyleBackgroundImage.vue'
-import TestStyleBackgroundCurve from './TestStyleBackgroundCurve.vue'
-import TestStyleBox from './TestStyleBox.vue'
-import TestQrCode from './TestQrCode.vue'
+import MultiStyleBackgroundImage from './MultiStyleBackgroundImage.vue'
+import MultiStyleBackgroundCurve from './MultiStyleBackgroundCurve.vue'
+import MultiStyleBox from './MultiStyleBox.vue'
+import MultiQrCode from './MultiQrCode.vue'
 import BackgroundSetting from '../presentation/BackgroundSetting.vue'
 import OscSetting from '../presentation/OscSetting.vue'
 import OutputPreview from '../output/OutputPreview.vue'
-import TestOutputBeamer from './TestOutputBeamer.vue'
-import TestOutputLivestream from './TestOutputLivestream.vue'
+import MultiOutputBeamer from './MultiOutputBeamer.vue'
+import MultiOutputLivestream from './MultiOutputLivestream.vue'
 import VezyEditor from '../common/VezyEditor.vue'
 import { textLinesBoxs } from './TextLines.js'
 import { debounce } from 'quasar'
 
 export default defineComponent({
-  name: 'TestSettings',
-  components: { OutputPreview, TestStyleBackgroundImage, TestStyleBackgroundCurve, TestStyleBox, TestQrCode, BackgroundSetting, VezyEditor, OscSetting },
+  name: 'MultiSettings',
+  components: { OutputPreview, MultiStyleBackgroundImage, MultiStyleBackgroundCurve, MultiStyleBox, MultiQrCode, BackgroundSetting, VezyEditor, OscSetting },
   extends: BaseSettings,
   setup () {
-    return { TestOutputBeamer, TestOutputLivestream }
+    return { MultiOutputBeamer, MultiOutputLivestream }
   },
   data () {
     return {
-      tab: 'testCurve',
+      tab: 'multiCurve',
       activeModify: 0,
       updated: false,
       control: {

@@ -1,17 +1,17 @@
 <script>
 import { defineComponent } from 'vue'
-import TestOutput from './TestOutput.vue'
+import MultiOutput from './MultiOutput.vue'
 
 export default defineComponent({
-  name: 'TestOutputBeamer',
-  extends: TestOutput,
+  name: 'MultiOutputBeamer',
+  extends: MultiOutput,
   data () {
     return {
       beamer: true
     }
   },
   computed: {
-    settingstest () {
+    multiSettings () {
       return this.presentation.settings.beamer
     }
   }
