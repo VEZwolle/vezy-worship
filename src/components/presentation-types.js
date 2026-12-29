@@ -86,7 +86,7 @@ export default [
     id: 'caption',
     name: 'Ondertitel & tekst',
     icon: 'short_text',
-    color: 'tertiair-b',
+    color: 'primary',
     settings: {
       title: 'Titel',
       text: 'Lorem ipsum...', // html
@@ -159,7 +159,7 @@ export default [
   {
     id: 'multi',
     name: 'MultiSheet',
-    icon: 'image',
+    icon: 'view_module',
     color: 'primary',
     settings: {
       title: '',
@@ -273,7 +273,7 @@ export default [
     id: 'countdown',
     name: 'Countdown',
     icon: 'alarm',
-    color: 'tertiair',
+    color: 'orange',
     settings: {
       time: null,
       type: 0,
