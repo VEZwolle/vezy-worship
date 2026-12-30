@@ -207,7 +207,7 @@ export default defineComponent({
     },
     defaultBgColor() {
       if (this.backgroundImageUrl || this.$store.service?.backgroundImageId) return ''
-      return localStorage.getItem('backgroundColor.beamer') || ''
+      return this.$appSettings.backgroundColor.beamer || ''
     },
     textBoxs() {
       return this.settings.textBoxs || []

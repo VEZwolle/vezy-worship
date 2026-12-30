@@ -71,7 +71,7 @@ export default defineComponent({
       return this.$store.getMediaUrl(this.bgFileId || this.$store.service.backgroundImageId)
     },
     backgroundColorBeamer () {
-      return localStorage.getItem('backgroundColor.beamer') || ''
+      return this.$appSettings.backgroundColor.beamer || ''
     },
     style () {
       const style = {}
