@@ -140,8 +140,8 @@ export default defineComponent({
       return this.$store.getMediaUrl(this.multiSettings.fileId)
     },
     factor () {
-      if (this.$store.outputRatio && this.multiSettings.ratio) {
-        return this.$store.outputRatio / this.multiSettings.ratio
+      if (this.$appSettings.outputRatio && this.multiSettings.ratio) {
+        return this.$appSettings.outputRatio / this.multiSettings.ratio
       }
       return 1
     },

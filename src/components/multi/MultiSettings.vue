@@ -32,7 +32,7 @@
               <VezyEditor ref="vezyEditor" v-model="activeSettings.text" min-height="80px" max-height="25vh" />
               <div class="row q-gutter-md">
                 <q-select v-model="activeSettings.textClass" :options="textboxClass" label="Tekst opmaak" class="col" />
-                <q-select v-model="activeSettings.bgColor" :options="textboxBgColor" label="Achtergrond Tekst" class="col" />
+                <InputColor v-model="activeSettings.bgColor" label="Achtergrond Tekst" class="col" />
                 <q-btn round dense color="red" icon="remove" @click="textboxRemove(activeModify - 7)" />
               </div>
             </div>
@@ -87,10 +87,11 @@ import MultiOutputLivestream from './MultiOutputLivestream.vue'
 import VezyEditor from '../common/VezyEditor.vue'
 import { textLinesBoxs } from './TextLines.js'
 import { debounce } from 'quasar'
+import InputColor from '../common/InputColor.vue'
 
 export default defineComponent({
   name: 'MultiSettings',
-  components: { OutputPreview, MultiStyleBackgroundImage, MultiStyleBackgroundCurve, MultiStyleBox, MultiQrCode, BackgroundSetting, VezyEditor, OscSetting },
+  components: { OutputPreview, MultiStyleBackgroundImage, MultiStyleBackgroundCurve, MultiStyleBox, MultiQrCode, BackgroundSetting, VezyEditor, OscSetting, InputColor },
   extends: BaseSettings,
   setup () {
     return { MultiOutputBeamer, MultiOutputLivestream }
@@ -171,23 +172,6 @@ export default defineComponent({
       return [
         "titel",
         "text"
-      ]
-    },
-    textboxBgColor () {
-      return [
-        {label: 'transparant', value: ''},
-        {label: 'primary-100', value: '#1a361d'},
-        {label: 'primary-50', value: '#7D8572'},
-        {label: 'primary-20', value: '#C7C9C1'},
-        {label: 'secondary', value: '#656446'},
-        {label: 'secondary-100', value: '#ACA896'},
-        {label: 'secondary-50', value: '#ACA896'},
-        {label: 'secondary-20', value: '#DCDAD2'},
-        {label: 'secondary-b-100', value: '#d6ccbf'},
-        {label: 'secondary-b-50', value: '#EBE5DF'},
-        {label: 'secondary-b-20', value: '#F7F5F3'},
-        {label: 'tertiair', value: '#d7ae00'},
-        {label: 'tertiair-b', value: '#9f8bb3'}
       ]
     }
   },

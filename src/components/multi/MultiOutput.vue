@@ -228,7 +228,7 @@ export default defineComponent({
   },
   methods: {
     imageBase(imageRatio) {
-      const ratio = imageRatio / this.$store.outputRatio
+      const ratio = imageRatio / this.$appSettings.outputRatio
       let width
       let height
 
@@ -260,8 +260,8 @@ export default defineComponent({
         translate(${cx} ${cy})
         matrix(
           ${cos}
-          ${sin * this.$store.outputRatio}
-          ${-sin / this.$store.outputRatio}
+          ${sin * this.$appSettings.outputRatio}
+          ${-sin / this.$appSettings.outputRatio}
           ${cos}
           0
           0

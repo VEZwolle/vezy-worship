@@ -84,13 +84,13 @@ export default defineComponent({
 
   computed: {
     rectHeight () {
-      return this.boxSettings.pos.size * this.$store.outputRatio
+      return this.boxSettings.pos.size * this.$appSettings.outputRatio
     },
     corners () {
       return {
         lb: this.boxSettings.pos,
-        ro: {x: this.boxSettings.pos.x + this.boxSettings.pos.size, y: this.boxSettings.pos.y + this.boxSettings.pos.size * this.$store.outputRatio},
-        lo: {x: this.boxSettings.pos.x, y: this.boxSettings.pos.y + this.boxSettings.pos.size * this.$store.outputRatio},
+        ro: {x: this.boxSettings.pos.x + this.boxSettings.pos.size, y: this.boxSettings.pos.y + this.boxSettings.pos.size * this.$appSettings.outputRatio},
+        lo: {x: this.boxSettings.pos.x, y: this.boxSettings.pos.y + this.boxSettings.pos.size * this.$appSettings.outputRatio},
         rb: {x: this.boxSettings.pos.x + this.boxSettings.pos.size, y: this.boxSettings.pos.y}
       }
     }
@@ -163,7 +163,7 @@ export default defineComponent({
           move.minX = - this.dragStart.pos.x
           move.maxX = 1 - this.dragStart.pos.x - this.dragStart.pos.size
           move.minY = - this.dragStart.pos.y
-          move.maxY = 1 - this.dragStart.pos.y - this.dragStart.pos.size * this.$store.outputRatio
+          move.maxY = 1 - this.dragStart.pos.y - this.dragStart.pos.size * this.$appSettings.outputRatio
 
           move.dx = Math.max(move.minX, Math.min(move.maxX, move.dx))
           move.dy = Math.max(move.minY, Math.min(move.maxY, move.dy))
@@ -176,22 +176,22 @@ export default defineComponent({
           // vierkant blijven, rekening houden met ratio
           move.ro = {
             x: this.dragStart.pos.x + this.dragStart.pos.size,
-            y: this.dragStart.pos.y + this.dragStart.pos.size * this.$store.outputRatio
+            y: this.dragStart.pos.y + this.dragStart.pos.size * this.$appSettings.outputRatio
           }
           // Linksboven mag niet voorbij rechtsonder
           p.pos.size = Math.max(this.minDist, Math.min(
             move.ro.x - x,
-            (move.ro.y - y) / this.$store.outputRatio
+            (move.ro.y - y) / this.$appSettings.outputRatio
           ))
 
           p.pos.x = this.round(move.ro.x - p.pos.size)
-          p.pos.y = this.round(move.ro.y - p.pos.size * this.$store.outputRatio)
+          p.pos.y = this.round(move.ro.y - p.pos.size * this.$appSettings.outputRatio)
           break
         case 'ro':
           // Rechtsonder mag niet voorbij linksboven
           p.pos.size = Math.max(this.minDist, Math.min(
             x - this.dragStart.pos.x,
-            (y - this.dragStart.pos.y) / this.$store.outputRatio
+            (y - this.dragStart.pos.y) / this.$appSettings.outputRatio
           ))
           break
         case 'lo':
@@ -201,7 +201,7 @@ export default defineComponent({
           }
           p.pos.size = Math.max(this.minDist, Math.min(
             move.rb.x - x,
-            (y - move.rb.y) / this.$store.outputRatio
+            (y - move.rb.y) / this.$appSettings.outputRatio
           ))
 
           p.pos.x = this.round(move.rb.x - p.pos.size)
@@ -209,14 +209,14 @@ export default defineComponent({
         case 'rb':
           move.lo = {
             x: this.dragStart.pos.x,
-            y: this.dragStart.pos.y + this.dragStart.pos.size * this.$store.outputRatio
+            y: this.dragStart.pos.y + this.dragStart.pos.size * this.$appSettings.outputRatio
           }
           p.pos.size = Math.max(this.minDist, Math.min(
             x - move.lo.x,
-            (move.lo.y - y) / this.$store.outputRatio
+            (move.lo.y - y) / this.$appSettings.outputRatio
           ))
 
-          p.pos.y = this.round(move.lo.y - p.pos.size * this.$store.outputRatio)
+          p.pos.y = this.round(move.lo.y - p.pos.size * this.$appSettings.outputRatio)
           break
         default:
       }
