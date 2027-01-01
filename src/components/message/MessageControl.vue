@@ -33,23 +33,27 @@
 </template>
 
 <script>
-export default {
+import { defineComponent } from 'vue'
+
+export default defineComponent({
+  name: 'MessageControl',
   data () {
     return {
       messageText: '',
       time: 0,
       timeDefault: 15,
+      ticker: null,
       messageList: [
+        '... (baby\'s)',
         'Gevraagd: extra BHV (melden bij kosters)',
         'Spoed: verplaatsen i.v.m. nooduitgang hulpdiensten!',
         'Gevraagd: 2 tieners voor de Baby\'s',
         'Gevraagd: 2 tieners voor de Lopers',
         'Gevraagd: 2 tieners voor de Springers',
-        'Gevraagd: 2 tieners voor de Schaapjes',
-        'Gevraagd: 2 tieners voor de Gele groep',
-        'Gevraagd: 2 tieners voor de Groene groep',
-        'Gevraagd: 2 tieners voor de Paarse groep',
-        'Gevraagd: 2 tieners voor de Oranje groep'
+        'Gevraagd: 2 tieners voor de Gele Schaapjes',
+        'Gevraagd: 2 tieners voor de Groene Schaapjes',
+        'Gevraagd: 2 tieners voor de Oranje Vissen',
+        'Gevraagd: 2 tieners voor de Paarse Vissen'
       ]
     }
   },
@@ -63,6 +67,9 @@ export default {
   },
   created () {
     this.time = this.timeDefault
+  },
+  beforeUnmount () {
+    clearInterval(this.ticker)
   },
   methods: {
     updateMessage (text, update) {
@@ -103,7 +110,7 @@ export default {
       this.time = this.timeDefault
     }
   }
-}
+})
 </script>
 
 <style lang="scss">

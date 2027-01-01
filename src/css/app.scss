@@ -1,8 +1,78 @@
+// app global css in SCSS form
+
+// https://fontsource.org/fonts/alan-sans/
+// font-family: 'Alan Sans', sans-serif;
+@font-face {
+  font-family: 'Alan Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: local("Alan Sans Light"), url(../assets/fonts/alan-sans/AlanSans-Light.woff2) format(woff2);
+}
+
+@font-face {
+  font-family: 'Alan Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: local("Alan Sans"), url(../assets/fonts/alan-sans/AlanSans-Regular.woff2) format(woff2);
+}
+
+@font-face {
+  font-family: 'Alan Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: local("Alan Sans Medium"), url(../assets/fonts/alan-sans/AlanSans-Medium.woff2) format(woff2);
+}
+
+@font-face {
+  font-family: 'Alan Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: local("Alan Sans SemiBold"), url(../assets/fonts/alan-sans/AlanSans-SemiBold.woff2) format(woff2);
+}
+
+@font-face {
+  font-family: 'Alan Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: local("Alan Sans Bold"), url(../assets/fonts/alan-sans/AlanSans-Bold.woff2) format(woff2);
+}
+
+@font-face {
+  font-family: 'Alan Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: local("Alan Sans ExtraBold"), url(../assets/fonts/alan-sans/AlanSans-ExtraBold.woff2) format(woff2);
+}
+
+@font-face {
+  font-family: 'Alan Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 900;
+  src: local("Alan Sans Black"), url(../assets/fonts/alan-sans/AlanSans-Black.woff2) format(woff2);
+}
+// font-family: 'Alan Sans Variable', sans-serif;
+@font-face {
+  font-family: 'Alan Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url(../assets/fonts/alan-sans/AlanSans-wght.woff2) format('woff2-variations');
+  }
+
+// https://fonts.google.com/specimen/Ubuntu
+// font-family: 'Ubuntu', sans-serif;
 @font-face {
   font-family: "Ubuntu";
   font-style: normal;
   font-weight: 300;
-  src: local(""), url("../assets/fonts/ubuntu/ubuntu-v20-latin-300.woff2") format("woff2"),
+  src: local("Ubuntu Light"), url("../assets/fonts/ubuntu/ubuntu-v20-latin-300.woff2") format("woff2"),
     url("../assets/fonts/ubuntu/ubuntu-v20-latin-300.woff") format("woff");
 }
 
@@ -10,7 +80,7 @@
   font-family: "Ubuntu";
   font-style: italic;
   font-weight: 300;
-  src: local(""), url("../assets/fonts/ubuntu/ubuntu-v20-latin-300italic.woff2") format("woff2"),
+  src: local("Ubuntu Light Italic"), url("../assets/fonts/ubuntu/ubuntu-v20-latin-300italic.woff2") format("woff2"),
     url("../assets/fonts/ubuntu/ubuntu-v20-latin-300italic.woff") format("woff");
 }
 
@@ -18,7 +88,7 @@
   font-family: "Ubuntu";
   font-style: normal;
   font-weight: 400;
-  src: local(""), url("../assets/fonts/ubuntu/ubuntu-v20-latin-regular.woff2") format("woff2"),
+  src: local("Ubuntu"), url("../assets/fonts/ubuntu/ubuntu-v20-latin-regular.woff2") format("woff2"),
     url("../assets/fonts/ubuntu/ubuntu-v20-latin-regular.woff") format("woff");
 }
 
@@ -26,7 +96,7 @@
   font-family: "Ubuntu";
   font-style: italic;
   font-weight: 400;
-  src: local(""), url("../assets/fonts/ubuntu/ubuntu-v20-latin-italic.woff2") format("woff2"),
+  src: local("Ubuntu Italic"), url("../assets/fonts/ubuntu/ubuntu-v20-latin-italic.woff2") format("woff2"),
     url("../assets/fonts/ubuntu/ubuntu-v20-latin-italic.woff") format("woff");
 }
 
@@ -34,7 +104,7 @@
   font-family: "Ubuntu";
   font-style: normal;
   font-weight: 500;
-  src: local(""), url("../assets/fonts/ubuntu/ubuntu-v20-latin-500.woff2") format("woff2"),
+  src: local("Ubuntu Medium"), url("../assets/fonts/ubuntu/ubuntu-v20-latin-500.woff2") format("woff2"),
     url("../assets/fonts/ubuntu/ubuntu-v20-latin-500.woff") format("woff");
 }
 
@@ -42,7 +112,7 @@
   font-family: "Ubuntu";
   font-style: italic;
   font-weight: 500;
-  src: local(""), url("../assets/fonts/ubuntu/ubuntu-v20-latin-500italic.woff2") format("woff2"),
+  src: local("Ubuntu Medium Italic"), url("../assets/fonts/ubuntu/ubuntu-v20-latin-500italic.woff2") format("woff2"),
     url("../assets/fonts/ubuntu/ubuntu-v20-latin-500italic.woff") format("woff");
 }
 
@@ -50,7 +120,7 @@
   font-family: "Ubuntu";
   font-style: normal;
   font-weight: 700;
-  src: local(""), url("../assets/fonts/ubuntu/ubuntu-v20-latin-700.woff2") format("woff2"),
+  src: local("Ubuntu Bold"), url("../assets/fonts/ubuntu/ubuntu-v20-latin-700.woff2") format("woff2"),
     url("../assets/fonts/ubuntu/ubuntu-v20-latin-700.woff") format("woff");
 }
 
@@ -58,13 +128,129 @@
   font-family: "Ubuntu";
   font-style: italic;
   font-weight: 700;
-  src: local(""), url("../assets/fonts/ubuntu/ubuntu-v20-latin-700italic.woff2") format("woff2"),
+  src: local("Ubuntu Bold Italic"), url("../assets/fonts/ubuntu/ubuntu-v20-latin-700italic.woff2") format("woff2"),
     url("../assets/fonts/ubuntu/ubuntu-v20-latin-700italic.woff") format("woff");
 }
 
+// CMG Sans
+// font-family: 'CMG Sans', sans-serif;
+@font-face {
+  font-family: "CMG Sans";
+  font-style: normal;
+  font-weight: 500;
+  src: local("CMG Sans Medium Condensed CAPS"), url("../assets/fonts/cmg-sans/CMGSans-MediumCnCAPS.woff2") format("woff2"),
+    url("../assets/fonts/cmg-sans/CMGSans-MediumCnCAPS.woff") format("woff");
+}
+
+@font-face {
+  font-family: "CMG Sans";
+  font-style: normal;
+  font-weight: 700;
+  src: local("CMG Sans Bold Condensed CAPS"), url("../assets/fonts/cmg-sans/CMGSans-BoldCnCAPS.woff2") format("woff2"),
+    url("../assets/fonts/cmg-sans/CMGSans-BoldCnCAPS.woff") format("woff");
+}
+
+// eigen kleuren, om ook in quasar te gebruiken
+// Lijst met extra kleuren (standaard $primary en $secondary e.d. regelt Quasar zelf al)
+$custom-colors: (
+  'groen-100': $groen-100,
+  'groen-50': $groen-50,
+  'groen-20': $groen-20,
+  'olijf-100': $olijf-100,
+  'olijf-50': $olijf-50,
+  'olijf-20': $olijf-20,
+  'zand-100': $zand-100,
+  'zand-50': $zand-50,
+  'zand-20': $zand-20,
+  'geel': $geel,
+  'paars': $paars
+);
+// Maak CSS-variabelen aan in :root (bijv. --q-primary-50)
+:root {
+  @each $name, $color in $custom-colors {
+    --q-#{$name}: #{$color};
+  }
+}
+// Genereer Quasar utility classes voor de 'color' en 'text-color' props
+@each $name, $color in $custom-colors {
+  .text-#{$name} {
+    color: var(--q-#{$name}) !important;
+  }
+  .bg-#{$name} {
+    background: var(--q-#{$name}) !important;
+  }
+}
+
 // Global styles
+
 sup {
-  vertical-align: top;
   font-size: 0.8em;
   opacity: 0.6;
+}
+
+[class*="output"] sup {
+  vertical-align: top;
+}
+
+[class*="layout-column"] {
+  height: calc(100vh - 50px);
+  display:flex;
+  flex-direction:column;
+}
+
+[class*="layout-column-content"] {
+  overflow-y:auto;
+  flex:1;
+}
+
+.arrowKey {
+  border-top-style: outset;
+  border-top-width: 1px;
+}
+.arrowKeyActive {
+  border-color: #0000ff;  
+}
+
+.body--light {
+  .bg-subtoolbar {
+    background: $grey-3 !important; // bg-grey-3
+  }
+  .text-subtoolbar {
+    color: var(--q-dark) !important; // text-dark
+  }
+  .bg-active {
+    background: $purple-1 !important; // bg-purple-1
+  }
+  .algolia-database-label {
+    color: #003DFF;
+  }
+}
+
+.body--dark {
+  .bg-subtoolbar {
+    background: rgb(49, 49, 49);
+  }
+  .text-subtoolbar {
+    color: $grey !important;
+  }
+  .bg-active {
+    background: var(--q-secondary) !important; // bg-secondary
+    color: white;
+  }
+  .algolia-database-label {
+    color: white;
+  }
+}
+
+// transition
+.vezy-fadeinout-enter-active {
+  transition: opacity 0.3s ease-out;
+}
+.vezy-fadeinout-leave-active {
+  transition: opacity 0.5s cubic-bezier(1,0,.58,1);
+}
+
+.vezy-fadeinout-enter-from,
+.vezy-fadeinout-leave-to {
+  opacity: 0;
 }
