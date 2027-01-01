@@ -69,7 +69,7 @@ export default defineComponent({
   created () {
     this.app = null // niet reactief, wel beschikbaar in component
     this.showDebounce = debounce(this.showDebounce, 1)
-    if (this.bgShow) this.backgroundColor = localStorage.getItem(`backgroundColor.${this.bgShow}`) || ''
+    if (this.bgShow) this.backgroundColor = this.$appSettings.backgroundColor[this.bgShow] || ''
   },
   mounted () {
     const iframe = this.$refs.iframe.contentDocument
