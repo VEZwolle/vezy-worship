@@ -28,6 +28,7 @@ export function addControlCloneDeep (presentation, noLivestream, splitSongLines,
         } else {
           // Use 2 lines per slide
           resultPresentation.control.sections = splitSong(resultPresentation.settings.text, 2 * split, splitLines)
+          resultPresentation.control.translationSections = null // expliciet leeg: voorkomt dat een oude vertaling blijft hangen door deep-merge sync naar output schermen
         }
         if (!preview && startEnd) {
           // this.$store.startEnd = false // reset --> bijgolive
